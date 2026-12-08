@@ -1,8 +1,8 @@
 /** Display labels and toast sentences for global plugin management. */
 
-import { EXPERIMENTAL_BUNDLES } from '@deepseek-ai/dsh-official-bundles'
-import type { IncompatiblePlugin, ManagementError, Registry, RestartReason } from '@deepseek-ai/dsh-api-remotes/client'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots'
+import { EXPERIMENTAL_BUNDLES } from '@nexcorecode/harness-official-bundles'
+import type { IncompatiblePlugin, ManagementError, Registry, RestartReason } from '@nexcorecode/harness-api-remotes/client'
+import type { PropsLocale } from '@nexcorecode/harness-client-ui-slots'
 import type { PluginManagerLocaleKey } from './locales.ts'
 import type { FailedAction, ManagerNotice, PackageRow, PackageView, PluginManagerFace } from './manager-store.ts'
 

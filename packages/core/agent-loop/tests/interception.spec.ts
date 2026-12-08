@@ -1,29 +1,29 @@
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
+import * as NativeToolExecutor from '@nexcorecode/harness-tool-executor-native'
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import LlmRuntime, { createUserMessage, type ToolCallId  } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
+import { Context } from '@nexcorecode/cordis'
+import { brandString } from '@nexcorecode/harness-brand'
+import LlmRuntime, { createUserMessage, type ToolCallId  } from '@nexcorecode/harness-llm'
+import type { ContextFormed } from '@nexcorecode/harness-llm'
 import SessionStore, {
   type SessionId,
   type SessionEvent,
   type TurnEndReason,
   type UserMessage,
-} from '@deepseek-ai/dsh-session'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { type PostToolDecision, type PreToolDecision } from '@deepseek-ai/dsh-tools'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+} from '@nexcorecode/harness-session'
+import SystemPrompt from '@nexcorecode/harness-system-prompt'
+import ToolRuntime, { type PostToolDecision, type PreToolDecision } from '@nexcorecode/harness-tools'
+import { defineContentToolFixture } from '@nexcorecode/harness-tool-testkit'
 import AgentRegistry, {
   type Agent,
   type PreStepDecision,
   type SessionStartSource,
-} from '@deepseek-ai/dsh-agent'
+} from '@nexcorecode/harness-agent'
 
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import AgentLoop from '@nexcorecode/harness-agent-loop'
+import SessionProjectionRegistry from '@nexcorecode/harness-session-projection'
 import { MockAdapter, textResponse, toolCallResponse } from './mock-adapter.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@nexcorecode/harness-llm' {
   interface MessageSourceMap {
     'a': { kind: 'a' } & ContextFormed
     'accepted source': { kind: 'accepted source' } & ContextFormed

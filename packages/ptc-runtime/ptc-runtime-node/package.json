@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-ptc-runtime-node",
+  "name": "@nexcorecode/harness-ptc-runtime-node",
   "description": "Node PTC execution with async function, REPL, scoped REPL and VM Script evaluators and optional retained state",
   "version": "0.2.2-rc.5",
   "publishConfig": {
@@ -42,36 +42,36 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-ptc-runtime": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*"
+    "@nexcorecode/cordis": "workspace:~",
+    "@nexcorecode/harness-ptc-runtime": "workspace:*",
+    "@nexcorecode/harness-session": "workspace:*",
+    "@nexcorecode/harness-timeout": "workspace:*",
+    "@nexcorecode/harness-fs": "workspace:*",
+    "@nexcorecode/harness-subprocess": "workspace:*",
+    "@nexcorecode/harness-sandbox": "workspace:*",
+    "@nexcorecode/harness-sandbox-policy": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@nexcorecode/harness-util-values": "workspace:*",
+    "@nexcorecode/schemastery": "workspace:~",
     "acorn": "^8.18.0",
     "acorn-walk": "^8.3.5",
     "birpc": "4.2.0"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-ptc-runtime": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-sandbox": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*",
-    "@deepseek-ai/dsh-fs-local": "workspace:*",
-    "@deepseek-ai/dsh-subprocess-local": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-local": "workspace:*",
-    "@deepseek-ai/dsh-attachment": "workspace:*"
+    "@nexcorecode/harness-brand": "workspace:*",
+    "@nexcorecode/cordis": "workspace:~",
+    "@nexcorecode/harness-ptc-runtime": "workspace:*",
+    "@nexcorecode/harness-session": "workspace:*",
+    "@nexcorecode/harness-timeout": "workspace:*",
+    "@nexcorecode/harness-fs": "workspace:*",
+    "@nexcorecode/harness-subprocess": "workspace:*",
+    "@nexcorecode/harness-sandbox": "workspace:*",
+    "@nexcorecode/harness-sandbox-policy": "workspace:*",
+    "@nexcorecode/harness-fs-local": "workspace:*",
+    "@nexcorecode/harness-subprocess-local": "workspace:*",
+    "@nexcorecode/harness-session-projection": "workspace:*",
+    "@nexcorecode/harness-sandbox-local": "workspace:*",
+    "@nexcorecode/harness-attachment": "workspace:*"
   }
 }

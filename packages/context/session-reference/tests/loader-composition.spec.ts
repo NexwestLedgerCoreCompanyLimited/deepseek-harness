@@ -1,30 +1,30 @@
 /** Real Loader composition preserves retrievable source text outside the bounded preview. */
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import { executeToolFixture } from '@nexcorecode/harness-tool-testkit'
 
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
+import * as NativeToolExecutor from '@nexcorecode/harness-tool-executor-native'
 import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import { agentEvents, type Agent } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { createUserMessage, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import * as systemPromptPlugin from '@deepseek-ai/dsh-system-prompt'
-import * as toolsPlugin from '@deepseek-ai/dsh-tools'
-import * as fsPlugin from '@deepseek-ai/dsh-fs-local'
-import * as toolFsPlugin from '@deepseek-ai/dsh-tool-fs'
-import * as sessionPlugin from '@deepseek-ai/dsh-session'
-import * as sessionProjectionPlugin from '@deepseek-ai/dsh-session-projection'
-import * as workingDirectoryPlugin from '@deepseek-ai/dsh-working-directory'
-import { Session, type SessionId } from '@deepseek-ai/dsh-session'
-import * as queryPlugin from '@deepseek-ai/dsh-session-query-sqlite'
-import * as referencePlugin from '@deepseek-ai/dsh-session-reference'
-import * as spillPlugin from '@deepseek-ai/dsh-spill-local'
-import { sessionDir } from '@deepseek-ai/dsh-spill-local'
+import { Context } from '@nexcorecode/cordis'
+import Loader from '@nexcorecode/cordis-plugin-loader'
+import Include from '@nexcorecode/cordis-plugin-include'
+import { agentEvents, type Agent } from '@nexcorecode/harness-agent'
+import { brandString } from '@nexcorecode/harness-brand'
+import { createUserMessage, type ToolCallId } from '@nexcorecode/harness-llm'
+import * as systemPromptPlugin from '@nexcorecode/harness-system-prompt'
+import * as toolsPlugin from '@nexcorecode/harness-tools'
+import * as fsPlugin from '@nexcorecode/harness-fs-local'
+import * as toolFsPlugin from '@nexcorecode/harness-tool-fs'
+import * as sessionPlugin from '@nexcorecode/harness-session'
+import * as sessionProjectionPlugin from '@nexcorecode/harness-session-projection'
+import * as workingDirectoryPlugin from '@nexcorecode/harness-working-directory'
+import { Session, type SessionId } from '@nexcorecode/harness-session'
+import * as queryPlugin from '@nexcorecode/harness-session-query-sqlite'
+import * as referencePlugin from '@nexcorecode/harness-session-reference'
+import * as spillPlugin from '@nexcorecode/harness-spill-local'
+import { sessionDir } from '@nexcorecode/harness-spill-local'
 import * as sourcePlugin from './fixtures/source-session.ts'
 
 let context: Context | undefined
@@ -49,17 +49,17 @@ describe('session-reference real Loader composition', () => {
     await ctx.plugin(Loader)
     ctx.loader.builtins.include = Include
     const modules = new Map<string, unknown>([
-      ['@deepseek-ai/dsh-session', sessionPlugin],
-      ['@deepseek-ai/dsh-session-projection', sessionProjectionPlugin],
-      ['@deepseek-ai/dsh-working-directory', workingDirectoryPlugin],
-      ['@deepseek-ai/dsh-system-prompt', systemPromptPlugin],
-      ['@deepseek-ai/dsh-tools', toolsPlugin],
-      ['@deepseek-ai/dsh-tool-executor-native', NativeToolExecutor],
-      ['@deepseek-ai/dsh-fs-local', fsPlugin],
-      ['@deepseek-ai/dsh-tool-fs', toolFsPlugin],
-      ['@deepseek-ai/dsh-session-query-sqlite', queryPlugin],
-      ['@deepseek-ai/dsh-session-reference', referencePlugin],
-      ['@deepseek-ai/dsh-spill-local', spillPlugin],
+      ['@nexcorecode/harness-session', sessionPlugin],
+      ['@nexcorecode/harness-session-projection', sessionProjectionPlugin],
+      ['@nexcorecode/harness-working-directory', workingDirectoryPlugin],
+      ['@nexcorecode/harness-system-prompt', systemPromptPlugin],
+      ['@nexcorecode/harness-tools', toolsPlugin],
+      ['@nexcorecode/harness-tool-executor-native', NativeToolExecutor],
+      ['@nexcorecode/harness-fs-local', fsPlugin],
+      ['@nexcorecode/harness-tool-fs', toolFsPlugin],
+      ['@nexcorecode/harness-session-query-sqlite', queryPlugin],
+      ['@nexcorecode/harness-session-reference', referencePlugin],
+      ['@nexcorecode/harness-spill-local', spillPlugin],
       ['./source-session.ts', sourcePlugin],
     ])
     ctx.loader.internal = {

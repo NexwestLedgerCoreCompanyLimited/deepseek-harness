@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-tool-agent-team",
+  "name": "@nexcorecode/harness-tool-agent-team",
   "description": "Scoped model-facing Agent Teams tools over ctx.agentTeams",
   "version": "0.2.2-rc.5",
   "publishConfig": {
@@ -32,37 +32,37 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@nexcorecode/harness-brand": "workspace:*",
+    "@nexcorecode/schemastery": "workspace:~"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-agent-team": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/harness-agent": "workspace:*",
+    "@nexcorecode/harness-session": "workspace:*",
+    "@nexcorecode/harness-subagent": "workspace:*",
+    "@nexcorecode/harness-system-prompt": "workspace:*",
+    "@nexcorecode/harness-agent-team": "workspace:*",
+    "@nexcorecode/harness-tools": "workspace:*",
+    "@nexcorecode/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop-testkit": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence-jsonl": "workspace:*",
-    "@deepseek-ai/dsh-session-query": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/dsh-subagent": "workspace:*",
-    "@deepseek-ai/dsh-subagent-fork-in-process": "workspace:*",
-    "@deepseek-ai/dsh-subagent-spawn-in-process": "workspace:*",
-    "@deepseek-ai/dsh-tool-subagent-control": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-agent-team": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-llm-deepseek": "workspace:*"
+    "@nexcorecode/harness-agent": "workspace:*",
+    "@nexcorecode/harness-agent-loop": "workspace:*",
+    "@nexcorecode/harness-agent-loop-testkit": "workspace:*",
+    "@nexcorecode/harness-session": "workspace:*",
+    "@nexcorecode/harness-session-projection": "workspace:*",
+    "@nexcorecode/harness-session-persistence-jsonl": "workspace:*",
+    "@nexcorecode/harness-session-query": "workspace:*",
+    "@nexcorecode/harness-scope": "workspace:*",
+    "@nexcorecode/harness-subagent": "workspace:*",
+    "@nexcorecode/harness-subagent-fork-in-process": "workspace:*",
+    "@nexcorecode/harness-subagent-spawn-in-process": "workspace:*",
+    "@nexcorecode/harness-tool-subagent-control": "workspace:*",
+    "@nexcorecode/harness-system-prompt": "workspace:*",
+    "@nexcorecode/harness-agent-team": "workspace:*",
+    "@nexcorecode/harness-tool-testkit": "workspace:*",
+    "@nexcorecode/harness-tools": "workspace:*",
+    "@nexcorecode/cordis": "workspace:~",
+    "@nexcorecode/harness-llm": "workspace:*",
+    "@nexcorecode/harness-llm-deepseek": "workspace:*"
   }
 }

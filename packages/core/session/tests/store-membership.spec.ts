@@ -1,17 +1,17 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { deepFreeze } from '@deepseek-ai/dsh-util-values'
+import { Context } from '@nexcorecode/cordis'
+import { deepFreeze } from '@nexcorecode/harness-util-values'
 import SessionStore, {
   appendPluginRecord,
   Session,
   type SessionId,
   SessionLogOffset,
   SessionSeq,
-} from '@deepseek-ai/dsh-session'
-import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import { brandString } from '@deepseek-ai/dsh-brand'
+} from '@nexcorecode/harness-session'
+import type { SessionEvent } from '@nexcorecode/harness-session'
+import { brandString } from '@nexcorecode/harness-brand'
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@nexcorecode/harness-session/types' {
   interface PluginRecordMap {
     'plugin:test/store-membership': { value: number }
   }

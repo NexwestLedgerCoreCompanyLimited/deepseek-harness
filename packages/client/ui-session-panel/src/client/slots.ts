@@ -1,18 +1,18 @@
 /** Session panel slot declarations and composed component props. */
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
+import type { ObservableSnapshot } from '@nexcorecode/harness-client-store'
 import type {
   InjectFace, PropsLocale, PropsRenderFactories, PropsRenderSlots, PropsRuntime,
-} from '@deepseek-ai/dsh-client-ui-slots'
-import type { RemoteHostFacts } from '@deepseek-ai/dsh-api-remotes/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { StateDotState } from '@deepseek-ai/dsh-client-ui-primitives'
-import type {} from '@deepseek-ai/dsh-client-ui-conversation/client'
-import type {} from '@deepseek-ai/dsh-client-ui-chat/client'
-import type {} from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import type {} from '@deepseek-ai/dsh-client-ui-session/client'
+} from '@nexcorecode/harness-client-ui-slots'
+import type { RemoteHostFacts } from '@nexcorecode/harness-api-remotes/client'
+import type { SessionId } from '@nexcorecode/harness-session/types'
+import type { StateDotState } from '@nexcorecode/harness-client-ui-primitives'
+import type {} from '@nexcorecode/harness-client-ui-conversation/client'
+import type {} from '@nexcorecode/harness-client-ui-chat/client'
+import type {} from '@nexcorecode/harness-client-ui-context-menu/client'
+import type {} from '@nexcorecode/harness-client-ui-session/client'
 import type { NS } from './locales.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@nexcorecode/harness-client-ui-slots' {
   interface SlotMap {
     /**
      * Sections of the Session panel. `id` addresses the section, `order` sorts

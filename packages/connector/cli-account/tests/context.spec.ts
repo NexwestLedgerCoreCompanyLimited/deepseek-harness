@@ -1,5 +1,5 @@
-import { Context } from '@deepseek-ai/cordis'
-import SystemPrompt, { renderContextSections } from '@deepseek-ai/dsh-system-prompt'
+import { Context } from '@nexcorecode/cordis'
+import SystemPrompt, { renderContextSections } from '@nexcorecode/harness-system-prompt'
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { cliPathContextText, registerCliPathContext, type CliPathContext } from '../src/context.ts'
 

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-shortcuts",
+  "name": "@nexcorecode/harness-client-shortcuts",
   "description": "Application keyboard command registry and physical-key routing",
   "version": "0.2.2-rc.5",
   "publishConfig": {
@@ -33,7 +33,7 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-client-locale"
+        "@nexcorecode/harness-client-locale"
       ],
       "platform": "web"
     }
@@ -44,16 +44,16 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-client-config": "workspace:*"
+    "@nexcorecode/cordis": "workspace:~",
+    "@nexcorecode/harness-client-locale": "workspace:*",
+    "@nexcorecode/harness-client-store": "workspace:*",
+    "@nexcorecode/harness-client-ui-primitives": "workspace:*",
+    "@nexcorecode/harness-brand": "workspace:*",
+    "@nexcorecode/harness-client-test-runtime": "workspace:*",
+    "@nexcorecode/harness-client-config": "workspace:*"
   },
   "files": [
     "locale/*.json",
@@ -66,8 +66,8 @@
     "src"
   ],
   "dependencies": {
-    "@deepseek-ai/dsh-util-crypto": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@nexcorecode/harness-util-crypto": "workspace:*",
+    "@nexcorecode/harness-util-values": "workspace:*",
+    "@nexcorecode/schemastery": "workspace:~"
   }
 }

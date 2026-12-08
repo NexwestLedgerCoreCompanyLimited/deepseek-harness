@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-typert-generator",
+  "name": "@nexcorecode/harness-typert-generator",
   "description": "TypeScript project analyzer and model-driven Typert artifact generator",
   "version": "0.2.2-rc.5",
   "publishConfig": {
@@ -39,13 +39,13 @@
     "typescript": "^6.0.3"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/dsh-tool-cordis": "workspace:*",
-    "@deepseek-ai/dsh-typert-registry": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
+    "@nexcorecode/harness-tools": "workspace:*",
+    "@nexcorecode/harness-tool-cordis": "workspace:*",
+    "@nexcorecode/harness-typert-registry": "workspace:*",
+    "@nexcorecode/cordis": "workspace:~",
     "zod": "4.6.6"
   }
 }

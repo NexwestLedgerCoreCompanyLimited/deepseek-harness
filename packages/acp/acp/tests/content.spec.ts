@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { Context } from '@deepseek-ai/cordis'
-import { AttachmentError } from '@deepseek-ai/dsh-attachment'
-import type { AttachmentId } from '@deepseek-ai/dsh-attachment/types'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ImageAttachmentRef, SaveImageAttachment } from '@deepseek-ai/dsh-attachment'
-import type { ModelSelection } from '@deepseek-ai/dsh-agent'
+import type { Context } from '@nexcorecode/cordis'
+import { AttachmentError } from '@nexcorecode/harness-attachment'
+import type { AttachmentId } from '@nexcorecode/harness-attachment/types'
+import { brandString } from '@nexcorecode/harness-brand'
+import type { ImageAttachmentRef, SaveImageAttachment } from '@nexcorecode/harness-attachment'
+import type { ModelSelection } from '@nexcorecode/harness-agent'
 import {
   AcpContentError,
   admitAcpPrompt,

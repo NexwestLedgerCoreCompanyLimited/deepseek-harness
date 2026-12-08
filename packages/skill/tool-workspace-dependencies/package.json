@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-tool-workspace-dependencies",
+  "name": "@nexcorecode/harness-tool-workspace-dependencies",
   "description": "The load_workspace_dependencies tool: absolute paths into a bundled Python, Node.js, and pnpm payload",
   "version": "0.2.2-rc.5",
   "publishConfig": {
@@ -31,24 +31,24 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/harness-error": "workspace:*",
+    "@nexcorecode/harness-tools": "workspace:*",
+    "@nexcorecode/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-tool-executor-native": "workspace:*",
-    "@deepseek-ai/dsh-tool-testkit": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-error": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*"
+    "@nexcorecode/harness-brand": "workspace:*",
+    "@nexcorecode/harness-tool-executor-native": "workspace:*",
+    "@nexcorecode/harness-tool-testkit": "workspace:*",
+    "@nexcorecode/harness-tools": "workspace:*",
+    "@nexcorecode/cordis": "workspace:~",
+    "@nexcorecode/cordis-plugin-loader": "workspace:~",
+    "@nexcorecode/cordis-plugin-include": "workspace:~",
+    "@nexcorecode/harness-agent": "workspace:*",
+    "@nexcorecode/harness-llm": "workspace:*",
+    "@nexcorecode/harness-error": "workspace:*",
+    "@nexcorecode/harness-system-prompt": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@nexcorecode/schemastery": "workspace:~"
   }
 }

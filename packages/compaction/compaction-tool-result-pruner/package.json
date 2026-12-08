@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-compaction-tool-result-pruner",
+  "name": "@nexcorecode/harness-compaction-tool-result-pruner",
   "description": "Replay-safe model-free head/middle/tail pruning for tool-result surface nodes",
   "version": "0.2.2-rc.5",
   "publishConfig": {
@@ -32,26 +32,26 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-compaction": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-token-meter": "workspace:*"
+    "@nexcorecode/cordis": "workspace:~",
+    "@nexcorecode/harness-compaction": "workspace:*",
+    "@nexcorecode/harness-llm": "workspace:*",
+    "@nexcorecode/harness-session": "workspace:*",
+    "@nexcorecode/harness-token-meter": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@nexcorecode/harness-util-values": "workspace:*",
+    "@nexcorecode/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-compaction": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-token-meter": "workspace:*",
-    "@deepseek-ai/dsh-compaction-image-offload": "workspace:*"
+    "@nexcorecode/harness-brand": "workspace:*",
+    "@nexcorecode/cordis": "workspace:~",
+    "@nexcorecode/cordis-plugin-include": "workspace:~",
+    "@nexcorecode/cordis-plugin-loader": "workspace:~",
+    "@nexcorecode/harness-compaction": "workspace:*",
+    "@nexcorecode/harness-llm": "workspace:*",
+    "@nexcorecode/harness-session": "workspace:*",
+    "@nexcorecode/harness-session-projection": "workspace:*",
+    "@nexcorecode/harness-token-meter": "workspace:*",
+    "@nexcorecode/harness-compaction-image-offload": "workspace:*"
   }
 }

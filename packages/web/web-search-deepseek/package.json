@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-web-search-deepseek",
+  "name": "@nexcorecode/harness-web-search-deepseek",
   "description": "DeepSeek-backed search provider (native web_search via the Anthropic-compatible API) for the DeepSeek Harness web capability seam (ctx.web)",
   "version": "0.2.2-rc.5",
   "publishConfig": {
@@ -32,30 +32,30 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-web": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-auth": "workspace:*"
+    "@nexcorecode/cordis": "workspace:~",
+    "@nexcorecode/harness-agent": "workspace:*",
+    "@nexcorecode/harness-credentials": "workspace:*",
+    "@nexcorecode/harness-launch-environment": "workspace:*",
+    "@nexcorecode/harness-session": "workspace:*",
+    "@nexcorecode/harness-web": "workspace:*",
+    "@nexcorecode/harness-deepseek-auth": "workspace:*"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@nexcorecode/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-credentials": "workspace:*",
-    "@deepseek-ai/dsh-credentials-local": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-account": "workspace:*",
-    "@deepseek-ai/dsh-http-proxy": "workspace:*",
-    "@deepseek-ai/dsh-launch-environment": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-llm-deepseek-account": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-web": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-auth": "workspace:*"
+    "@nexcorecode/cordis": "workspace:~",
+    "@nexcorecode/harness-agent": "workspace:*",
+    "@nexcorecode/harness-brand": "workspace:*",
+    "@nexcorecode/harness-credentials": "workspace:*",
+    "@nexcorecode/harness-credentials-local": "workspace:*",
+    "@nexcorecode/harness-deepseek-account": "workspace:*",
+    "@nexcorecode/harness-http-proxy": "workspace:*",
+    "@nexcorecode/harness-launch-environment": "workspace:*",
+    "@nexcorecode/harness-llm": "workspace:*",
+    "@nexcorecode/harness-llm-deepseek-account": "workspace:*",
+    "@nexcorecode/harness-session": "workspace:*",
+    "@nexcorecode/harness-web": "workspace:*",
+    "@nexcorecode/harness-deepseek-auth": "workspace:*"
   }
 }

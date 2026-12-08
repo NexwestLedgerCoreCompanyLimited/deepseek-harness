@@ -7,10 +7,10 @@ import {
   IconTrashOutlineRegular,
   Switch,
   Tooltip,
-} from '@deepseek-ai/dsh-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
-import type { ObservableSnapshot, PropsStore } from '@deepseek-ai/dsh-client-store'
-import type { ConfigFormSnapshot } from '@deepseek-ai/dsh-client-ui-settings/client'
+} from '@nexcorecode/harness-client-ui-primitives'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@nexcorecode/harness-client-ui-slots'
+import type { ObservableSnapshot, PropsStore } from '@nexcorecode/harness-client-store'
+import type { ConfigFormSnapshot } from '@nexcorecode/harness-client-ui-settings/client'
 import type { Config } from '../config.ts'
 import defaults from '../defaults.ts'
 import type { createSettingsStore } from './store.ts'

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-fs-local",
+  "name": "@nexcorecode/harness-fs-local",
   "description": "Local-filesystem implementation of the DeepSeek Harness filesystem seam (ctx.fs)",
   "version": "0.2.2-rc.5",
   "publishConfig": {
@@ -32,19 +32,19 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/harness-fs": "workspace:*",
+    "@nexcorecode/cordis": "workspace:~"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
+    "@nexcorecode/harness-brand": "workspace:*",
     "chokidar": "5.0.0",
     "koffi": "3.1.1",
-    "@deepseek-ai/schemastery": "workspace:~",
-    "@deepseek-ai/dsh-fs-patch": "workspace:*"
+    "@nexcorecode/schemastery": "workspace:~",
+    "@nexcorecode/harness-fs-patch": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/harness-fs": "workspace:*",
+    "@nexcorecode/harness-llm": "workspace:*",
+    "@nexcorecode/cordis": "workspace:~"
   }
 }

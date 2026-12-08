@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
-import { syncedConfig } from '@deepseek-ai/dsh-client-test-runtime'
-import { apply as applyMenus, inject as injectMenus } from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
+import { syncedConfig } from '@nexcorecode/harness-client-test-runtime'
+import { apply as applyMenus, inject as injectMenus } from '@nexcorecode/harness-client-ui-context-menu/client'
+import { createSnapshotStore } from '@nexcorecode/harness-client-store'
 /**
  * The session-rename assembly chain on SlotTestRuntime (real apply, real
  * WorkspaceBrowser occupying the sidebar hole, the shipped row actions and
@@ -18,14 +18,14 @@ import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
  */
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
 import { act, cleanup, fireEvent, waitFor, within } from '@testing-library/react'
-import type { ISession } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { WorkspaceId } from '@deepseek-ai/dsh-api-workspace-controller/client'
-import { SessionSeq, type SessionId } from '@deepseek-ai/dsh-session/types'
-import type { PropsRenderSlots, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
-import { RemoteError, SlotTestRuntime, usePinnedBrowserLanguages } from '@deepseek-ai/dsh-client-test-runtime'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { MenuItemButton } from '@deepseek-ai/dsh-client-ui-primitives'
-import { apply, inject } from '@deepseek-ai/dsh-client-ui-workspace/client'
+import type { ISession } from '@nexcorecode/harness-api-session-controller/client'
+import type { WorkspaceId } from '@nexcorecode/harness-api-workspace-controller/client'
+import { SessionSeq, type SessionId } from '@nexcorecode/harness-session/types'
+import type { PropsRenderSlots, PropsRuntime } from '@nexcorecode/harness-client-ui-slots'
+import { RemoteError, SlotTestRuntime, usePinnedBrowserLanguages } from '@nexcorecode/harness-client-test-runtime'
+import { LocaleRuntime } from '@nexcorecode/harness-client-locale/client'
+import { MenuItemButton } from '@nexcorecode/harness-client-ui-primitives'
+import { apply, inject } from '@nexcorecode/harness-client-ui-workspace/client'
 import { SECTION_HOOK_CONTEXT, SECTION_INJECT } from './section-scroller.client.ts'
 
 // The service reads its initial locale from the browser; these specs assert

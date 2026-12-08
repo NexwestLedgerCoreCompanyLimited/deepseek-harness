@@ -9,24 +9,24 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, expect, it, vi } from 'vitest'
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
-import { Context } from '@deepseek-ai/cordis'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import AuthorizationService from '@deepseek-ai/dsh-authorization'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { credentialKey } from '@deepseek-ai/dsh-credentials'
-import LocalCredentials from '@deepseek-ai/dsh-credentials-local'
-import DeepSeekAccount, { type AccountClientMetadata } from '@deepseek-ai/dsh-deepseek-account'
-import LlmRuntime, { type StreamChunk } from '@deepseek-ai/dsh-llm'
-import * as AccountRoute from '@deepseek-ai/dsh-llm-deepseek-account'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import SessionStore, { type SessionId } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
+import * as NativeToolExecutor from '@nexcorecode/harness-tool-executor-native'
+import { Context } from '@nexcorecode/cordis'
+import Include from '@nexcorecode/cordis-plugin-include'
+import Loader from '@nexcorecode/cordis-plugin-loader'
+import AgentRegistry from '@nexcorecode/harness-agent'
+import AgentLoop from '@nexcorecode/harness-agent-loop'
+import AuthorizationService from '@nexcorecode/harness-authorization'
+import { brandString } from '@nexcorecode/harness-brand'
+import { credentialKey } from '@nexcorecode/harness-credentials'
+import LocalCredentials from '@nexcorecode/harness-credentials-local'
+import DeepSeekAccount, { type AccountClientMetadata } from '@nexcorecode/harness-deepseek-account'
+import LlmRuntime, { type StreamChunk } from '@nexcorecode/harness-llm'
+import * as AccountRoute from '@nexcorecode/harness-llm-deepseek-account'
+import DeepSeekAuth from '@nexcorecode/harness-deepseek-auth'
+import SessionStore, { type SessionId } from '@nexcorecode/harness-session'
+import SessionProjectionRegistry from '@nexcorecode/harness-session-projection'
+import SystemPrompt from '@nexcorecode/harness-system-prompt'
+import ToolRuntime from '@nexcorecode/harness-tools'
 import { profileComposition } from '../../../settings/settings/tests/profile-composition.ts'
 import { sourceModuleLoader, sse, start, user } from './helpers.ts'
 
@@ -107,17 +107,17 @@ async function boot(origin: string) {
   const ctx = new Context()
   cleanup.push(() => ctx.fiber.dispose())
   const modules = new Map<string, { module: unknown; config?: object }>([
-    ['@deepseek-ai/dsh-llm', { module: LlmRuntime }], ['@deepseek-ai/dsh-session', { module: SessionStore }],
-    ['@deepseek-ai/dsh-session-projection', { module: SessionProjectionRegistry }], ['@deepseek-ai/dsh-system-prompt', { module: SystemPrompt }],
-    ['@deepseek-ai/dsh-tools', { module: ToolRuntime }], ['@deepseek-ai/dsh-tool-executor-native', { module: NativeToolExecutor }],
-    ['@deepseek-ai/dsh-agent', { module: AgentRegistry }], ['@deepseek-ai/dsh-agent-loop', { module: AgentLoop, config: { agents: [] } }],
-    ['@deepseek-ai/dsh-credentials-local', { module: LocalCredentials, config: { path: join(home, '.credentials.yaml'), watch: false } }],
-    ['@deepseek-ai/dsh-authorization', { module: AuthorizationService }],
-    ['@deepseek-ai/dsh-deepseek-account', { module: DeepSeekAccount, config: {
+    ['@nexcorecode/harness-llm', { module: LlmRuntime }], ['@nexcorecode/harness-session', { module: SessionStore }],
+    ['@nexcorecode/harness-session-projection', { module: SessionProjectionRegistry }], ['@nexcorecode/harness-system-prompt', { module: SystemPrompt }],
+    ['@nexcorecode/harness-tools', { module: ToolRuntime }], ['@nexcorecode/harness-tool-executor-native', { module: NativeToolExecutor }],
+    ['@nexcorecode/harness-agent', { module: AgentRegistry }], ['@nexcorecode/harness-agent-loop', { module: AgentLoop, config: { agents: [] } }],
+    ['@nexcorecode/harness-credentials-local', { module: LocalCredentials, config: { path: join(home, '.credentials.yaml'), watch: false } }],
+    ['@nexcorecode/harness-authorization', { module: AuthorizationService }],
+    ['@nexcorecode/harness-deepseek-account', { module: DeepSeekAccount, config: {
       platformOrigin: origin, inferenceOrigin: origin, allowLoopbackHttp: true, logoutRetryDelayMs: 1,
     } }],
-    ['@deepseek-ai/dsh-deepseek-auth', { module: DeepSeekAuth }],
-    ['@deepseek-ai/dsh-llm-deepseek-account', { module: AccountRoute, config: { baseURL: `${origin}/anthropic` } }],
+    ['@nexcorecode/harness-deepseek-auth', { module: DeepSeekAuth }],
+    ['@nexcorecode/harness-llm-deepseek-account', { module: AccountRoute, config: { baseURL: `${origin}/anthropic` } }],
   ])
   await writeFile(join(home, 'cordis.yml'), JSON.stringify(
     [...modules].map(([name, { config }]) => ({ name, ...config === undefined ? {} : { config } })),

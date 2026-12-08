@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
-import type { Context } from '@deepseek-ai/cordis'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import type {} from '@deepseek-ai/dsh-tools'
+import type { Context } from '@nexcorecode/cordis'
+import { createUserMessage } from '@nexcorecode/harness-llm'
+import { defineContentToolFixture } from '@nexcorecode/harness-tool-testkit'
+import type {} from '@nexcorecode/harness-system-prompt'
+import type {} from '@nexcorecode/harness-tools'
 
 export const name = 'snapshot-in-history-series-start'
 export const inject = ['tools', 'systemPrompt']

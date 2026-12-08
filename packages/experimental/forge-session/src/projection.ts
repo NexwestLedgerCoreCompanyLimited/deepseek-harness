@@ -4,12 +4,12 @@
  */
 
 import { z } from 'zod'
-import { extractTextContent } from '@deepseek-ai/dsh-llm/message'
-import { pluginRecordOf, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionEventMap } from '@deepseek-ai/dsh-session'
-import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection'
-import type {} from '@deepseek-ai/dsh-tool-executor-ptc/types'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
+import { extractTextContent } from '@nexcorecode/harness-llm/message'
+import { pluginRecordOf, SessionSeq } from '@nexcorecode/harness-session'
+import type { SessionEvent, SessionEventMap } from '@nexcorecode/harness-session'
+import type { ProjectionDefinition } from '@nexcorecode/harness-session-projection'
+import type {} from '@nexcorecode/harness-tool-executor-ptc/types'
+import { assertNever } from '@nexcorecode/harness-util-values'
 import { commandIn, commandOf, pushedBranches, sameChangeRequestUrl } from './commands.ts'
 import type { CommandRules, PushedRef } from './commands.ts'
 import type { BindingOrigin, BindingRecord, BindingState, CommandEvidence, ForgeChangeRequestsState, PushedBranch } from './types.ts'

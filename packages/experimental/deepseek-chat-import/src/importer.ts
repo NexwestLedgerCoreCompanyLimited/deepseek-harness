@@ -10,11 +10,11 @@
 
 import { stat } from 'node:fs/promises'
 import { extname } from 'node:path'
-import type { ImageAttachmentRef, ImageMediaType, SaveImageAttachment } from '@deepseek-ai/dsh-attachment'
-import { brandNumber, brandString } from '@deepseek-ai/dsh-brand'
-import { Session, SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader, SessionId, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { SessionHandle } from '@deepseek-ai/dsh-session-persistence'
+import type { ImageAttachmentRef, ImageMediaType, SaveImageAttachment } from '@nexcorecode/harness-attachment'
+import { brandNumber, brandString } from '@nexcorecode/harness-brand'
+import { Session, SESSION_FORMAT_VERSION } from '@nexcorecode/harness-session'
+import type { SessionEvent, SessionHeader, SessionId, SessionLogOffset } from '@nexcorecode/harness-session'
+import type { SessionHandle } from '@nexcorecode/harness-session-persistence'
 import { convertConversation, selectBranch } from './conversation.ts'
 import type { ConvertConversationOptions, ConvertedConversation } from './conversation.ts'
 import {

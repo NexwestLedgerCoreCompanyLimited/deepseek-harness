@@ -6,15 +6,15 @@
  * entry, installation-carried bundles, and unaddressable rows stay protected by their own rules.
  */
 export const PROTECTED_PLUGINS: ReadonlySet<string> = new Set([
-  '@deepseek-ai/dsh-plugin-manager', '@deepseek-ai/cordis-plugin-loader',
-  '@deepseek-ai/cordis-plugin-include', '@deepseek-ai/dsh-api-gateway',
-  '@deepseek-ai/dsh-host-webserver', '@deepseek-ai/dsh-client-modules',
-  '@deepseek-ai/dsh-client-ui-plugin-manager',
-  '@deepseek-ai/dsh-host-plugin-inventory', '@deepseek-ai/dsh-typert-registry',
-  '@deepseek-ai/dsh-api-remotes', '@deepseek-ai/dsh-api-remote-access',
-  '@deepseek-ai/cordis-plugin-timer', '@deepseek-ai/dsh-client-connection',
-  '@deepseek-ai/dsh-host-frontend-static', '@deepseek-ai/dsh-tools',
-  '@deepseek-ai/dsh-hmr',
+  '@nexcorecode/harness-plugin-manager', '@nexcorecode/cordis-plugin-loader',
+  '@nexcorecode/cordis-plugin-include', '@nexcorecode/harness-api-gateway',
+  '@nexcorecode/harness-host-webserver', '@nexcorecode/harness-client-modules',
+  '@nexcorecode/harness-client-ui-plugin-manager',
+  '@nexcorecode/harness-host-plugin-inventory', '@nexcorecode/harness-typert-registry',
+  '@nexcorecode/harness-api-remotes', '@nexcorecode/harness-api-remote-access',
+  '@nexcorecode/cordis-plugin-timer', '@nexcorecode/harness-client-connection',
+  '@nexcorecode/harness-host-frontend-static', '@nexcorecode/harness-tools',
+  '@nexcorecode/harness-hmr',
 ])
 
 /**
@@ -23,14 +23,14 @@ export const PROTECTED_PLUGINS: ReadonlySet<string> = new Set([
  * Their Host availability and activation stay intact.
  */
 export const HIDDEN_BUNDLES: ReadonlySet<string> = new Set([
-  '@deepseek-ai/dsh-base',
-  '@deepseek-ai/dsh-web-app',
-  '@deepseek-ai/dsh-headless',
-  '@deepseek-ai/dsh-sdk-app',
-  '@deepseek-ai/dsh-acp-app',
-  '@deepseek-ai/dsh-sdk-minimal',
-  '@deepseek-ai/dsh-experimental-tool-worktree',
-  '@deepseek-ai/dsh-cua-mcp',
+  '@nexcorecode/harness-base',
+  '@nexcorecode/harness-web-app',
+  '@nexcorecode/harness-headless',
+  '@nexcorecode/harness-sdk-app',
+  '@nexcorecode/harness-acp-app',
+  '@nexcorecode/harness-sdk-minimal',
+  '@nexcorecode/harness-experimental-tool-worktree',
+  '@nexcorecode/harness-cua-mcp',
 ])
 
 /**
@@ -38,9 +38,9 @@ export const HIDDEN_BUNDLES: ReadonlySet<string> = new Set([
  * this list, decides whether a bundle appears on the main list.
  */
 export const EXTENSION_BUNDLES: readonly string[] = [
-  '@deepseek-ai/dsh-experimental-voice-input-bundle',
-  '@deepseek-ai/dsh-experimental-plugin-market-bundle',
-  '@deepseek-ai/dsh-experimental-auto-review',
+  '@nexcorecode/harness-experimental-voice-input-bundle',
+  '@nexcorecode/harness-experimental-plugin-market-bundle',
+  '@nexcorecode/harness-experimental-auto-review',
 ]
 
 /**
@@ -48,39 +48,39 @@ export const EXTENSION_BUNDLES: readonly string[] = [
  * which includes every eligible bundle, ranks them last in this order.
  */
 export const MORE_BUNDLES: readonly string[] = [
-  '@deepseek-ai/dsh-personalized-recommendations',
-  '@deepseek-ai/dsh-experimental-inspector-profile',
-  '@deepseek-ai/dsh-cua-bundle',
-  '@deepseek-ai/dsh-timeline',
-  '@deepseek-ai/dsh-experimental-terminal-bundle',
-  '@deepseek-ai/dsh-experimental-cot-translation-bundle',
-  '@deepseek-ai/dsh-experimental-session-search',
-  '@deepseek-ai/dsh-experimental-session-titles-bundle',
-  '@deepseek-ai/dsh-experimental-badge-skill-bundle',
-  '@deepseek-ai/dsh-experimental-ralph-bundle',
-  '@deepseek-ai/dsh-deepseek-chat-import',
-  '@deepseek-ai/dsh-subagent-codex',
-  '@deepseek-ai/dsh-subagent-claude-code',
+  '@nexcorecode/harness-personalized-recommendations',
+  '@nexcorecode/harness-experimental-inspector-profile',
+  '@nexcorecode/harness-cua-bundle',
+  '@nexcorecode/harness-timeline',
+  '@nexcorecode/harness-experimental-terminal-bundle',
+  '@nexcorecode/harness-experimental-cot-translation-bundle',
+  '@nexcorecode/harness-experimental-session-search',
+  '@nexcorecode/harness-experimental-session-titles-bundle',
+  '@nexcorecode/harness-experimental-badge-skill-bundle',
+  '@nexcorecode/harness-experimental-ralph-bundle',
+  '@nexcorecode/harness-deepseek-chat-import',
+  '@nexcorecode/harness-subagent-codex',
+  '@nexcorecode/harness-subagent-claude-code',
 ]
 
 /** Official bundles the plugin manager marks with the Experimental badge. */
 export const EXPERIMENTAL_BUNDLES: ReadonlySet<string> = new Set([
-  '@deepseek-ai/dsh-personalized-recommendations',
-  '@deepseek-ai/dsh-cua-bundle',
-  '@deepseek-ai/dsh-cua-mcp',
-  '@deepseek-ai/dsh-timeline',
-  '@deepseek-ai/dsh-experimental-terminal-bundle',
-  '@deepseek-ai/dsh-experimental-voice-input-bundle',
-  '@deepseek-ai/dsh-experimental-auto-review',
-  '@deepseek-ai/dsh-experimental-inspector-profile',
-  '@deepseek-ai/dsh-experimental-forge-bundle',
-  '@deepseek-ai/dsh-experimental-tool-worktree',
-  '@deepseek-ai/dsh-experimental-cot-translation-bundle',
-  '@deepseek-ai/dsh-experimental-session-search',
-  '@deepseek-ai/dsh-experimental-session-titles-bundle',
-  '@deepseek-ai/dsh-experimental-badge-skill-bundle',
-  '@deepseek-ai/dsh-experimental-ralph-bundle',
-  '@deepseek-ai/dsh-experimental-plugin-market-bundle',
-  '@deepseek-ai/dsh-experimental-liveshare',
-  '@deepseek-ai/dsh-deepseek-chat-import',
+  '@nexcorecode/harness-personalized-recommendations',
+  '@nexcorecode/harness-cua-bundle',
+  '@nexcorecode/harness-cua-mcp',
+  '@nexcorecode/harness-timeline',
+  '@nexcorecode/harness-experimental-terminal-bundle',
+  '@nexcorecode/harness-experimental-voice-input-bundle',
+  '@nexcorecode/harness-experimental-auto-review',
+  '@nexcorecode/harness-experimental-inspector-profile',
+  '@nexcorecode/harness-experimental-forge-bundle',
+  '@nexcorecode/harness-experimental-tool-worktree',
+  '@nexcorecode/harness-experimental-cot-translation-bundle',
+  '@nexcorecode/harness-experimental-session-search',
+  '@nexcorecode/harness-experimental-session-titles-bundle',
+  '@nexcorecode/harness-experimental-badge-skill-bundle',
+  '@nexcorecode/harness-experimental-ralph-bundle',
+  '@nexcorecode/harness-experimental-plugin-market-bundle',
+  '@nexcorecode/harness-experimental-liveshare',
+  '@nexcorecode/harness-deepseek-chat-import',
 ])

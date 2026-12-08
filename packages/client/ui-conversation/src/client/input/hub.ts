@@ -4,18 +4,18 @@
  * catalog subscription. Saved drafts enter the model before the first lookup
  * returns; Session-scope disposal releases the shell and its resources.
  */
-import type {} from '@deepseek-ai/dsh-client-product-analytics/client'
-import type { PlanProjection } from '@deepseek-ai/dsh-plan-mode/types'
-import type { GoalProjection } from '@deepseek-ai/dsh-goal/types'
-import type { Context } from '@deepseek-ai/cordis'
+import type {} from '@nexcorecode/harness-client-product-analytics/client'
+import type { PlanProjection } from '@nexcorecode/harness-plan-mode/types'
+import type { GoalProjection } from '@nexcorecode/harness-goal/types'
+import type { Context } from '@nexcorecode/cordis'
 import type {
   ISessions, SessionBinding, SessionFace, SessionReference, SessionSnapshot,
-} from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SessionId, SessionSeq } from '@deepseek-ai/dsh-session/types'
-import type { TranslateNS } from '@deepseek-ai/dsh-client-locale/client'
-import type { InboxState } from '@deepseek-ai/dsh-agent/types'
-import type { ModelSelectionProjection } from '@deepseek-ai/dsh-agent/types'
-import type { ObservableSnapshot } from '@deepseek-ai/dsh-client-store'
+} from '@nexcorecode/harness-api-session-controller/client'
+import type { SessionId, SessionSeq } from '@nexcorecode/harness-session/types'
+import type { TranslateNS } from '@nexcorecode/harness-client-locale/client'
+import type { InboxState } from '@nexcorecode/harness-agent/types'
+import type { ModelSelectionProjection } from '@nexcorecode/harness-agent/types'
+import type { ObservableSnapshot } from '@nexcorecode/harness-client-store'
 import type {
   DraftAttachmentId, DraftAttachmentSerializationResult, DraftInitializationOptions, DraftInitializationResult, InputState,
   InputTriggerController, SessionInputResolver, SessionInput, SubmitOutcome,
@@ -54,7 +54,7 @@ interface ConversationAttachmentFace {
   releaseDraftAttachment(id: DraftAttachmentId): void
 }
 
-declare module '@deepseek-ai/dsh-api-session-controller/client' {
+declare module '@nexcorecode/harness-api-session-controller/client' {
   interface SessionReferenceSourceMap {
     /** A Session whose composer draft holds attachments, kept without its event connection. */
     draft: unknown

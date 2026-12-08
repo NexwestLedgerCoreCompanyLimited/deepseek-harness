@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-hmr",
+  "name": "@nexcorecode/harness-client-hmr",
   "description": "Web client graph and rebuilt-bundle delivery over an authenticated Remote stream",
   "version": "0.2.2-rc.5",
   "publishConfig": {
@@ -40,12 +40,12 @@
   "dsh": {
     "client": {
       "external": [
-        "@deepseek-ai/dsh-api-gateway/client"
+        "@nexcorecode/harness-api-gateway/client"
       ],
       "inject": [
-        "@deepseek-ai/dsh-api-gateway",
-        "@deepseek-ai/dsh-api-remote-access",
-        "@deepseek-ai/dsh-client-modules"
+        "@nexcorecode/harness-api-gateway",
+        "@nexcorecode/harness-api-remote-access",
+        "@nexcorecode/harness-client-modules"
       ],
       "platform": "web",
       "immediately": true
@@ -53,20 +53,20 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-deque": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@nexcorecode/harness-deque": "workspace:*",
+    "@nexcorecode/harness-typert-protocol": "workspace:*",
+    "@nexcorecode/schemastery": "workspace:~",
     "zod": "4.6.6"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-api-gateway": "workspace:*",
-    "@deepseek-ai/dsh-api-remote-access": "workspace:*",
-    "@deepseek-ai/dsh-client-modules": "workspace:*"
+    "@nexcorecode/cordis": "workspace:~",
+    "@nexcorecode/cordis-plugin-loader": "workspace:~",
+    "@nexcorecode/harness-api-gateway": "workspace:*",
+    "@nexcorecode/harness-api-remote-access": "workspace:*",
+    "@nexcorecode/harness-client-modules": "workspace:*"
   },
   "files": [
     "locale/*.json",

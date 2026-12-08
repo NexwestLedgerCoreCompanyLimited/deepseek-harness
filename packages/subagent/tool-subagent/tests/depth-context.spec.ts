@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { assembleContextFor } from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { Context } from '@deepseek-ai/cordis'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import { assembleContextFor } from '@nexcorecode/harness-agent'
+import type { Agent } from '@nexcorecode/harness-agent'
+import type { Context } from '@nexcorecode/cordis'
+import type { SessionId } from '@nexcorecode/harness-session'
 import * as tool from '../src/index.ts'
 import { disposeSetupProvider, modelSelectionSetupAgent, setup } from './harness.ts'
 import { mountScriptedProvider } from './scripted-provider.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@nexcorecode/harness-brand'
 
 /** Read the current tool-owned depth context through real prompt assembly. */
 async function depthContext(ctx: Context, agent?: Agent): Promise<string[]> {

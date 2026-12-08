@@ -27,14 +27,14 @@ On Windows, the uninstaller normally removes the two application-data directorie
 sh -c '
 rm -rf -- \
   "$HOME/.dsh" \
-  "$HOME/Library/Application Support/@deepseek-ai/dsh-desktop" \
+  "$HOME/Library/Application Support/@nexcorecode/harness-desktop" \
   "$HOME/Library/Logs/DeepSeek Harness" \
   "$HOME/Library/Preferences/com.deepseek.dsh.plist" \
   "$HOME/Library/Preferences/ByHost"/com.deepseek.dsh.ShipIt.*.plist \
   "$HOME/Library/Caches/com.deepseek.dsh" \
   "$HOME/Library/Caches/com.deepseek.dsh.ShipIt" \
   "$HOME/Library/HTTPStorages/com.deepseek.dsh" \
-  "$HOME/Library/Caches/@deepseek-aidsh-desktop-updater" \
+  "$HOME/Library/Caches/@nexcorecodeharness-desktop-updater" \
   "$(getconf DARWIN_USER_CACHE_DIR)/com.deepseek.dsh" \
   "$(getconf DARWIN_USER_CACHE_DIR)/com.deepseek.dsh.helper"
 '
@@ -44,8 +44,8 @@ rm -rf -- \
 $ErrorActionPreference = 'Stop'
 @(
     (Join-Path $env:USERPROFILE '.dsh'),
-    (Join-Path $env:APPDATA '@deepseek-ai\dsh-desktop'),
-    (Join-Path $env:LOCALAPPDATA '@deepseek-aidsh-desktop-updater')
+    (Join-Path $env:APPDATA '@nexcorecode\harness-desktop'),
+    (Join-Path $env:LOCALAPPDATA '@nexcorecodeharness-desktop-updater')
 ) | ForEach-Object {
     if (Test-Path -LiteralPath $_) {
         Remove-Item -LiteralPath $_ -Recurse -Force

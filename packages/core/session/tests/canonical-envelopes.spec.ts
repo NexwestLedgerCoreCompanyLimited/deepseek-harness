@@ -1,5 +1,5 @@
-import { Context } from '@deepseek-ai/cordis'
-import { createMessage, createSystemMessage, createToolResultMessage, createUserMessage, type ToolCallId } from '@deepseek-ai/dsh-llm'
+import { Context } from '@nexcorecode/cordis'
+import { createMessage, createSystemMessage, createToolResultMessage, createUserMessage, type ToolCallId } from '@nexcorecode/harness-llm'
 import { describe, expect, expectTypeOf, it, vi } from 'vitest'
 import SessionStore, {
   adoptSessionEvent,
@@ -14,8 +14,8 @@ import SessionStore, {
   type SurfaceEventType,
   type SurfaceIntent,
   type SurfaceOp,
-} from '@deepseek-ai/dsh-session'
-import { brandString } from '@deepseek-ai/dsh-brand'
+} from '@nexcorecode/harness-session'
+import { brandString } from '@nexcorecode/harness-brand'
 
 const id = brandString<SessionId>('canonical-envelopes')
 const header = { version: SESSION_FORMAT_VERSION, id, createdAt: 1, isSeeded: false } as const

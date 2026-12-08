@@ -1,9 +1,9 @@
 /** Recover cards from `action-card` blocks in answers and decisions from plugin records. */
 import { z } from 'zod'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { AssistantMessage } from '@deepseek-ai/dsh-llm'
-import { pluginRecordOf, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection'
+import { brandString } from '@nexcorecode/harness-brand'
+import type { AssistantMessage } from '@nexcorecode/harness-llm'
+import { pluginRecordOf, SessionLogOffset } from '@nexcorecode/harness-session'
+import type { ProjectionDefinition } from '@nexcorecode/harness-session-projection'
 import { actionCardFences } from './fence.ts'
 import type { ActionCardId } from './types.ts'
 

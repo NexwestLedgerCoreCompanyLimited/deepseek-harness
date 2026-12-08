@@ -1,33 +1,33 @@
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
+import { executeToolFixture } from '@nexcorecode/harness-tool-testkit'
+import * as NativeToolExecutor from '@nexcorecode/harness-tool-executor-native'
 import { mkdtempSync, rmSync } from 'node:fs'
-import { provideWorkingDirectoryFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { provideWorkingDirectoryFixture } from '@nexcorecode/harness-agent-loop-testkit'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import { ShellExecutor } from '@deepseek-ai/dsh-shell'
-import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellProcess, ShellRunResult } from '@deepseek-ai/dsh-shell'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime, { TOOL_ABORTED, TOOL_ABORTED_BEFORE_DISPATCH } from '@deepseek-ai/dsh-tools'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import LocalJobRegistry from '@deepseek-ai/dsh-jobs-local'
-import * as ToolJobs from '@deepseek-ai/dsh-tool-jobs'
-import ApprovalService from '@deepseek-ai/dsh-user-approval'
-import type { ApprovalOutcome } from '@deepseek-ai/dsh-user-approval'
-import { LocalBashExecutor } from '@deepseek-ai/dsh-bash-local'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import SandboxPolicyService from '@deepseek-ai/dsh-sandbox-policy'
-import { escalationHintMarker, sandboxDenialMarker } from '@deepseek-ai/dsh-sandbox'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as ToolBash from '@deepseek-ai/dsh-tool-bash'
-import * as BashEnvPlugin from '@deepseek-ai/dsh-shell-env'
+import { Context } from '@nexcorecode/cordis'
+import type { ToolCallId } from '@nexcorecode/harness-llm'
+import { ShellExecutor } from '@nexcorecode/harness-shell'
+import type { ShellExecRequest, ShellExecSpec, ShellExecution, ShellProcess, ShellRunResult } from '@nexcorecode/harness-shell'
+import SystemPrompt from '@nexcorecode/harness-system-prompt'
+import ToolRuntime, { TOOL_ABORTED, TOOL_ABORTED_BEFORE_DISPATCH } from '@nexcorecode/harness-tools'
+import AgentRegistry from '@nexcorecode/harness-agent'
+import type { Agent } from '@nexcorecode/harness-agent'
+import type { SessionId } from '@nexcorecode/harness-session'
+import LocalJobRegistry from '@nexcorecode/harness-jobs-local'
+import * as ToolJobs from '@nexcorecode/harness-tool-jobs'
+import ApprovalService from '@nexcorecode/harness-user-approval'
+import type { ApprovalOutcome } from '@nexcorecode/harness-user-approval'
+import { LocalBashExecutor } from '@nexcorecode/harness-bash-local'
+import LocalSubprocessRuntime from '@nexcorecode/harness-subprocess-local'
+import SandboxPolicyService from '@nexcorecode/harness-sandbox-policy'
+import { escalationHintMarker, sandboxDenialMarker } from '@nexcorecode/harness-sandbox'
+import SessionProjectionRegistry from '@nexcorecode/harness-session-projection'
+import * as ToolBash from '@nexcorecode/harness-tool-bash'
+import * as BashEnvPlugin from '@nexcorecode/harness-shell-env'
 import { processOutcome } from '../src/background.ts'
 import { renderJobRead, renderResult } from '../src/render.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@nexcorecode/harness-brand'
 
 /** Use the newest id returned by the real registry, including settled jobs. */
 function currentId(ctx: Context, owner?: Agent): string {
@@ -645,7 +645,7 @@ describe('background execution through the job runtime', () => {
       isError: true,
       error: { info: { name: 'ToolContextUnavailableError', code: 'TOOL_CONTEXT_UNAVAILABLE' } },
     })
-    expect(text(result)).toContain('background jobs unavailable: load @deepseek-ai/dsh-jobs and @deepseek-ai/dsh-tool-jobs')
+    expect(text(result)).toContain('background jobs unavailable: load @nexcorecode/harness-jobs and @nexcorecode/harness-tool-jobs')
   })
 
   it('a pre-aborted call is skipped before the process starts', async () => {

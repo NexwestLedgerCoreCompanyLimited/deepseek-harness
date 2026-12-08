@@ -7,7 +7,7 @@
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
   "license": "MIT",
-  "name": "@deepseek-ai/dsh-client-ui-plugin-recommendations",
+  "name": "@nexcorecode/harness-client-ui-plugin-recommendations",
   "description": "Official plugin card body with catalog text and enabling",
   "repository": {
     "type": "git",
@@ -31,34 +31,34 @@
     "client": {
       "platform": "web",
       "inject": [
-        "@deepseek-ai/dsh-api-remotes",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-plugin-manager",
-        "@deepseek-ai/dsh-client-ui-action-cards"
+        "@nexcorecode/harness-api-remotes",
+        "@nexcorecode/harness-client-locale",
+        "@nexcorecode/harness-client-ui-plugin-manager",
+        "@nexcorecode/harness-client-ui-action-cards"
       ]
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-api-remotes": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
+    "@nexcorecode/harness-brand": "workspace:*",
+    "@nexcorecode/cordis": "workspace:~",
+    "@nexcorecode/harness-session": "workspace:*",
+    "@nexcorecode/harness-api-remotes": "workspace:*",
+    "@nexcorecode/harness-client-locale": "workspace:*",
+    "@nexcorecode/harness-client-ui-slots": "workspace:*",
+    "@nexcorecode/harness-client-ui-primitives": "workspace:*",
     "react": "^18.2.0",
-    "@deepseek-ai/dsh-plugin-recommendations": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-plugin-manager": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/dsh-package-manifest": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-action-cards": "workspace:*",
-    "@deepseek-ai/dsh-action-cards": "workspace:*",
+    "@nexcorecode/harness-plugin-recommendations": "workspace:*",
+    "@nexcorecode/harness-client-store": "workspace:*",
+    "@nexcorecode/harness-client-ui-plugin-manager": "workspace:*",
+    "@nexcorecode/harness-typert-protocol": "workspace:*",
+    "@nexcorecode/harness-package-manifest": "workspace:*",
+    "@nexcorecode/harness-client-ui-action-cards": "workspace:*",
+    "@nexcorecode/harness-action-cards": "workspace:*",
     "zod": "4.6.6",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*"
+    "@nexcorecode/harness-client-test-runtime": "workspace:*"
   },
   "files": [
     "locale/*.json",

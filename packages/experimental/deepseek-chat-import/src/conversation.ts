@@ -12,17 +12,17 @@
  */
 
 import { createHash } from 'node:crypto'
-import type { AttachmentId, FileAttachmentRef, ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
-import { brandNumber, brandString } from '@deepseek-ai/dsh-brand'
+import type { AttachmentId, FileAttachmentRef, ImageAttachmentRef } from '@nexcorecode/harness-attachment'
+import { brandNumber, brandString } from '@nexcorecode/harness-brand'
 import type {
   AssistantMessage, ContentBlock, LlmFailure, MessageId, SystemMessage, ToolCallBlock, ToolCallId, ToolResultMessage,
   UserMessage,
-} from '@deepseek-ai/dsh-llm'
-import type { SessionEvent, SessionSeq } from '@deepseek-ai/dsh-session'
-import { normalizeSessionTitle } from '@deepseek-ai/dsh-session-title'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
-import { formatFetchOutput, formatSearchOutput, fetchMetaFromValue, searchMetaFromValue } from '@deepseek-ai/dsh-tool-web'
-import type { WebFetchResult, WebSearchResult } from '@deepseek-ai/dsh-web'
+} from '@nexcorecode/harness-llm'
+import type { SessionEvent, SessionSeq } from '@nexcorecode/harness-session'
+import { normalizeSessionTitle } from '@nexcorecode/harness-session-title'
+import type { JsonValue } from '@nexcorecode/harness-util-values'
+import { formatFetchOutput, formatSearchOutput, fetchMetaFromValue, searchMetaFromValue } from '@nexcorecode/harness-tool-web'
+import type { WebFetchResult, WebSearchResult } from '@nexcorecode/harness-web'
 import { parseExportTime, parseKnownFragment } from './format.ts'
 import type { ExportFileEntry, ExportMessage, ExportSessionFile, KnownFragment } from './format.ts'
 

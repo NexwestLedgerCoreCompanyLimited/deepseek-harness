@@ -5,18 +5,18 @@
  */
 
 import { describe, expect, it, vi } from 'vitest'
-import { Context, Service } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import SessionStore, { SESSION_FORMAT_VERSION, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import { Context, Service } from '@nexcorecode/cordis'
+import AgentRegistry from '@nexcorecode/harness-agent'
+import { createUserMessage } from '@nexcorecode/harness-llm'
+import SessionStore, { SESSION_FORMAT_VERSION, SessionSeq } from '@nexcorecode/harness-session'
+import type { SessionHeader, SessionId } from '@nexcorecode/harness-session'
+import SessionProjectionRegistry from '@nexcorecode/harness-session-projection'
 import {
   SessionQueryEngine,
   SessionQueryError,
   type SessionSearchHit,
   type SessionSearchRequest,
-} from '@deepseek-ai/dsh-session-query'
+} from '@nexcorecode/harness-session-query'
 import { createSessionTestRemote, testSessionPersistence, TEST_IMAGE_LIMITS } from './test-remote.ts'
 import { ApiSessionList } from '../src/list.ts'
 

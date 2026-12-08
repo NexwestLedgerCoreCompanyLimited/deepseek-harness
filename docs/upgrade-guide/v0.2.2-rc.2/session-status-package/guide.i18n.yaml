@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-rc.2/session-status-package/guide.md
 /:
-  en: 3ac349a835a29b14
-  zh: 2c0d4c7e3cfb59ca
-/session-status-moves-to-deepseek-ai-dsh-client-ui-session-status-and-completion-reminders-follow-host-reading-records:
-  en: fb71a29f84e6d36d
-  zh: 5f46ad954c473f7e
-/session-status-moves-to-deepseek-ai-dsh-client-ui-session-status-and-completion-reminders-follow-host-reading-records/change:
-  en: ec4737fe7f5e4839
-  zh: e68a22fe18216760
-/session-status-moves-to-deepseek-ai-dsh-client-ui-session-status-and-completion-reminders-follow-host-reading-records/migration:
-  en: 20d2b7a2809ffc2d
-  zh: 9ca5578f94130755
+  en: 1582a880b26225f0
+  zh: d0e1bd4dde598f3f
+/session-status-moves-to-nexcorecode-harness-client-ui-session-status-and-completion-reminders-follow-host-reading-records:
+  en: 49c5bb51225aca6d
+  zh: c6abf04297d9c38e
+/session-status-moves-to-nexcorecode-harness-client-ui-session-status-and-completion-reminders-follow-host-reading-records/change:
+  en: 8523a85c2f20517a
+  zh: 0594370e6c267b77
+/session-status-moves-to-nexcorecode-harness-client-ui-session-status-and-completion-reminders-follow-host-reading-records/migration:
+  en: 104d3c2d4727a604
+  zh: efabc162a7fdf40f

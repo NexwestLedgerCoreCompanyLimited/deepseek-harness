@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-personalized-recommendations",
+  "name": "@nexcorecode/harness-personalized-recommendations",
   "description": "Personalized pages and built-in plugin recommendations offered as cards below answers",
   "version": "0.2.2-rc.5",
   "icon": "./icon.svg",
@@ -37,32 +37,32 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-action-cards": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-action-cards": "workspace:*",
-    "@deepseek-ai/dsh-creation-recommendations": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-creation-recommendations": "workspace:*",
-    "@deepseek-ai/dsh-plugin-recommendations": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-plugin-recommendations": "workspace:*"
+    "@nexcorecode/harness-action-cards": "workspace:*",
+    "@nexcorecode/harness-client-ui-action-cards": "workspace:*",
+    "@nexcorecode/harness-creation-recommendations": "workspace:*",
+    "@nexcorecode/harness-client-ui-creation-recommendations": "workspace:*",
+    "@nexcorecode/harness-plugin-recommendations": "workspace:*",
+    "@nexcorecode/harness-client-ui-plugin-recommendations": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis-plugin-timer": "workspace:~",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-api-remote-access": "workspace:*",
-    "@deepseek-ai/dsh-app-boot": "workspace:*",
-    "@deepseek-ai/dsh-hmr": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-plugin-manager": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-skill": "workspace:*",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*",
-    "@deepseek-ai/dsh-tool-executor-native": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*"
+    "@nexcorecode/cordis": "workspace:~",
+    "@nexcorecode/cordis-plugin-include": "workspace:~",
+    "@nexcorecode/cordis-plugin-timer": "workspace:~",
+    "@nexcorecode/harness-agent": "workspace:*",
+    "@nexcorecode/harness-api-remote-access": "workspace:*",
+    "@nexcorecode/harness-app-boot": "workspace:*",
+    "@nexcorecode/harness-hmr": "workspace:*",
+    "@nexcorecode/harness-llm": "workspace:*",
+    "@nexcorecode/harness-plugin-manager": "workspace:*",
+    "@nexcorecode/harness-session": "workspace:*",
+    "@nexcorecode/harness-session-projection": "workspace:*",
+    "@nexcorecode/harness-skill": "workspace:*",
+    "@nexcorecode/harness-system-prompt": "workspace:*",
+    "@nexcorecode/harness-tool-executor-native": "workspace:*",
+    "@nexcorecode/harness-tools": "workspace:*"
   },
   "dsh": {
     "bundle": {

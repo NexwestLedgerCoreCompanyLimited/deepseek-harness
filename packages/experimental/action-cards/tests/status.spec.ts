@@ -1,7 +1,7 @@
 import { expect, it, vi } from 'vitest'
-import { agentEvents, type Agent, type PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { appendPluginRecord } from '@deepseek-ai/dsh-session'
+import { agentEvents, type Agent, type PreStepDecision } from '@nexcorecode/harness-agent'
+import { brandString } from '@nexcorecode/harness-brand'
+import { appendPluginRecord } from '@nexcorecode/harness-session'
 import ActionCards, { type ActionCardId } from '../src/index.ts'
 import { ACTION, fixture } from './fixture.ts'
 

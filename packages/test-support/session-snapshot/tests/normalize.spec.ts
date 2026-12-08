@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
-import { prepareSessionSnapshotFixtureForComparison } from '@deepseek-ai/dsh-llm-replay'
+import { SESSION_FORMAT_VERSION } from '@nexcorecode/harness-session'
+import { prepareSessionSnapshotFixtureForComparison } from '@nexcorecode/harness-llm-replay'
 import {
   type NormalizeContext,
   extractSnapshotSpillPaths,

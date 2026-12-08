@@ -1,9 +1,9 @@
 /** Package-private manager state used to place deterministic lifecycle races. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import type { Context } from '@nexcorecode/cordis'
+import type { Agent } from '@nexcorecode/harness-agent'
+import type { SessionId } from '@nexcorecode/harness-session'
+import { brandString } from '@nexcorecode/harness-brand'
 import type { SubagentRunId, SubagentResult } from '../src/types.ts'
 import type { LocalActivation } from '../src/activation.ts'
 import type SubagentManager from '../src/manager.ts'

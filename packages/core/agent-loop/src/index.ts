@@ -2,14 +2,14 @@
  * Concrete agent-loop plugin: creates scoped ReactLoopAgents, publishes them
  * through the agent/session registries, and owns their ordered teardown.
  *
- * @module @deepseek-ai/dsh-agent-loop
+ * @module @nexcorecode/harness-agent-loop
  */
-import type { Volatile } from '@deepseek-ai/cosmokit'
+import type { Volatile } from '@nexcorecode/cosmokit'
 
-import { Context, FiberState, Service } from '@deepseek-ai/cordis'
+import { Context, FiberState, Service } from '@nexcorecode/cordis'
 import { randomUUID } from 'node:crypto'
-import z from '@deepseek-ai/schemastery'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import z from '@nexcorecode/schemastery'
+import { brandString } from '@nexcorecode/harness-brand'
 import type {
   Agent,
   AgentFactory,
@@ -22,16 +22,16 @@ import type {
   ModelSelection,
   ModelSelectionProjectionState,
   InboxState,
-} from '@deepseek-ai/dsh-agent'
-import { modelSelectionProjectionDefinition } from '@deepseek-ai/dsh-agent'
-import { errorChain, type ReasoningEffortId } from '@deepseek-ai/dsh-llm'
-import { interruptedTurnClosers, SessionLogOffset, SessionPreparation } from '@deepseek-ai/dsh-session'
-import type { Session, SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import type {} from '@deepseek-ai/dsh-tools'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import { SessionPersistenceNotFoundError } from '@deepseek-ai/dsh-session-persistence'
-import type { SessionHandle, SessionPersistence } from '@deepseek-ai/dsh-session-persistence'
+} from '@nexcorecode/harness-agent'
+import { modelSelectionProjectionDefinition } from '@nexcorecode/harness-agent'
+import { errorChain, type ReasoningEffortId } from '@nexcorecode/harness-llm'
+import { interruptedTurnClosers, SessionLogOffset, SessionPreparation } from '@nexcorecode/harness-session'
+import type { Session, SessionHeader, SessionId } from '@nexcorecode/harness-session'
+import type {} from '@nexcorecode/harness-system-prompt'
+import type {} from '@nexcorecode/harness-tools'
+import type { ProjectionHandle } from '@nexcorecode/harness-session-projection'
+import { SessionPersistenceNotFoundError } from '@nexcorecode/harness-session-persistence'
+import type { SessionHandle, SessionPersistence } from '@nexcorecode/harness-session-persistence'
 import { ReactLoopAgent } from './agent.ts'
 import { inboxProjectionDefinition } from './inbox.ts'
 import { DEFAULT_MAX_PARALLEL_TOOL_CALLS } from './constants.ts'
@@ -172,7 +172,7 @@ interface AgentInitializationOptions {
   readonly signal?: AbortSignal | undefined
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@nexcorecode/cordis' {
   interface Context {
     agentLoop: AgentLoop
     /**

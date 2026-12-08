@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import type { Scope } from '@deepseek-ai/dsh-scope'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import SessionStore, { type SessionId } from '@deepseek-ai/dsh-session'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import CommandRuntime, { type CommandDefinitionId, parseCommand, type CommandDefinition } from '@deepseek-ai/dsh-commands'
-import { AttachmentStore } from '@deepseek-ai/dsh-attachment'
+import { Context } from '@nexcorecode/cordis'
+import { createScope } from '@nexcorecode/harness-scope'
+import type { Scope } from '@nexcorecode/harness-scope'
+import type { Agent } from '@nexcorecode/harness-agent'
+import SessionStore, { type SessionId } from '@nexcorecode/harness-session'
+import { brandString } from '@nexcorecode/harness-brand'
+import CommandRuntime, { type CommandDefinitionId, parseCommand, type CommandDefinition } from '@nexcorecode/harness-commands'
+import { AttachmentStore } from '@nexcorecode/harness-attachment'
 
 function command(name: string, text = `ran:${name}`): CommandDefinition {
   return {

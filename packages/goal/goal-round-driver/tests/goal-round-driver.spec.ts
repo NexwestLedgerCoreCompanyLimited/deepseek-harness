@@ -1,22 +1,22 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import { agentEvents } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { GoalId } from '@deepseek-ai/dsh-goal/types'
-import GoalService from '@deepseek-ai/dsh-goal'
-import type { GoalView } from '@deepseek-ai/dsh-goal'
-import { createUserMessage, LlmAdapter, LlmError  } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { UserMessage } from '@deepseek-ai/dsh-session'
-import type { SubagentRuntime } from '@deepseek-ai/dsh-subagent'
+import { Context } from '@nexcorecode/cordis'
+import type { Agent, PreStepDecision } from '@nexcorecode/harness-agent'
+import { agentEvents } from '@nexcorecode/harness-agent'
+import AgentLoop from '@nexcorecode/harness-agent-loop'
+import { mountAgentLoopTestDependencies } from '@nexcorecode/harness-agent-loop-testkit'
+import { brandString } from '@nexcorecode/harness-brand'
+import type { GoalId } from '@nexcorecode/harness-goal/types'
+import GoalService from '@nexcorecode/harness-goal'
+import type { GoalView } from '@nexcorecode/harness-goal'
+import { createUserMessage, LlmAdapter, LlmError  } from '@nexcorecode/harness-llm'
+import type { GenerateOptions, StreamChunk } from '@nexcorecode/harness-llm'
+import type { ContextFormed } from '@nexcorecode/harness-llm'
+import type { SessionId } from '@nexcorecode/harness-session'
+import type { UserMessage } from '@nexcorecode/harness-session'
+import type { SubagentRuntime } from '@nexcorecode/harness-subagent'
 import * as goalSession from '../src/index.ts'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@nexcorecode/harness-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

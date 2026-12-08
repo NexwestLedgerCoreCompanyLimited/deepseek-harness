@@ -1,10 +1,10 @@
 /** The MCP client host: configuration validation, instances below the host, probes, and authorization owners. */
 
 import { expect, it, onTestFinished } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import Tools from '@deepseek-ai/dsh-tools'
-import { McpClientHost, type ConfigInput } from '@deepseek-ai/dsh-mcp-client'
+import { Context } from '@nexcorecode/cordis'
+import SystemPrompt from '@nexcorecode/harness-system-prompt'
+import Tools from '@nexcorecode/harness-tools'
+import { McpClientHost, type ConfigInput } from '@nexcorecode/harness-mcp-client'
 import { authorize, oauthWorld } from './oauth-fixture.ts'
 import { startHttpMcpFixture } from './http-fixture.ts'
 

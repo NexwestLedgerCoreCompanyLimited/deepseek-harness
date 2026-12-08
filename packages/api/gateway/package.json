@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-api-gateway",
+  "name": "@nexcorecode/harness-api-gateway",
   "description": "Typert Remote Host dispatcher and Client API endpoint",
   "version": "0.2.2-rc.5",
   "publishConfig": {
@@ -39,8 +39,8 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-typert-registry",
-        "@deepseek-ai/dsh-client-connection"
+        "@nexcorecode/harness-typert-registry",
+        "@nexcorecode/harness-client-connection"
       ],
       "platform": "web",
       "immediately": true
@@ -63,26 +63,26 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-deque": "workspace:*",
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@nexcorecode/harness-deque": "workspace:*",
+    "@nexcorecode/harness-timeout": "workspace:*",
+    "@nexcorecode/schemastery": "workspace:~",
     "ws": "^8.21.3",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*"
+    "@nexcorecode/harness-typert-protocol": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-api-remote-access": "workspace:*",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-cmdline": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/dsh-remote-mock": "workspace:*",
-    "@deepseek-ai/dsh-typert-registry": "workspace:*",
-    "@deepseek-ai/dsh-util-crypto": "workspace:*",
+    "@nexcorecode/harness-api-remote-access": "workspace:*",
+    "@nexcorecode/harness-brand": "workspace:*",
+    "@nexcorecode/harness-cmdline": "workspace:*",
+    "@nexcorecode/harness-client-connection": "workspace:*",
+    "@nexcorecode/harness-host-webserver": "workspace:*",
+    "@nexcorecode/harness-remote-mock": "workspace:*",
+    "@nexcorecode/harness-typert-registry": "workspace:*",
+    "@nexcorecode/harness-util-crypto": "workspace:*",
     "@types/ws": "^8.18.1",
-    "@deepseek-ai/cordis": "workspace:~",
+    "@nexcorecode/cordis": "workspace:~",
     "zod": "4.6.6"
   }
 }

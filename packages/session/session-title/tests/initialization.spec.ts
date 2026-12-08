@@ -1,13 +1,13 @@
 /** Live title input remains owned while projection registration is pending. */
-import { Context, FiberState } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import LlmRuntime, { createUserMessage, markAgentLoopRequest } from '@deepseek-ai/dsh-llm'
-import SessionStore, { type Session } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { SessionTitleProviderId } from '@deepseek-ai/dsh-session-title/types'
-import SessionTitleService, { type SessionTitleProviderRequest } from '@deepseek-ai/dsh-session-title'
-import { deepFreeze } from '@deepseek-ai/dsh-util-values'
+import { Context, FiberState } from '@nexcorecode/cordis'
+import AgentRegistry from '@nexcorecode/harness-agent'
+import LlmRuntime, { createUserMessage, markAgentLoopRequest } from '@nexcorecode/harness-llm'
+import SessionStore, { type Session } from '@nexcorecode/harness-session'
+import SessionProjectionRegistry from '@nexcorecode/harness-session-projection'
+import { brandString } from '@nexcorecode/harness-brand'
+import type { SessionTitleProviderId } from '@nexcorecode/harness-session-title/types'
+import SessionTitleService, { type SessionTitleProviderRequest } from '@nexcorecode/harness-session-title'
+import { deepFreeze } from '@nexcorecode/harness-util-values'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 
 const CONFIG = { fallbackMaxWords: 8, fallbackMaxBytes: 64, maxTitleBytes: 256 }

@@ -5,30 +5,30 @@
 /:
   en: 6ffef394821a2841
   zh: 1410a5b46b97d9c7
-/deepseek-ai-dsh-api-gateway:
-  en: 7c37b852461967b9
-  zh: c6f7a5be7225c73b
-/deepseek-ai-dsh-api-gateway/summary:
-  en: 501e60ed5d702873
-  zh: 031d5e35ef579337
-/deepseek-ai-dsh-api-gateway/table-of-contents:
+/nexcorecode-harness-api-gateway:
+  en: 56d74a291685137d
+  zh: b358b3faf88c683e
+/nexcorecode-harness-api-gateway/summary:
+  en: 9e955868ed72939f
+  zh: 68e0fd4545cb61cb
+/nexcorecode-harness-api-gateway/table-of-contents:
   en: d9859219cdb0f367
   zh: 2a3cfa8cb786e327
-/deepseek-ai-dsh-api-gateway/host-service-typertgatewayservice-ctx-key-typertgateway:
+/nexcorecode-harness-api-gateway/host-service-typertgatewayservice-ctx-key-typertgateway:
   en: 99788727be88f6db
   zh: 750fd190bc1b8de0
-/deepseek-ai-dsh-api-gateway/client-service-clientremote-ctx-key-remote:
+/nexcorecode-harness-api-gateway/client-service-clientremote-ctx-key-remote:
   en: 610e48ec8d772f85
   zh: 627da164fc8297ba
-/deepseek-ai-dsh-api-gateway/model-experience:
+/nexcorecode-harness-api-gateway/model-experience:
   en: 6cb309d3378f035d
   zh: 998042a02ee32850
-/deepseek-ai-dsh-api-gateway/model-experience/kv-cache-effect:
+/nexcorecode-harness-api-gateway/model-experience/kv-cache-effect:
   en: af5abeee32f2d93b
   zh: b320bb727a223a13
-/deepseek-ai-dsh-api-gateway/known-limitations-and-deferred-work:
+/nexcorecode-harness-api-gateway/known-limitations-and-deferred-work:
   en: 00e4276db8a0ec93
   zh: 1d157d909f131fff
-/deepseek-ai-dsh-api-gateway/known-limitations-and-deferred-work/dev-note:
+/nexcorecode-harness-api-gateway/known-limitations-and-deferred-work/dev-note:
   en: 10727471030aee01
   zh: e6bee82abd12127d

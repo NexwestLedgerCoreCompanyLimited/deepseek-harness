@@ -3,7 +3,7 @@ description: "Sign in through the system browser and keep the account credential
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-deepseek-account
+# @nexcorecode/harness-deepseek-account
 
 English | [中文](README.zh.md)
 

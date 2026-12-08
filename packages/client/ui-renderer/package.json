@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-renderer",
+  "name": "@nexcorecode/harness-client-ui-renderer",
   "description": "Browser UI renderer: React slot bindings, ctx.uiRenderer, and the assembled application root",
   "version": "0.2.2-rc.5",
   "publishConfig": {
@@ -28,7 +28,7 @@
   },
   "dsh": {
     "client": {
-      "inject": ["@deepseek-ai/dsh-client-modules"],
+      "inject": ["@nexcorecode/harness-client-modules"],
       "platform": "web",
       "immediately": true
     }
@@ -39,18 +39,18 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-client-modules": "workspace:*",
+    "@nexcorecode/cordis": "workspace:~",
+    "@nexcorecode/harness-client-test-runtime": "workspace:*",
+    "@nexcorecode/harness-client-ui-slots": "workspace:*",
+    "@nexcorecode/harness-client-modules": "workspace:*",
     "@types/use-sync-external-store": "^1.5.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "use-sync-external-store": "1.6.0",
-    "@deepseek-ai/dsh-package-manifest": "workspace:*"
+    "@nexcorecode/harness-package-manifest": "workspace:*"
   },
   "files": [
     "locale/*.json",

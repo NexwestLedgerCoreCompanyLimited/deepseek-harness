@@ -1,13 +1,13 @@
 /** Prompt assembly must not omit plan guidance during activation. */
-import { Context } from '@deepseek-ai/cordis'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import PlanModeController from '@deepseek-ai/dsh-plan-mode'
-import { Session, type SessionId } from '@deepseek-ai/dsh-session'
+import { Context } from '@nexcorecode/cordis'
+import AgentLoop from '@nexcorecode/harness-agent-loop'
+import { mountAgentLoopTestDependencies } from '@nexcorecode/harness-agent-loop-testkit'
+import { createUserMessage } from '@nexcorecode/harness-llm'
+import PlanModeController from '@nexcorecode/harness-plan-mode'
+import { Session, type SessionId } from '@nexcorecode/harness-session'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@nexcorecode/harness-brand'
 
 describe('plan-mode activation', () => {
   it.each([false, true])('rejects premature requests with restored active=%s, then includes the complete plan contribution', async (active) => {

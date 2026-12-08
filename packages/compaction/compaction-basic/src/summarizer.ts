@@ -1,16 +1,16 @@
 /**
  * Default one-shot summarization and durable checkpoint framing.
  *
- * @module @deepseek-ai/dsh-compaction-basic/summarizer
+ * @module @nexcorecode/harness-compaction-basic/summarizer
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { contentHasImage, BlockAssembler, LlmError } from '@deepseek-ai/dsh-llm'
-import { deepFreeze } from '@deepseek-ai/dsh-util-values'
+import type { Context } from '@nexcorecode/cordis'
+import { contentHasImage, BlockAssembler, LlmError } from '@nexcorecode/harness-llm'
+import { deepFreeze } from '@nexcorecode/harness-util-values'
 import type {
   ContentBlock, FinishReason, GenerateOptions, Message, RequestMessage, TokenUsage, ToolSchema,
-} from '@deepseek-ai/dsh-llm'
-import type { Agent } from '@deepseek-ai/dsh-agent'
+} from '@nexcorecode/harness-llm'
+import type { Agent } from '@nexcorecode/harness-agent'
 
 interface SummaryConfig {
   readonly summarizationProvider: string

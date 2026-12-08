@@ -1,6 +1,6 @@
 /** Bind the source-owned permission UI to its generated Remote contribution. */
-import type { Context } from '@deepseek-ai/cordis'
-import cuaRemote from '@deepseek-ai/dsh-cua/remote'
+import type { Context } from '@nexcorecode/cordis'
+import cuaRemote from '@nexcorecode/harness-cua/remote'
 import { mountCuaPermissions } from './mount.ts'
 
 export { inject } from './mount.ts'

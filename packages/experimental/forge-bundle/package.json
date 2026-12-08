@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-experimental-forge-bundle",
+  "name": "@nexcorecode/harness-experimental-forge-bundle",
   "description": "Experimental change request panel and worktree option for Sessions in Git repositories",
   "version": "0.2.2-rc.5",
   "icon": "./icon.svg",
@@ -37,19 +37,19 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-experimental-client-ui-forge": "workspace:*",
-    "@deepseek-ai/dsh-experimental-forge": "workspace:*",
-    "@deepseek-ai/dsh-experimental-forge-github": "workspace:*",
-    "@deepseek-ai/dsh-experimental-forge-session": "workspace:*",
-    "@deepseek-ai/dsh-experimental-tool-worktree": "workspace:*",
-    "@deepseek-ai/dsh-experimental-worktree": "workspace:*",
-    "@deepseek-ai/dsh-forge-gitlab": "workspace:*"
+    "@nexcorecode/harness-experimental-client-ui-forge": "workspace:*",
+    "@nexcorecode/harness-experimental-forge": "workspace:*",
+    "@nexcorecode/harness-experimental-forge-github": "workspace:*",
+    "@nexcorecode/harness-experimental-forge-session": "workspace:*",
+    "@nexcorecode/harness-experimental-tool-worktree": "workspace:*",
+    "@nexcorecode/harness-experimental-worktree": "workspace:*",
+    "@nexcorecode/harness-forge-gitlab": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/cordis": "workspace:~"
   },
   "dsh": {
     "bundle": {

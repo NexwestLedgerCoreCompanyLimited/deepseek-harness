@@ -1,16 +1,16 @@
 /** The `agent-loop` settings section layered over the composition entry. */
 
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
+import * as NativeToolExecutor from '@nexcorecode/harness-tool-executor-native'
 import { expect, it, onTestFinished } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import SessionStore from '@deepseek-ai/dsh-session'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import { Context } from '@nexcorecode/cordis'
+import LlmRuntime from '@nexcorecode/harness-llm'
+import SessionStore from '@nexcorecode/harness-session'
+import SystemPrompt from '@nexcorecode/harness-system-prompt'
+import ToolRuntime from '@nexcorecode/harness-tools'
+import AgentRegistry from '@nexcorecode/harness-agent'
+import SessionProjectionRegistry from '@nexcorecode/harness-session-projection'
 import { liveConfig } from '../../../settings/settings/tests/live-config.ts'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
+import AgentLoop from '@nexcorecode/harness-agent-loop'
 
 async function boot(maxParallelToolCalls?: number) {
   const ctx = new Context()

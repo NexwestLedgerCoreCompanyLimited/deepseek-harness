@@ -1,6 +1,6 @@
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import type {} from '@deepseek-ai/dsh-tools'
+import type { Context } from '@nexcorecode/cordis'
+import type {} from '@nexcorecode/harness-system-prompt'
+import type {} from '@nexcorecode/harness-tools'
 
 export const name = 'in-history-prompt-update'
 export const inject = ['systemPrompt']

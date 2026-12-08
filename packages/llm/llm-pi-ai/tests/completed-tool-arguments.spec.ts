@@ -1,17 +1,17 @@
 /** Completed provider arguments fail before a malformed call can enter successful history or dispatch. */
 
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import LlmRuntime, { BlockAssembler, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { StreamChunk } from '@deepseek-ai/dsh-llm'
-import { PiAiAdapter } from '@deepseek-ai/dsh-llm-pi-ai'
-import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@deepseek-ai/dsh-agent-loop-testkit'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { defineContentToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import { Context } from '@nexcorecode/cordis'
+import LlmRuntime, { BlockAssembler, createUserMessage } from '@nexcorecode/harness-llm'
+import type { StreamChunk } from '@nexcorecode/harness-llm'
+import { PiAiAdapter } from '@nexcorecode/harness-llm-pi-ai'
+import { mountAgentLoopTestDependencies, mountAgentLoopTestHarness } from '@nexcorecode/harness-agent-loop-testkit'
+import type { SessionId } from '@nexcorecode/harness-session'
+import { defineContentToolFixture } from '@nexcorecode/harness-tool-testkit'
 import { resolveProfiles } from '../src/config.ts'
 import { memoryAuth } from './auth-double.ts'
 import { anthropicFrame, anthropicMessageStart, closeMockServers, mockServer } from './mock-server.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@nexcorecode/harness-brand'
 
 afterEach(closeMockServers)
 

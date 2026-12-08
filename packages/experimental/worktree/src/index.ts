@@ -4,19 +4,19 @@
  * removed checkout.
  */
 
-import { Context, Service, type Volatile } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-fs'
-import type { SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
-import type {} from '@deepseek-ai/dsh-settings'
-import { appendPluginRecord } from '@deepseek-ai/dsh-session'
-import type { Session } from '@deepseek-ai/dsh-session'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import { MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
+import { Context, Service, type Volatile } from '@nexcorecode/cordis'
+import z from '@nexcorecode/schemastery'
+import type { Agent } from '@nexcorecode/harness-agent'
+import type {} from '@nexcorecode/harness-fs'
+import type { SandboxExecutionPolicy } from '@nexcorecode/harness-sandbox'
+import type {} from '@nexcorecode/harness-sandbox-policy'
+import type {} from '@nexcorecode/harness-settings'
+import { appendPluginRecord } from '@nexcorecode/harness-session'
+import type { Session } from '@nexcorecode/harness-session'
+import type { ProjectionHandle } from '@nexcorecode/harness-session-projection'
+import type {} from '@nexcorecode/harness-working-directory'
+import { HarnessError } from '@nexcorecode/harness-error'
+import { MAX_TIMER_DELAY_MS } from '@nexcorecode/harness-timeout'
 import { within, WorktreeReclamation } from './archive.ts'
 import { WorktreeError } from './error.ts'
 import { PREPARE_DIRECTORY } from './directory.ts'
@@ -80,7 +80,7 @@ const REMOTE_REFS = 'refs/remotes/'
 /** Runs one confined Git command; output with an exit code outside `allowedExitCodes` throws. */
 type GitRun = (directory: string, args: string[], allowedExitCodes?: number[], env?: NodeJS.ProcessEnv) => ReturnType<typeof runCommand>
 
-declare module '@deepseek-ai/cordis' {
+declare module '@nexcorecode/cordis' {
   interface Context {
     worktrees: WorktreeService
   }

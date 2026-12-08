@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
+  "name": "@nexcorecode/harness-client-ui-sidebar-documentpreview",
   "description": "Extensible Sidebar previews for Office documents, spreadsheets, Markdown, code, images, PDF, HTML, and plain text",
   "version": "0.2.2-rc.5",
   "publishConfig": {
@@ -29,16 +29,16 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-gateway",
-        "@deepseek-ai/dsh-api-workspace-files",
-        "@deepseek-ai/dsh-client-resources",
-        "@deepseek-ai/dsh-client-ui-sidebar-right",
-        "@deepseek-ai/dsh-client-ui-session",
-        "@deepseek-ai/dsh-api-remotes",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-settings",
-        "@deepseek-ai/dsh-client-ui-file-drag",
-        "@deepseek-ai/dsh-client-ui-context-menu"
+        "@nexcorecode/harness-api-gateway",
+        "@nexcorecode/harness-api-workspace-files",
+        "@nexcorecode/harness-client-resources",
+        "@nexcorecode/harness-client-ui-sidebar-right",
+        "@nexcorecode/harness-client-ui-session",
+        "@nexcorecode/harness-api-remotes",
+        "@nexcorecode/harness-client-locale",
+        "@nexcorecode/harness-client-ui-settings",
+        "@nexcorecode/harness-client-ui-file-drag",
+        "@nexcorecode/harness-client-ui-context-menu"
       ],
       "platform": "web"
     }
@@ -49,31 +49,31 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-api-gateway": "workspace:*",
-    "@deepseek-ai/dsh-api-remotes": "workspace:*",
-    "@deepseek-ai/dsh-api-workspace-files": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-resources": "workspace:*",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-dockkit": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-session": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-settings": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-sidebar-files": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-sidebar-right": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-office-kit": "workspace:*",
-    "@deepseek-ai/dsh-host-webserver": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-util-workspace-path": "workspace:*",
+    "@nexcorecode/harness-brand": "workspace:*",
+    "@nexcorecode/cordis": "workspace:~",
+    "@nexcorecode/harness-api-gateway": "workspace:*",
+    "@nexcorecode/harness-api-remotes": "workspace:*",
+    "@nexcorecode/harness-api-workspace-files": "workspace:*",
+    "@nexcorecode/harness-client-connection": "workspace:*",
+    "@nexcorecode/harness-client-locale": "workspace:*",
+    "@nexcorecode/harness-client-resources": "workspace:*",
+    "@nexcorecode/harness-client-store": "workspace:*",
+    "@nexcorecode/harness-client-test-runtime": "workspace:*",
+    "@nexcorecode/harness-client-ui-dockkit": "workspace:*",
+    "@nexcorecode/harness-client-ui-primitives": "workspace:*",
+    "@nexcorecode/harness-client-ui-renderer": "workspace:*",
+    "@nexcorecode/harness-client-ui-session": "workspace:*",
+    "@nexcorecode/harness-client-ui-settings": "workspace:*",
+    "@nexcorecode/harness-client-ui-sidebar-files": "workspace:*",
+    "@nexcorecode/harness-client-ui-sidebar-right": "workspace:*",
+    "@nexcorecode/harness-client-ui-slots": "workspace:*",
+    "@nexcorecode/harness-office-kit": "workspace:*",
+    "@nexcorecode/harness-host-webserver": "workspace:*",
+    "@nexcorecode/harness-session": "workspace:*",
+    "@nexcorecode/harness-util-workspace-path": "workspace:*",
     "@fortune-sheet/core": "1.0.4",
     "@fortune-sheet/react": "1.0.4",
     "@testing-library/react": "^16.3.3",
@@ -89,9 +89,9 @@
     "react-dom": "^18.2.0",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
     "yaml": "^2.9.0",
-    "@deepseek-ai/dsh-client-ui-file-drag": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-context-menu": "workspace:*",
-    "@deepseek-ai/dsh-client-config": "workspace:*"
+    "@nexcorecode/harness-client-ui-file-drag": "workspace:*",
+    "@nexcorecode/harness-client-ui-context-menu": "workspace:*",
+    "@nexcorecode/harness-client-config": "workspace:*"
   },
   "files": [
     "locale/*.json",
@@ -104,6 +104,6 @@
     "src"
   ],
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@nexcorecode/schemastery": "workspace:~"
   }
 }

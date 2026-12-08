@@ -1,13 +1,13 @@
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { unsupportedModel, unsupportedInbox } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { Session, type SessionId } from '@deepseek-ai/dsh-session'
+import SessionProjectionRegistry from '@nexcorecode/harness-session-projection'
+import { Context } from '@nexcorecode/cordis'
+import AgentRegistry from '@nexcorecode/harness-agent'
+import type { Agent } from '@nexcorecode/harness-agent'
+import { unsupportedModel, unsupportedInbox } from '@nexcorecode/harness-agent-loop-testkit'
+import { Session, type SessionId } from '@nexcorecode/harness-session'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { BrowserSessionError, SessionResources } from '../src/index.ts'
 import type { BrowserSessionErrorCode } from '../src/index.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@nexcorecode/harness-brand'
 
 const contexts: Context[] = []
 

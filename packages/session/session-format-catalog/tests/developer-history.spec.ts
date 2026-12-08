@@ -1,16 +1,16 @@
 /** Initial and incremental tool definitions survive current-format restoration and forks. */
 import { describe, expect, expectTypeOf, it } from 'vitest'
-import { createDeveloperMessage } from '@deepseek-ai/dsh-llm'
-import type { ToolAdditionBlock, ToolSchema } from '@deepseek-ai/dsh-llm'
-import { Session, type SessionId, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader } from '@deepseek-ai/dsh-session'
-import { buildForkSeed } from '@deepseek-ai/dsh-session/fork'
-import { createSessionFormatCatalog } from '@deepseek-ai/dsh-session-format'
-import { restoreReleasedV4Artifact } from '@deepseek-ai/dsh-session-format-v3-to-v4'
+import { createDeveloperMessage } from '@nexcorecode/harness-llm'
+import type { ToolAdditionBlock, ToolSchema } from '@nexcorecode/harness-llm'
+import { Session, type SessionId, SessionLogOffset } from '@nexcorecode/harness-session'
+import type { SessionEvent, SessionHeader } from '@nexcorecode/harness-session'
+import { buildForkSeed } from '@nexcorecode/harness-session/fork'
+import { createSessionFormatCatalog } from '@nexcorecode/harness-session-format'
+import { restoreReleasedV4Artifact } from '@nexcorecode/harness-session-format-v3-to-v4'
 import { sessionFormatCatalogOptions } from '../src/generated.ts'
-import type { SessionFormatEvent } from '@deepseek-ai/dsh-session-format'
+import type { SessionFormatEvent } from '@nexcorecode/harness-session-format'
 import { sessionFormatCatalog } from '../src/index.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@nexcorecode/harness-brand'
 
 function restore(session: Session): Session {
   const header = { ...session.header, delegationDepth: 0 }

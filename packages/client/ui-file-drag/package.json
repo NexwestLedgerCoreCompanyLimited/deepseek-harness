@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-file-drag",
+  "name": "@nexcorecode/harness-client-ui-file-drag",
   "description": "Application-owned file drag transfers and localized failure feedback",
   "version": "0.2.2-rc.5",
   "publishConfig": {
@@ -29,7 +29,7 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-client-ui-layout"
+        "@nexcorecode/harness-client-ui-layout"
       ],
       "platform": "web"
     }
@@ -40,20 +40,20 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-layout": "workspace:*",
+    "@nexcorecode/cordis": "workspace:~",
+    "@nexcorecode/harness-client-store": "workspace:*",
+    "@nexcorecode/harness-client-ui-slots": "workspace:*",
+    "@nexcorecode/harness-client-ui-primitives": "workspace:*",
+    "@nexcorecode/harness-client-ui-renderer": "workspace:*",
+    "@nexcorecode/harness-client-ui-layout": "workspace:*",
     "react": "^18.2.0",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-util-file-drag": "workspace:*",
-    "@deepseek-ai/dsh-util-crypto": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*"
+    "@nexcorecode/harness-client-test-runtime": "workspace:*",
+    "@nexcorecode/harness-util-file-drag": "workspace:*",
+    "@nexcorecode/harness-util-crypto": "workspace:*",
+    "@nexcorecode/harness-client-locale": "workspace:*"
   },
   "files": [
     "locale/*.json",

@@ -1,9 +1,9 @@
 /** Session panel section listing the current Session's subagents. */
 import { useCallback, useMemo } from 'react'
-import { HoverCardGroup } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { InjectFace, PropsLocale, PropsRenderFactories, PropsRuntime, PropsStore } from '@deepseek-ai/dsh-client-ui-slots'
+import { HoverCardGroup } from '@nexcorecode/harness-client-ui-primitives'
+import type { InjectFace, PropsLocale, PropsRenderFactories, PropsRuntime, PropsStore } from '@nexcorecode/harness-client-ui-slots'
 import type { NS } from './locales.ts'
-import type { PanelDetailsProps } from '@deepseek-ai/dsh-client-ui-session-panel/client'
+import type { PanelDetailsProps } from '@nexcorecode/harness-client-ui-session-panel/client'
 import {
   CatalogTree, deriveCatalogs, levelPreparer, progressOf, type Catalogs, type SubagentCatalogInjected, type SubagentCatalogSnapshot,
 } from './SubagentCatalog.tsx'

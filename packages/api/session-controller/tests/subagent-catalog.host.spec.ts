@@ -1,18 +1,18 @@
-import { Context } from '@deepseek-ai/cordis'
-import { provideWorkingDirectoryFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import SessionStore, { SESSION_FORMAT_VERSION, SessionSeq, type SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionEvent, SessionHeader } from '@deepseek-ai/dsh-session'
-import SubagentRuntime from '@deepseek-ai/dsh-subagent'
+import { Context } from '@nexcorecode/cordis'
+import { provideWorkingDirectoryFixture } from '@nexcorecode/harness-agent-loop-testkit'
+import AgentRegistry from '@nexcorecode/harness-agent'
+import SessionProjectionRegistry from '@nexcorecode/harness-session-projection'
+import type { Agent } from '@nexcorecode/harness-agent'
+import SessionStore, { SESSION_FORMAT_VERSION, SessionSeq, type SessionId } from '@nexcorecode/harness-session'
+import type { SessionEvent, SessionHeader } from '@nexcorecode/harness-session'
+import SubagentRuntime from '@nexcorecode/harness-subagent'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   createSessionTestController,
   installSessionReadTestServices,
   testSessionPersistence,
 } from './test-remote.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@nexcorecode/harness-brand'
 
 const defaults = {
   defaultModelSelection: () => ({ provider: 'fixture', model: 'fixture-model' }),

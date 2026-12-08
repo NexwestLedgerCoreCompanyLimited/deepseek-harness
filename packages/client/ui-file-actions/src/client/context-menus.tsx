@@ -1,11 +1,11 @@
 /** Original-file menu contributions owned by the file-action capability. */
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import type {} from '@deepseek-ai/dsh-api-workspace-files/remote'
-import type {} from '@deepseek-ai/dsh-api-session-controller/remote'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+import type { Context } from '@nexcorecode/cordis'
+import type {} from '@nexcorecode/harness-client-ui-context-menu/client'
+import type {} from '@nexcorecode/harness-api-workspace-files/remote'
+import type {} from '@nexcorecode/harness-api-session-controller/remote'
+import type { SessionId } from '@nexcorecode/harness-session/types'
 import type { FileActions, FileActionSource } from '../types.ts'
-import { fileMediaUrl } from '@deepseek-ai/dsh-util-workspace-path'
+import { fileMediaUrl } from '@nexcorecode/harness-util-workspace-path'
 import mime from 'mime'
 import type { FileActionKey } from './locales.ts'
 

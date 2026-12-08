@@ -5,23 +5,23 @@
  * the registry itself while plugins can register additional, enumerable facts
  * with effect-scoped disposal.
  *
- * @module @deepseek-ai/dsh-shell-env
+ * @module @nexcorecode/harness-shell-env
  */
 
 import { dirname } from 'node:path'
-import { Service, type Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { DSH_ENV_PREFIX } from '@deepseek-ai/dsh-shell'
-import type { DshEnvironment, DshEnvironmentKey } from '@deepseek-ai/dsh-shell'
-import { DSH_HOME_ENV, resolveDshHome } from '@deepseek-ai/dsh-home-paths'
+import { Service, type Context } from '@nexcorecode/cordis'
+import z from '@nexcorecode/schemastery'
+import { DSH_ENV_PREFIX } from '@nexcorecode/harness-shell'
+import type { DshEnvironment, DshEnvironmentKey } from '@nexcorecode/harness-shell'
+import { DSH_HOME_ENV, resolveDshHome } from '@nexcorecode/harness-home-paths'
 import { ShellEnvError } from './error.ts'
-import type { ToolExecution } from '@deepseek-ai/dsh-tools'
+import type { ToolExecution } from '@nexcorecode/harness-tools'
 // Declares `Context.profileContext`, the launcher-provided profile the built-ins read.
-import type {} from '@deepseek-ai/dsh-app-boot'
+import type {} from '@nexcorecode/harness-app-boot'
 
 export { ShellEnvError, type ShellEnvErrorCode } from './error.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@nexcorecode/cordis' {
   interface Context {
     shellEnv: ShellEnvRegistry
   }

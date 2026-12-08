@@ -48,33 +48,44 @@ Package names use `harness-` instead of `dsh-` because `dsh` abbreviates DeepSee
 - Frozen generations: archived Agent Notes under `.agents/notes/archived/`, release and historical-format files under `docs/persistence-changes/`, historical session fixtures that a `snapshot.yml` pins to a `sessionFormat.version`, and the `packages/session/session-format-v*-to-v*` migrations, which must keep matching the names that old sessions recorded.
 - The Session format: event types, discriminators and `SESSION_FORMAT_VERSION`.
 - Internal TypeScript identifiers such as `Dsh*` and internal unscoped `dsh-` names, unless a later milestone shows one to users.
-- Generated files are regenerated instead of edited: `pnpm-lock.yaml`, `THIRD_PARTY_NOTICES.md` and the generated catalogs.
+- The dependency catalog (`scripts/dependency-catalog/`, its generator and `docs/dependency-catalog.json`), which records the npm resolution of the published `@deepseek-ai/dsh` package. It changes when `@nexcorecode/harness` is published.
 
 ## Persisted package names
 
-Session logs record the package name of the plugin that produced a message in `source.plugin`; 533 snapshot lines hold such names, for example `@deepseek-ai/dsh-system-prompt`. After M1, new sessions record the `@nexcorecode/` names, while sessions recorded earlier keep the `@deepseek-ai/` names.
+The M1 audit found that Session format v4, the current version, records no package name as an identifier. Sessions in formats v0 to v3 record the plugin that produced a message in `source.plugin`, for example `@deepseek-ai/dsh-system-prompt`, and the v3-to-v4 migration maps that name to the `runtime-context` source. Sessions recorded before the rename therefore keep loading without an alias table, as long as the migrations and the frozen fixtures keep the old names:
 
-- The migration packages and historical fixtures keep the old names.
-- Every current reader that compares a recorded plugin name with a package name accepts the old name through one alias table owned by the session package, so B3 holds. M1 starts with an audit that lists each such comparison.
-- Current-generation snapshot outputs are regenerated with the snapshot refresh script, and every resulting diff is reviewed before commit.
+- The rename script keeps `@deepseek-ai/dsh-system-prompt` inside `packages/session/session-format-v*-to-v*`, and keeps the plugin name of every recorded plugin message source (`kind: 'plugin', plugin: '@deepseek-ai/…'`) in any file.
+- Session fixtures of an earlier format generation (`*.v<N>.jsonl` below the current version, and v0 `session[.<n>].jsonl` files) and the fixtures of scenarios that a `snapshot.yml` pins keep their text.
+- The tests of `session-format-v2-to-v3` and `session-format-v3-to-v4` cover B3 and pass after the rename (923 tests).
 
 ## Rename script
 
-- `scripts/nexcore-rename.ts` applies the mapping as exact string replacements to tracked text files and skips the paths in [Kept as is](#kept-as-is).
-- It renames no files or directories in M1, because workspace directories do not contain the scope.
-- It prints the number of replacements per file and fails when a change would touch a skipped path.
-- It is idempotent, and `--check` exits non-zero while anything is left to rename, which upstream merges and CI can use.
-- It runs first on one package group, the output is reviewed, and only then does it run on the whole repository.
+`scripts/nexcore-rename.ts` applies the mapping to tracked text files, and `scripts/nexcore-rename.spec.ts` covers each rule.
+
+- It renames the plain spelling, the escaped spellings in regular expressions and JSON, Windows paths, split path segments such as `join('node_modules', '@deepseek-ai', 'dsh-core')`, the dashed spelling of npm tarballs and heading slugs (`deepseek-ai-dsh-core`), and the joined spelling that Markdown anchors use (`deepseek-aidsh-core`).
+- It skips the paths in [Kept as is](#kept-as-is), the `plans/` directory and the licensing files, and it renames no files or directories, because workspace directories do not contain the scope.
+- It renames `pnpm-lock.yaml`, `THIRD_PARTY_NOTICES.md` and the generated catalogs in place; the generators' `--check` modes confirm the result.
+- The `no-unknown-casts` and `empty-catch` gates key their recorded allowances by a fingerprint of the finding's syntax tokens, so a renamed string inside a finding changes its fingerprint. The script moves each such allowance to the new fingerprint, and the recorded counts stay the same. The Cordis root gate needs no move, because its fingerprints hold no package name.
+- It writes nothing until every file and inventory has passed its checks. It is idempotent, and `--check` exits non-zero while anything is left to rename.
+
+To repeat the rename, for example after an upstream merge:
+
+1. Check that `npx tsx scripts/verify-translation-pairing.ts` passes.
+2. Run `node --experimental-strip-types scripts/nexcore-rename.ts`.
+3. Re-record the translation pairs that the rename changed on both sides with `npx tsx scripts/verify-translation-pairing.ts --write --all`. Step 1 makes this safe, because every pair was consistent before the rename.
+4. Run `pnpm install --frozen-lockfile` and the B1 checks. `@nexcorecode/harness-` is four characters longer than `@deepseek-ai/dsh-`, so `lint` can report a line over the 140-character limit; wrap it by hand.
+
+Step 2 on the M1 base commit produced the M1 tree in every file except the 639 translation records that step 3 re-records and one test line in `scripts/release/families.spec.ts` that step 4 wrapped.
 
 ## Milestones
 
 **M1 Package scope.**
 
-1. Audit the readers that compare persisted plugin names, and add the alias table with its regression test.
-2. Write the rename script, run it on `packages/util/`, and review the diff.
-3. Run it on the whole repository, including the scope constant in `scripts/rescope-vendor.ts` so later vendor syncs produce the new scope.
-4. Regenerate `pnpm-lock.yaml` with `pnpm install` under Node 24 and pnpm 11.28.5, and regenerate `THIRD_PARTY_NOTICES.md` and the generated catalogs.
-5. Run the B1 checks; refresh current-generation snapshots and SDK expected outputs where the plugin names appear.
+1. Audit the readers that compare persisted plugin names. Done: no alias table is needed.
+2. Write the rename script and its spec. Done.
+3. Run it on the whole repository, including the scope constant in `scripts/rescope-vendor.ts` so later vendor syncs produce the new scope. Done: 56,321 replacements in 7,751 files.
+4. Re-record the translation pairs and check the generated files. Done, except the third-party notices check, which needs the full install.
+5. Run the B1 checks on the owner's MacBook Air (see [Check environments](#check-environments)); refresh current-generation snapshots and SDK expected outputs where the plugin names appear.
 6. Add an upgrade guide entry for the package names and for `cordis.yml` profiles that name plugins by package.
 
 **M2 Surface.** Product name, the `nexcore` command with the `dsh` alias, icons from the NexCoreCode logo, window titles, the about dialog, README and website with their Chinese counterparts, and model-visible "DSH" wording in prompts. Changing prompt text changes model requests, so the affected snapshots need a re-recording with a DeepSeek API key, or a reviewed refresh where replay allows it.
@@ -87,9 +98,19 @@ Session logs record the package name of the plugin that produced a message in `s
 |---|---|
 | A change across 8,000 files is hard to review | Review the script, its mapping and its skip list instead of each line; one commit per milestone; `--check` shows that nothing was missed |
 | Every upstream release needs the rename before it merges | Run the script on the upstream release first; record the merge procedure in an Agent Note |
-| Old sessions stop resuming because their plugin names changed | Alias table and the B3 regression test |
+| Old sessions stop resuming because their plugin names changed | The migrations and frozen fixtures keep the old names; the migration tests cover B3 |
 | Prompt wording changes in M2 need re-recorded snapshots | Ask the owner for a DeepSeek API key for recording, or keep model-visible wording for a later milestone |
 | `@nexcorecode` on npm, the name and the trademark are not yet secured | Confirm npm scope ownership and run the trademark check before publishing (plan section 13) |
+
+## Check environments
+
+Long runs, including `build`, `lint` and the full test suites, run on the owner's MacBook Air, because the cloud sandbox cannot run them completely:
+
+- It blocks `cdn.sheetjs.com`, so `pnpm install` fails on `xlsx`. The cloud install leaves out `@nexcorecode/harness-client-ui-sidebar-documentpreview` and therefore `pdfjs-dist`, and the checks that load that package fail there.
+- `pnpm run lint` runs out of memory.
+- Tests that start workers or subprocesses on built `lib/` output need `build:artifacts` first.
+
+`pnpm run rescope-vendor:check` reports residue in `apps/web/tests/client-config-sync.e2e.ts`, where line 13 names `vendor/schemastery`. The M1 base commit reports the same residue, so it comes from upstream and is not part of this rename.
 
 ## Recovery
 

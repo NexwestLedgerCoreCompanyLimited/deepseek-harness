@@ -5,54 +5,54 @@
 /:
   en: c54342d0151b089c
   zh: 9ad6284f24c5e3f6
-/deepseek-ai-dsh-shell-env:
-  en: d26b77029fa722ab
-  zh: 8e6bed763372b561
-/deepseek-ai-dsh-shell-env/summary:
+/nexcorecode-harness-shell-env:
+  en: 303b589837137140
+  zh: 8f9e6d2dac315d91
+/nexcorecode-harness-shell-env/summary:
   en: 021be213f32988e1
   zh: f3ce1ef82377b4f4
-/deepseek-ai-dsh-shell-env/table-of-contents:
+/nexcorecode-harness-shell-env/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/deepseek-ai-dsh-shell-env/use-this-package:
+/nexcorecode-harness-shell-env/use-this-package:
   en: 34d2f05183df200f
   zh: 7753b97c91743901
-/deepseek-ai-dsh-shell-env/use-this-package/what-every-shell-call-receives:
-  en: bab0b75fb967d41a
-  zh: 8f636d9965d01ad1
-/deepseek-ai-dsh-shell-env/use-this-package/adding-your-own-environment-facts:
+/nexcorecode-harness-shell-env/use-this-package/what-every-shell-call-receives:
+  en: b18e56e9f85ef951
+  zh: d63cd8692939a60f
+/nexcorecode-harness-shell-env/use-this-package/adding-your-own-environment-facts:
   en: 14da34f853d089be
   zh: 5ad3942aa5321893
-/deepseek-ai-dsh-shell-env/use-this-package/choosing-the-harness-home:
-  en: 0041438f2b7f7e4f
-  zh: 93fa165b07adcdf4
-/deepseek-ai-dsh-shell-env/use-this-package/what-can-go-wrong:
+/nexcorecode-harness-shell-env/use-this-package/choosing-the-harness-home:
+  en: 223230cd66d3a701
+  zh: d75b7fa596cf2b42
+/nexcorecode-harness-shell-env/use-this-package/what-can-go-wrong:
   en: 737e5607cb1229cc
   zh: 835b3f225d91f6ea
-/deepseek-ai-dsh-shell-env/understand-the-implementation:
+/nexcorecode-harness-shell-env/understand-the-implementation:
   en: f782557ca8da3138
   zh: e8f0082b9692cacc
-/deepseek-ai-dsh-shell-env/understand-the-implementation/design-philosophy:
+/nexcorecode-harness-shell-env/understand-the-implementation/design-philosophy:
   en: 5438a951817526d9
   zh: 66459cdea830a8c8
-/deepseek-ai-dsh-shell-env/understand-the-implementation/source-map:
+/nexcorecode-harness-shell-env/understand-the-implementation/source-map:
   en: da18240c8c1dc687
   zh: a854ddaca8953832
-/deepseek-ai-dsh-shell-env/understand-the-implementation/collection:
+/nexcorecode-harness-shell-env/understand-the-implementation/collection:
   en: 0c2d7d5b2131630f
   zh: b44d4f0ddf89421b
-/deepseek-ai-dsh-shell-env/further-exploration:
-  en: 6a4175df7b7341c7
-  zh: 7885831274008502
-/deepseek-ai-dsh-shell-env/model-experience:
+/nexcorecode-harness-shell-env/further-exploration:
+  en: d4db60b8a3826c79
+  zh: 469d5077765a5a10
+/nexcorecode-harness-shell-env/model-experience:
   en: 8acf3cd9aeef5f55
   zh: 69725e78f73c2f16
-/deepseek-ai-dsh-shell-env/model-experience/kv-cache-effect:
+/nexcorecode-harness-shell-env/model-experience/kv-cache-effect:
   en: e95e649f0410fa75
   zh: b3d64877420b4c0d
-/deepseek-ai-dsh-shell-env/known-limitations-and-deferred-work:
+/nexcorecode-harness-shell-env/known-limitations-and-deferred-work:
   en: e61f29904019b35b
   zh: bfe2e8363d6c7e58
-/deepseek-ai-dsh-shell-env/known-limitations-and-deferred-work/dev-note:
+/nexcorecode-harness-shell-env/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 3bb0c20c93f16f98

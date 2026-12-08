@@ -8,8 +8,8 @@
  * select one by name.
  *
  * This package owns the Service Definition role of the capability seam. Service Providers
- * (`@deepseek-ai/dsh-subagent-spawn-in-process`, `-fork`, `-acp`) and the model-facing
- * consumer (`@deepseek-ai/dsh-tool-subagent`) are separate packages.
+ * (`@nexcorecode/harness-subagent-spawn-in-process`, `-fork`, `-acp`) and the model-facing
+ * consumer (`@nexcorecode/harness-tool-subagent`) are separate packages.
  *
  * `startActivation` establishes every child under the activation manager, which
  * owns execution, result delivery, and resource release. Local providers seed
@@ -25,23 +25,23 @@
  * serialization and hostile-input validation belong at real process, worker,
  * persistence, and model boundaries.
  *
- * @module @deepseek-ai/dsh-subagent
+ * @module @nexcorecode/harness-subagent
  */
-import type { Volatile } from '@deepseek-ai/cordis'
+import type { Volatile } from '@nexcorecode/cordis'
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import type {} from '@deepseek-ai/dsh-attachment'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { scopeTarget } from '@deepseek-ai/dsh-scope'
-import type { Scoped } from '@deepseek-ai/dsh-scope'
-import { assertObjectJsonSchema } from '@deepseek-ai/dsh-tools'
-import type { ContentBlock, MessageId } from '@deepseek-ai/dsh-llm'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { canonicalClientTimeZone } from '@deepseek-ai/dsh-util-time'
-import { Remote, RemoteError, TypertRemoteService, principalOf, type Principal } from '@deepseek-ai/dsh-typert-protocol'
+import { Context, Service } from '@nexcorecode/cordis'
+import z from '@nexcorecode/schemastery'
+import type {} from '@nexcorecode/harness-working-directory'
+import type {} from '@nexcorecode/harness-attachment'
+import { brandString } from '@nexcorecode/harness-brand'
+import { scopeTarget } from '@nexcorecode/harness-scope'
+import type { Scoped } from '@nexcorecode/harness-scope'
+import { assertObjectJsonSchema } from '@nexcorecode/harness-tools'
+import type { ContentBlock, MessageId } from '@nexcorecode/harness-llm'
+import type { Agent } from '@nexcorecode/harness-agent'
+import type { SessionId } from '@nexcorecode/harness-session'
+import { canonicalClientTimeZone } from '@nexcorecode/harness-util-time'
+import { Remote, RemoteError, TypertRemoteService, principalOf, type Principal } from '@nexcorecode/harness-typert-protocol'
 import {
   rejectPrompt, validateControlRequest,
 } from './control.ts'
@@ -128,7 +128,7 @@ export type { SubagentDescendantListEntry } from './list-children.ts'
 export type { SubagentRunEndInfo, SubagentRunInfo } from './types.ts'
 export type { SubagentCatalogEntry, SubagentIdentityProjection, SubagentTimingProjection } from './projection-types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@nexcorecode/cordis' {
   interface Context {
     subagents: SubagentRuntime
   }

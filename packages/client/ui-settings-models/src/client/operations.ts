@@ -5,11 +5,11 @@
  * failure codes and Remote namespaces stay in the apply world.
  */
 
-import type { Context as ClientContext } from '@deepseek-ai/cordis'
+import type { Context as ClientContext } from '@nexcorecode/cordis'
 import type {
   LlmDiscoveredModel, LlmModelDiscoveryRequest,
   SettingsNamespaceView, SettingsPathOpView,
-} from '@deepseek-ai/dsh-api-remotes/client'
+} from '@nexcorecode/harness-api-remotes/client'
 
 /** What one namespace write answered. */
 export type SettingsWriteOutcome =

@@ -1,11 +1,11 @@
 /** Render detection uses recorded tool names, not JSON spelling or quoted skill instructions. */
-import type { AttachmentId } from '@deepseek-ai/dsh-attachment'
-import { createToolResultMessage, createUserMessage, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { ImageBlock } from '@deepseek-ai/dsh-llm'
-import { Session, type SessionId } from '@deepseek-ai/dsh-session'
+import type { AttachmentId } from '@nexcorecode/harness-attachment'
+import { createToolResultMessage, createUserMessage, type ToolCallId } from '@nexcorecode/harness-llm'
+import type { ImageBlock } from '@nexcorecode/harness-llm'
+import { Session, type SessionId } from '@nexcorecode/harness-session'
 import { expect, it } from 'vitest'
 import { expectNoRenderContext, officeCalls, officeImages } from './fixtures/real-office.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@nexcorecode/harness-brand'
 
 it('collects displayed images from native results, inspect output and PTC additional context', () => {
   const session = Session.create(brandString<SessionId>('displayed-images'))

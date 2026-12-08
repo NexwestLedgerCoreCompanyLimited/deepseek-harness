@@ -1,12 +1,12 @@
 /** Discover the caller's entire subagent tree; the control plugin owns registration. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { defineTool, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
-import type { ToolDefinition } from '@deepseek-ai/dsh-tools'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import { ROOT_AGENT_NAME } from '@deepseek-ai/dsh-subagent'
-import type { SubagentDescendantListEntry } from '@deepseek-ai/dsh-subagent'
+import type { Context } from '@nexcorecode/cordis'
+import { defineTool, ToolContextUnavailableError } from '@nexcorecode/harness-tools'
+import type { ToolDefinition } from '@nexcorecode/harness-tools'
+import type { Agent } from '@nexcorecode/harness-agent'
+import type { SessionId } from '@nexcorecode/harness-session'
+import { ROOT_AGENT_NAME } from '@nexcorecode/harness-subagent'
+import type { SubagentDescendantListEntry } from '@nexcorecode/harness-subagent'
 
 
 type ListAgentsStatus = 'running' | 'inactive' | 'corrupt' | 'unsupported' | 'unavailable'

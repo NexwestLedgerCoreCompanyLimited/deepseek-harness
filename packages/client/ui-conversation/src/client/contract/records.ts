@@ -2,14 +2,14 @@
 // substructure references. Stable node and location stores make old snapshots
 // live readers rather than time-point views.
 
-import type { CommandId } from '@deepseek-ai/dsh-commands/types'
-import type { MessageId } from '@deepseek-ai/dsh-llm/types'
-import type { ContentBlock } from '@deepseek-ai/dsh-llm/types'
-import type { ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
-import type { LlmRetryEventData } from '@deepseek-ai/dsh-llm-retry/types'
-import type { TodoItem } from '@deepseek-ai/dsh-tool-todo/client'
+import type { CommandId } from '@nexcorecode/harness-commands/types'
+import type { MessageId } from '@nexcorecode/harness-llm/types'
+import type { ContentBlock } from '@nexcorecode/harness-llm/types'
+import type { ImageAttachmentRef } from '@nexcorecode/harness-attachment'
+import type { LlmRetryEventData } from '@nexcorecode/harness-llm-retry/types'
+import type { TodoItem } from '@nexcorecode/harness-tool-todo/client'
 import type { ContextProducerView, KnownContextForm } from './context-producer.ts'
-import type { PartialArguments } from '@deepseek-ai/dsh-util-values'
+import type { PartialArguments } from '@nexcorecode/harness-util-values'
 export type { TodoItem }
 
 /** Request configuration recorded for one provider call. */

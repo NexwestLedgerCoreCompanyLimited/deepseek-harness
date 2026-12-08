@@ -9,11 +9,11 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { mkdtemp, mkdir, rm, writeFile, realpath } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import Lsp, { type LspQueryRequest, type LspQueryResult } from '@deepseek-ai/dsh-lsp'
-import * as LspLocal from '@deepseek-ai/dsh-lsp-stdio'
+import { Context } from '@nexcorecode/cordis'
+import LocalSubprocessRuntime from '@nexcorecode/harness-subprocess-local'
+import LocalFileSystem from '@nexcorecode/harness-fs-local'
+import Lsp, { type LspQueryRequest, type LspQueryResult } from '@nexcorecode/harness-lsp'
+import * as LspLocal from '@nexcorecode/harness-lsp-stdio'
 
 // The server binary is a dev dependency of this package; resolve its pnpm-hoisted .bin path.
 const serverBin = join(

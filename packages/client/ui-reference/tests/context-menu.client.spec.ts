@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 /** Shared file menus insert references through the Session's real draft editor. */
 import { expect, it, onTestFinished, vi } from 'vitest'
-import { SlotTestRuntime } from '@deepseek-ai/dsh-client-test-runtime'
-import { MenuRegistry } from '@deepseek-ai/dsh-client-ui-context-menu/src/client/registry.ts'
-import { SessionInputShell } from '@deepseek-ai/dsh-client-ui-conversation/src/client/input/facade.ts'
-import { ComposerBlockRegistry } from '@deepseek-ai/dsh-client-ui-conversation/src/client/input/blocks.ts'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { ContextMenuTargetMap } from '@deepseek-ai/dsh-client-ui-context-menu/client'
+import { SlotTestRuntime } from '@nexcorecode/harness-client-test-runtime'
+import { MenuRegistry } from '@nexcorecode/harness-client-ui-context-menu/src/client/registry.ts'
+import { SessionInputShell } from '@nexcorecode/harness-client-ui-conversation/src/client/input/facade.ts'
+import { ComposerBlockRegistry } from '@nexcorecode/harness-client-ui-conversation/src/client/input/blocks.ts'
+import { LocaleRuntime } from '@nexcorecode/harness-client-locale/client'
+import type { SessionId } from '@nexcorecode/harness-session/types'
+import type { ContextMenuTargetMap } from '@nexcorecode/harness-client-ui-context-menu/client'
 import { registerReferenceMenu } from '../src/client/context-menu.ts'
 import { en, zh } from '../src/client/locales.ts'
 

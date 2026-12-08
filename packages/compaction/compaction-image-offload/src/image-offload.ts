@@ -1,7 +1,7 @@
 /** Select and log permanent image omissions in current model-request order. */
 
-import type { ContentBlock } from '@deepseek-ai/dsh-llm'
-import type { Session, SessionSeq } from '@deepseek-ai/dsh-session'
+import type { ContentBlock } from '@nexcorecode/harness-llm'
+import type { Session, SessionSeq } from '@nexcorecode/harness-session'
 import type { ImageOffloadTarget } from './projection.ts'
 
 /**

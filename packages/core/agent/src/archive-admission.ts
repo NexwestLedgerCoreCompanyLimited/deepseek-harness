@@ -4,12 +4,12 @@
  * archived with its work. Installed by the registry's constructor, so it
  * answers for every Agent the registry publishes.
  *
- * @module @deepseek-ai/dsh-agent
+ * @module @nexcorecode/harness-agent
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionActivity } from '@deepseek-ai/dsh-workspace'
+import type { Context } from '@nexcorecode/cordis'
+import type { SessionId } from '@nexcorecode/harness-session'
+import type { SessionActivity } from '@nexcorecode/harness-workspace'
 import type { Agent } from './types.ts'
 
 /**

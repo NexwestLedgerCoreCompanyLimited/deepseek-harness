@@ -1,14 +1,14 @@
 - insert:
     - id: office-kit
-      name: '@deepseek-ai/dsh-office-kit'
+      name: '@nexcorecode/harness-office-kit'
       config:
         outputDirectory: !!js dshHomePath('office-kit', 'outputs')
 
     - id: tool-office
-      name: '@deepseek-ai/dsh-tool-office'
+      name: '@nexcorecode/harness-tool-office'
 
     - id: skill-office
-      name: '@deepseek-ai/dsh-skill-office'
+      name: '@nexcorecode/harness-skill-office'
       disabled: false
       config:
         assetRoot: !!js process.cwd() + '/office-skills'

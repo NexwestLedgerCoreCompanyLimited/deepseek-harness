@@ -12,16 +12,16 @@
  * strings, and it models global+shadow named registries — this is a
  * per-session singleton with no global layer to merge.
  */
-import type {} from '@deepseek-ai/dsh-client-product-analytics/client'
-import { Service } from '@deepseek-ai/cordis'
-import type { Context } from '@deepseek-ai/cordis'
-import type { SessionBinding } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { WeakMapWithValues } from '@deepseek-ai/dsh-util-values'
+import type {} from '@nexcorecode/harness-client-product-analytics/client'
+import { Service } from '@nexcorecode/cordis'
+import type { Context } from '@nexcorecode/cordis'
+import type { SessionBinding } from '@nexcorecode/harness-api-session-controller/client'
+import type { SessionId } from '@nexcorecode/harness-session/types'
+import { WeakMapWithValues } from '@nexcorecode/harness-util-values'
 import { ModelCatalogDirectory } from './catalog.ts'
 import { ModelDirectory } from './directory.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@nexcorecode/cordis' {
   interface Context {
     modelDirectories: ModelDirectoryResolver
   }

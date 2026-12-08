@@ -1,8 +1,8 @@
-import { Context } from '@deepseek-ai/cordis'
-import { ConnectionAuthentication, HostConnectionService } from '@deepseek-ai/dsh-client-connection'
-import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
-import type { SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
-import type { SessionHandle } from '@deepseek-ai/dsh-session-persistence'
+import { Context } from '@nexcorecode/cordis'
+import { ConnectionAuthentication, HostConnectionService } from '@nexcorecode/harness-client-connection'
+import { SESSION_FORMAT_VERSION } from '@nexcorecode/harness-session'
+import type { SessionHeader, SessionId } from '@nexcorecode/harness-session'
+import type { SessionHandle } from '@nexcorecode/harness-session-persistence'
 import { strFromU8, unzipSync } from 'fflate'
 import { describe, expect, it } from 'vitest'
 import {

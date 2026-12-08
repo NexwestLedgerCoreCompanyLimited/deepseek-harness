@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-ui-trajectory",
+  "name": "@nexcorecode/harness-client-ui-trajectory",
   "description": "Trajectory event ledger and timing overview with live tool-result inspection",
   "version": "0.2.2-rc.5",
   "publishConfig": {
@@ -40,11 +40,11 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-session-controller",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-renderer",
-        "@deepseek-ai/dsh-client-ui-session"
+        "@nexcorecode/harness-api-session-controller",
+        "@nexcorecode/harness-client-locale",
+        "@nexcorecode/harness-client-ui-conversation",
+        "@nexcorecode/harness-client-ui-renderer",
+        "@nexcorecode/harness-client-ui-session"
       ],
       "platform": "web"
     }
@@ -55,35 +55,35 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-agent": "workspace:*",
-    "@deepseek-ai/dsh-client-locale": "workspace:*",
-    "@deepseek-ai/dsh-client-test-runtime": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-primitives": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-conversation": "workspace:*",
-    "@deepseek-ai/dsh-tool-executor-ptc": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-compaction": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
+    "@nexcorecode/harness-brand": "workspace:*",
+    "@nexcorecode/harness-agent": "workspace:*",
+    "@nexcorecode/harness-client-locale": "workspace:*",
+    "@nexcorecode/harness-client-test-runtime": "workspace:*",
+    "@nexcorecode/harness-client-ui-primitives": "workspace:*",
+    "@nexcorecode/harness-client-ui-conversation": "workspace:*",
+    "@nexcorecode/harness-tool-executor-ptc": "workspace:*",
+    "@nexcorecode/harness-util-values": "workspace:*",
+    "@nexcorecode/harness-client-ui-slots": "workspace:*",
+    "@nexcorecode/harness-compaction": "workspace:*",
+    "@nexcorecode/cordis": "workspace:~",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "@deepseek-ai/dsh-client-store": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-chat": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-api-session-controller": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-renderer": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-session": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-session-status": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-attachment": "workspace:*",
+    "@nexcorecode/harness-client-store": "workspace:*",
+    "@nexcorecode/harness-client-ui-chat": "workspace:*",
+    "@nexcorecode/harness-session": "workspace:*",
+    "@nexcorecode/harness-api-session-controller": "workspace:*",
+    "@nexcorecode/harness-client-ui-renderer": "workspace:*",
+    "@nexcorecode/harness-client-ui-session": "workspace:*",
+    "@nexcorecode/harness-client-ui-session-status": "workspace:*",
+    "@nexcorecode/harness-llm": "workspace:*",
+    "@nexcorecode/harness-attachment": "workspace:*",
     "@tanstack/react-virtual": "3.14.10",
     "diff": "^9.0.0",
-    "@deepseek-ai/dsh-api-gateway": "workspace:*",
-    "@deepseek-ai/dsh-tools": "workspace:*"
+    "@nexcorecode/harness-api-gateway": "workspace:*",
+    "@nexcorecode/harness-tools": "workspace:*"
   },
   "files": [
     "locale/*.json",
@@ -100,8 +100,8 @@
     "src"
   ],
   "dependencies": {
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
+    "@nexcorecode/harness-typert-protocol": "workspace:*",
     "zod": "4.6.6",
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@nexcorecode/schemastery": "workspace:~"
   }
 }

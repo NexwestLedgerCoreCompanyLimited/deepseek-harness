@@ -4,8 +4,8 @@
  * worktree option and creation card, and their Remote.
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import remote from '@deepseek-ai/dsh-experimental-client-ui-forge/remote'
+import type { Context } from '@nexcorecode/cordis'
+import remote from '@nexcorecode/harness-experimental-client-ui-forge/remote'
 import { mountForgePanel } from './mount.ts'
 
 export { inject } from './mount.ts'

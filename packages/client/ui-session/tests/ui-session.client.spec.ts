@@ -1,4 +1,4 @@
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@nexcorecode/cordis'
 import type {
   AgentContext,
   ISessions,
@@ -7,12 +7,12 @@ import type {
   SessionReference,
   SessionRetainInfo,
   SessionSnapshot,
-} from '@deepseek-ai/dsh-api-session-controller/client'
-import { MutableSessionEventSource } from '@deepseek-ai/dsh-api-session-controller/client'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { StaticRemoteAccess } from '@deepseek-ai/dsh-client-test-runtime'
-import type { HostObservable, RootStandardSourceContribution } from '@deepseek-ai/dsh-client-ui-slots'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
+} from '@nexcorecode/harness-api-session-controller/client'
+import { MutableSessionEventSource } from '@nexcorecode/harness-api-session-controller/client'
+import { createSnapshotStore } from '@nexcorecode/harness-client-store'
+import { StaticRemoteAccess } from '@nexcorecode/harness-client-test-runtime'
+import type { HostObservable, RootStandardSourceContribution } from '@nexcorecode/harness-client-ui-slots'
+import type { SessionId } from '@nexcorecode/harness-session/types'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   apply,

@@ -2,12 +2,12 @@
  * Service Definition for the same-world process-confinement capability seam: wrap exact subprocess argv under a
  * host-path file policy. Containers, microVMs, and remote execution replace the
  * surrounding capability seam instead; this service shares the host kernel and filesystem.
- * @module @deepseek-ai/dsh-sandbox
+ * @module @nexcorecode/harness-sandbox
  */
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import { HarnessError } from '@deepseek-ai/dsh-llm'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import { Context, Service } from '@nexcorecode/cordis'
+import { HarnessError } from '@nexcorecode/harness-llm'
+import type { SessionId } from '@nexcorecode/harness-session'
 
 export {
   ESCALATION_TARGETS,
@@ -192,7 +192,7 @@ export class SandboxPreparationError extends HarnessError {
   }
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@nexcorecode/cordis' {
   interface Context {
     sandbox: SandboxProvider
   }

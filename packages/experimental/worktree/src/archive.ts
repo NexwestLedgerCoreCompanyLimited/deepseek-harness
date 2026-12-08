@@ -4,18 +4,18 @@
  * archive-admission families, so it holds for every Session the Workspace archives.
  */
 import { sep } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import type { Session, SessionHeader, SessionId } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import type {} from '@deepseek-ai/dsh-session-projection-cache'
-import type {} from '@deepseek-ai/dsh-session-query'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import type {} from '@deepseek-ai/dsh-workspace'
+import type { Context } from '@nexcorecode/cordis'
+import type { Session, SessionHeader, SessionId } from '@nexcorecode/harness-session'
+import type {} from '@nexcorecode/harness-sandbox-policy'
+import type { ProjectionHandle } from '@nexcorecode/harness-session-projection'
+import type {} from '@nexcorecode/harness-session-projection-cache'
+import type {} from '@nexcorecode/harness-session-query'
+import type {} from '@nexcorecode/harness-working-directory'
+import type {} from '@nexcorecode/harness-workspace'
 import type { WorktreeProjectionState } from './projection.ts'
 import type { CreatedWorktree, WorktreeCleanup, WorktreeCreation } from './types.ts'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@nexcorecode/cordis' {
   interface Events {
     /**
      * A cleanup attempt changed state. Fires once at admission with

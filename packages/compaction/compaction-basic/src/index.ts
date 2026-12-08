@@ -1,21 +1,21 @@
 /**
  * Basic replay-aware compaction backend.
  *
- * @module @deepseek-ai/dsh-compaction-basic
+ * @module @nexcorecode/harness-compaction-basic
  */
 
-import { Context, Service } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { CompactionEngine, ManualCompactionError } from '@deepseek-ai/dsh-compaction'
-import type { CompactionResult, CompactionTrigger } from '@deepseek-ai/dsh-compaction'
-import type { EpochHeader, Session, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import { CONTEXT_WINDOW_EXCEEDED_CODE, LlmError } from '@deepseek-ai/dsh-llm'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
-import type { CommandId } from '@deepseek-ai/dsh-commands/types'
+import { Context, Service } from '@nexcorecode/cordis'
+import z from '@nexcorecode/schemastery'
+import { CompactionEngine, ManualCompactionError } from '@nexcorecode/harness-compaction'
+import type { CompactionResult, CompactionTrigger } from '@nexcorecode/harness-compaction'
+import type { EpochHeader, Session, SessionSeq } from '@nexcorecode/harness-session'
+import type { ProjectionHandle } from '@nexcorecode/harness-session-projection'
+import { CONTEXT_WINDOW_EXCEEDED_CODE, LlmError } from '@nexcorecode/harness-llm'
+import { assertNever } from '@nexcorecode/harness-util-values'
+import type { Agent, PreStepDecision } from '@nexcorecode/harness-agent'
+import type { CommandId } from '@nexcorecode/harness-commands/types'
 // Type-only: makes the optional sibling service available to `ctx.get()`.
-import type {} from '@deepseek-ai/dsh-compaction-tool-result-pruner'
+import type {} from '@nexcorecode/harness-compaction-tool-result-pruner'
 import { answeredRouteProjectionDefinition } from './answered-route.ts'
 import type { AnsweredRoute } from './answered-route.ts'
 import {

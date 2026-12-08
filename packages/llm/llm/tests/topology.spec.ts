@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import LlmRuntime, { LlmAdapter, LlmError } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, LlmConfigurableProvider, StreamChunk } from '@deepseek-ai/dsh-llm'
+import { Context } from '@nexcorecode/cordis'
+import LlmRuntime, { LlmAdapter, LlmError } from '@nexcorecode/harness-llm'
+import type { GenerateOptions, LlmConfigurableProvider, StreamChunk } from '@nexcorecode/harness-llm'
 
 class NoopAdapter extends LlmAdapter {
 

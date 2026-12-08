@@ -1,8 +1,8 @@
 /** The Settings navigation entry that leaves Settings for the Plugins page. */
 import { useEffect, type ReactNode } from 'react'
-import type { InjectFace, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
+import type { InjectFace, PropsRuntime } from '@nexcorecode/harness-client-ui-slots'
 // Type-only: the `settings.section` declaration this entry registers into.
-import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
+import type {} from '@nexcorecode/harness-client-ui-settings/client'
 
 /** What the entry receives from the plugin manager. */
 export interface PluginsSettingsLinkInjected {

@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.1-rc.1/agent-instructions-chain-budgets/guide.md
 /:
-  en: a4f7c0355dfc799f
-  zh: 7fba904f2c771d26
-/size-maxbytes-of-deepseek-ai-dsh-agent-instructions-per-instruction-chain:
-  en: 32a1e5663b3ddc28
-  zh: 2f2bdb9dbc72449a
-/size-maxbytes-of-deepseek-ai-dsh-agent-instructions-per-instruction-chain/change:
-  en: 852972af8ae3b10b
-  zh: 984774781a0233bc
-/size-maxbytes-of-deepseek-ai-dsh-agent-instructions-per-instruction-chain/migration:
-  en: 45737c7f5e7534ea
-  zh: 46ac35baa76b850a
+  en: 3593b49d5f5c6f2c
+  zh: e66f9e0f08081499
+/size-maxbytes-of-nexcorecode-harness-agent-instructions-per-instruction-chain:
+  en: 4b8c736931f16933
+  zh: a86172d9c8b53bef
+/size-maxbytes-of-nexcorecode-harness-agent-instructions-per-instruction-chain/change:
+  en: 169801483984376f
+  zh: f30cb3334d92f93a
+/size-maxbytes-of-nexcorecode-harness-agent-instructions-per-instruction-chain/migration:
+  en: 5b9925e795ecb142
+  zh: 29cb35b939dd1e6b

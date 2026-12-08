@@ -1,18 +1,18 @@
 /**
  * Model-facing persistent `bash` tool over the owner-scoped PTY seam.
- * @module @deepseek-ai/dsh-tool-bash-persistent
+ * @module @nexcorecode/harness-tool-bash-persistent
  */
 
-import type {} from '@deepseek-ai/dsh-working-directory'
+import type {} from '@nexcorecode/harness-working-directory'
 import { randomUUID } from 'node:crypto'
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { truncateWithoutSplittingSurrogatePair } from '@deepseek-ai/dsh-output-retention'
-import { TerminalError } from '@deepseek-ai/dsh-terminal'
-import type { TerminalReadResult, TerminalSessionId } from '@deepseek-ai/dsh-terminal'
-import { deadline, timeoutOf } from '@deepseek-ai/dsh-timeout'
-import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
+import type { Context } from '@nexcorecode/cordis'
+import z from '@nexcorecode/schemastery'
+import type { Agent } from '@nexcorecode/harness-agent'
+import { truncateWithoutSplittingSurrogatePair } from '@nexcorecode/harness-output-retention'
+import { TerminalError } from '@nexcorecode/harness-terminal'
+import type { TerminalReadResult, TerminalSessionId } from '@nexcorecode/harness-terminal'
+import { deadline, timeoutOf } from '@nexcorecode/harness-timeout'
+import { defineTool, ToolArgsError, ToolContextUnavailableError } from '@nexcorecode/harness-tools'
 
 // TODO: Replace the file-search advice; arbitrary command output need not come from a searchable file.
 const TRUNCATED_MESSAGE = '<response clipped><NOTE>To save on context only part of this file has been shown to you. You should retry this tool after you have searched inside the file with `grep -n` in order to find the line numbers of what you are looking for.</NOTE>'

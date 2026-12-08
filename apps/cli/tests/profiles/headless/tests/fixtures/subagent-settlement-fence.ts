@@ -3,9 +3,9 @@
  * @module subagent-settlement-fence
  */
 
-import { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-agent-loop'
-import type {} from '@deepseek-ai/dsh-subagent'
+import { Context } from '@nexcorecode/cordis'
+import type {} from '@nexcorecode/harness-agent-loop'
+import type {} from '@nexcorecode/harness-subagent'
 
 /** Fixture plugin name. */
 export const name = 'subagent-settlement-fence'
