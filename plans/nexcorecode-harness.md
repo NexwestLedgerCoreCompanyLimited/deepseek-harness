@@ -32,14 +32,13 @@ Goals:
 - **G1 Parity where it matters.** Match the Claude app and Claude Code on the capabilities developers and small teams use daily (section 8).
 - **G2 One plugin unit.** The NexCore Pack bundles engine, skills, tools, hooks, MCP servers, agents, UI and artifact types, and runs with any supported model (section 9).
 - **G3 Artifacts.** Typed, versioned, sandboxed, shareable outputs built from Packs (section 10).
-- **G4 Open-core revenue.** Free MIT core; paid Packs, hosted services and enterprise features (section 12).
-- **G5 Safe rebrand.** No broken users, no Session format change, upstream sync preserved (section 13).
+- **G4 Open-core revenue.** A free core whose new NexCoreCode code is source-available under `SUL-1.0` while the code built on DeepSeek Harness stays MIT; paid Packs, hosted services and enterprise features (section 12).
+- **G5 Safe rebrand.** A full rename with no broken users and no Session format change; upstream merges stay possible through a repeatable codemod (section 13).
 
 Non-goals:
 
 - Copying Anthropic code, text, UI assets, product names or branding. Claude is a capability reference; every NexCoreCode surface is an original design. Claude Code is proprietary software; only its public documentation was read.
 - Training or hosting foundation models.
-- Renaming all packages in the first pass.
 - A general consumer chat product. The target user builds things: developers, designers and small teams.
 
 Acceptance criteria for Phases 0 and 1:
@@ -176,7 +175,7 @@ Gaps before it becomes a NexCoreCode artifact type:
 3. No exporters (HTML, React and Tailwind, PNG, PDF, PPTX).
 4. Its own HTTP adapters duplicate the harness provider layer; inside the harness the engine should call models through `llm-pi-ai`, keeping its adapters only for standalone MCP use.
 5. Evals depend on one gateway key; providers should be pluggable and results recorded per model.
-6. No license, which blocks both selling it and accepting contributions. **Decision needed.**
+6. No license, which blocks both selling it and accepting contributions. The owner's licensing policy (section 12) applies: `SUL-1.0` for its code, or commercial terms if it ships only inside the paid Design Pack.
 7. No harness bridge: a Cordis plugin that registers its tools, skill and renderer.
 
 Recommended role: the engine of the paid Design Pack and the reference implementation of the Artifact Type SDK. Add a type manifest, a renderer package and a harness bridge package; keep the MCP server for use from other agents.
@@ -185,7 +184,7 @@ Recommended role: the engine of the paid Design Pack and the reference implement
 
 Of the 50 capabilities, the harness has 15, has 23 in partial or experimental form, lacks 8, and needs 4 checked in Phase 0. Most of the gap is packaging, artifacts and hosted services, not agent mechanics.
 
-Legend. Today: ✓ present, ◐ partial or experimental, ✗ missing, ? verify in Phase 0. Tier: Core (MIT, free), Pro (paid Pack), Cloud (hosted service), Ent (enterprise). Phase: section 14.
+Legend. Today: ✓ present, ◐ partial or experimental, ✗ missing, ? verify in Phase 0. Tier: Core (free; MIT or `SUL-1.0`, see section 12), Pro (paid Pack), Cloud (hosted service), Ent (enterprise). Phase: section 14.
 
 | # | Capability (Claude reference) | Today | NexCoreCode target | Tier | Phase |
 |---|---|---|---|---|---|
@@ -393,7 +392,7 @@ NexCoreCode offer (hypotheses to validate):
 
 | Layer | Contents | License | Price hypothesis |
 |---|---|---|---|
-| Core | Harness, CLI, Web, Desktop, SDKs, base Packs (files, shell, web, MCP, LSP, subagents, workflows, skills), Pack SDK, marketplace client, Doc and Page artifacts, any provider with the user's keys | MIT | Free |
+| Core | Harness, CLI, Web, Desktop, SDKs, base Packs (files, shell, web, MCP, LSP, subagents, workflows, skills), Pack SDK, marketplace client, Doc and Page artifacts, any provider with the user's keys | MIT for code built on DeepSeek Harness and for the Pack SDK, schema and index; `SUL-1.0` for new NexCoreCode code | Free |
 | Pro Packs | Design studio (Engine-Artifacts), Slides and Docs studio, Data dashboards, Ship (review, CI fixes, approvals), Team orchestrator, and a Thai business Pack to validate (e-Tax invoice formats, PromptPay QR, Thai document templates, PDPA checks) | Commercial (see licensing) | $5–8 per Pack per month, or a bundle at $12–15 per month ($120–144 per year) |
 | Cloud | Sync (end-to-end encrypted), Publish (artifacts with custom domains), Rooms (realtime collaboration), Gateway (one key, many models), cloud runners | Service | Sync $4–5 per month; Publish $8–10 per site per month; Gateway at cost plus a fee; runners by usage |
 | Marketplace | Third-party paid Packs | Publisher's choice | 15% commission |
@@ -403,9 +402,13 @@ Illustrative path to $1M ARR: 4,000 Pro subscribers × $10 × 12 = $480k; 2,000 
 
 Licensing:
 
-- The core stays MIT; keep DeepSeek's copyright notice and add NexCoreCode's for new work.
-- The Pack SDK, manifest schema and index format use MIT or Apache-2.0 so third parties adopt them.
-- Paid Packs, **decision needed**: a proprietary EULA (simplest); the Functional Source License (source visible, non-compete, converts to MIT or Apache-2.0 after two years; good for trust in security-sensitive code); or BSL 1.1 with a change date. Recommendation: FSL for Packs, proprietary for server code.
+- Owner policy: everything NexCoreCode builds, adds or redesigns may be used and modified, but not sold or offered as a competing commercial product. New NexCoreCode code uses the Sustainable Use License 1.0 (`SUL-1.0`), which allows use and modification for internal business purposes and for non-commercial or personal use, and allows free non-commercial redistribution. [LICENSING.md](../LICENSING.md) defines which files it covers: an SPDX header, a package license field, or a listed directory.
+- The code built on DeepSeek Harness stays MIT with DeepSeek's copyright notice, including NexCoreCode's later changes to those files. MIT cannot be withdrawn, so anyone can still build a competitor from that code here or upstream. The restriction protects only new NexCoreCode code, so new and redesigned features go into new `SUL-1.0` files or packages, which matches the repository rule that new behavior goes into plugins.
+- `SUL-1.0` limits commercial use, so it is not an OSI open source license; describe NexCoreCode code as source-available.
+- The Pack SDK, manifest schema and index format use MIT so third parties can build and sell Packs.
+- Paid Packs and server code use commercial terms (a proprietary EULA).
+- Alternatives considered for the source-available code: FSL-1.1 (non-compete for two years, then MIT or Apache-2.0); PolyForm Shield 1.0.0 (permanent non-compete, but it allows selling products that do not compete); PolyForm Noncommercial 1.0.0 (forbids all commercial use, including use inside a business); Elastic License 2.0 (forbids only offering the software as a managed service); BSL 1.1 (a custom use grant with a change date). `SUL-1.0` is the closest match to the owner's policy, and the owner confirmed it.
+- Outside contributions to `SUL-1.0` files need a contributor license agreement. Get legal review of the license, the licensor's legal name and the agreement before launch.
 - Entitlements: a signed license file verified offline and refreshed online, with a grace period; a missing entitlement fails loudly with an actionable message; core features are never gated.
 - Payments, **decision needed**: a merchant of record for global VAT and GST (Paddle, Lemon Squeezy or Stripe with tax handling); confirm support for a Thailand-registered seller and Thai VAT.
 
@@ -422,11 +425,13 @@ Constraints:
 
 Stages:
 
-- **R1 Surface (reversible).** README and website titles, desktop product name and window titles, icons generated from the NexCoreCode logo, the about dialog, a `nexcore` command next to `dsh`. Internal package names stay. Any user-visible identifier change gets an upgrade guide entry.
-- **R2 Identity.** Home directory and environment variables (`~/.nexcore`, `NEXCORE_HOME`) with an explicit `nexcore migrate-home` command, desktop app id and update channel, Python distribution names. Each change gets an upgrade guide entry, as the repository requires for externally perceptible breaking changes.
-- **R3 Package scope.** Publish under `@nexcorecode` only when publishing to npm becomes necessary. Compare a publish-time name mapping (the vendor rescope in [docs/rescope.md](../docs/rescope.md) is a precedent for a documented mapping) with a one-time codemod over about 41,000 references; a source-wide rename is justified only if upstream sync stops.
+Owner decision: rename everything (R1, R2 and R3), accepting that upstream merges become harder. [nexcorecode-rebrand.md](nexcorecode-rebrand.md) holds the rename mapping, exclusions, milestones and checks.
 
-Upstream sync: keep an `upstream` remote for DeepSeek Harness, merge its releases on a fixed cadence, put NexCoreCode code in new packages, keep core patches small and documented, and record the divergence policy in an Agent Note.
+- **R1 Surface.** README and website titles, desktop product name and window titles, icons generated from the NexCoreCode logo, the about dialog, a `nexcore` command next to `dsh`. Any user-visible identifier change gets an upgrade guide entry.
+- **R2 Identity.** Home directory and environment variables (`~/.nexcore`, `NEXCORE_HOME`) with an explicit `nexcore migrate-home` command, desktop app id and update channel, Python distribution names. Each change gets an upgrade guide entry, as the repository requires for externally perceptible breaking changes.
+- **R3 Package scope.** Rename the `@deepseek-ai/` scope to `@nexcorecode/` across about 41,000 references with a codemod script kept in the repository, so the same mapping can be applied again to each upstream release.
+
+Upstream sync: keep an `upstream` remote for DeepSeek Harness, run the rename codemod on each upstream release before merging it, put NexCoreCode code in new packages, keep core patches small and documented, and record the divergence policy in an Agent Note.
 
 `ncc` is not recommended as the command name because an existing npm build tool already installs a binary with that name; check `nexcore` the same way before R1.
 
@@ -436,7 +441,7 @@ Weeks count from kickoff; the chart assumes kickoff on 2026-12-14. Phases overla
 
 | Phase | Weeks | Scope | Exit criteria |
 |---|---|---|---|
-| P0 Foundation | 0–2 | Fork hygiene (upstream remote, CI green), owner decisions (name, licenses, first paid Pack), R1 rebrand, parity verification for P0 and P1 rows, Thai locale scaffold | A1 and A4 for P0 rows; decisions recorded |
+| P0 Foundation | 0–2 | Fork hygiene (upstream remote, CI green), owner decisions (name, licenses, first paid Pack), R1–R3 rebrand, parity verification for P0 and P1 rows, Thai locale scaffold | A1 and A4 for P0 rows; decisions recorded |
 | P1 Pack v0 | 2–8 | Manifest, loader, signed index v2, entitlement check, `nexcore pack` CLI, import adapters, native hook configuration, effort scale, capability profiles, Thai locale | A2 and A3 |
 | P2 Artifacts v0 | 6–14 | Store, sandboxed runtime, capability bridge (state, files, downloads, comments, ask-model), Doc and Page types, delivery cards, auto mode, editable memory, monitors, usage meter | Create, version, comment on and export an artifact; CSP and bridge permission tests; snapshot coverage |
 | P3 Monetization v1 | 12–20 | Design Pack (Engine-Artifacts renderer and bridge), marketplace payments through a merchant of record, license server, Sync and Publish beta, Gateway beta, interactive connector rendering | Purchase, entitlement, install and revocation tested end to end in staging; first paying users |
@@ -463,10 +468,10 @@ Metrics: GitHub stars and contributors; weekly active installs (opt-in); Pack ev
 
 | Risk | Mitigation |
 |---|---|
-| Upstream divergence makes merges expensive | New code in new packages; small documented core patches; fixed merge cadence |
+| The full rename makes upstream merges expensive | Apply the rename codemod to each upstream release before merging; new code in new packages; small documented core patches; fixed merge cadence |
 | Trademark and copying claims | Original names and UI; no Anthropic or DeepSeek marks; clean-room implementation from public documentation only; trademark search before launch |
 | Malicious or vulnerable Packs | Signing, scanning, declared permissions, sandbox, revocation list, verified publishers |
-| Forks strip entitlement checks from an MIT core | Put paid value in hosted services and continuously improved engines; fair prices; trust |
+| Competitors fork the MIT code, or strip entitlement checks | `SUL-1.0` forbids selling NexCoreCode code, but the MIT code stays free to fork; put paid value in hosted services and continuously improved engines; fair prices; trust |
 | Weaker models fail complex tool use | Phase harness, verifiers, evals and per-model compatibility badges |
 | Payments and tax for a Thai company selling worldwide | Merchant of record; accountant review |
 | Abuse of public publishing (phishing, malware) | Content rules, reporting, moderation, strict CSP, no credential forms |
@@ -475,9 +480,9 @@ Metrics: GitHub stars and contributors; weekly active installs (opt-in); Pack ev
 
 Open questions for the owner:
 
-1. Rebrand scope now: surface only (recommended), identity, or a full scope rename?
+1. Rebrand scope: decided, a full rename (R1, R2 and R3).
 2. Product and command name: "NexCoreCode" with `nexcore`?
-3. License for paid Packs: FSL (recommended), proprietary, or BSL?
+3. License: decided, `SUL-1.0` for NexCoreCode code, which may be used and modified but not sold or offered as a competing product. Confirm the licensor's legal name.
 4. First paid Pack: the Design studio from Engine-Artifacts (recommended)?
 5. First market: Thai developers and SMEs, global developers, or both?
 6. Merchant of record and the selling entity.
