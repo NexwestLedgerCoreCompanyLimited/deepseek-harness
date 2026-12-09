@@ -13,22 +13,22 @@ Upgrading from v0.2.2-rc.2 removes the seven package subpaths below. Existing id
 
 | Removed subpath | Type import or supported replacement |
 |---|---|
-| `@nexcorecode/harness-commands/brand` | `@nexcorecode/harness-commands/types` |
-| `@nexcorecode/harness-browser-use/brand` | `@nexcorecode/harness-browser-use/types` |
-| `@nexcorecode/harness-computer-use/brand` | `@nexcorecode/harness-computer-use/types` |
-| `@nexcorecode/harness-jobs/brand` | `@nexcorecode/harness-jobs/types` |
-| `@nexcorecode/harness-llm/brand` | `@nexcorecode/harness-llm/types` |
-| `@nexcorecode/harness-tools/presentation` | Type imports from `@nexcorecode/harness-tools` |
-| `@nexcorecode/harness-file-reference-local/search` | The `fileReferences` service; no replacement public search helper |
+| `@deepseek-ai/dsh-commands/brand` | `@deepseek-ai/dsh-commands/types` |
+| `@deepseek-ai/dsh-browser-use/brand` | `@deepseek-ai/dsh-browser-use/types` |
+| `@deepseek-ai/dsh-computer-use/brand` | `@deepseek-ai/dsh-computer-use/types` |
+| `@deepseek-ai/dsh-jobs/brand` | `@deepseek-ai/dsh-jobs/types` |
+| `@deepseek-ai/dsh-llm/brand` | `@deepseek-ai/dsh-llm/types` |
+| `@deepseek-ai/dsh-tools/presentation` | Type imports from `@deepseek-ai/dsh-tools` |
+| `@deepseek-ai/dsh-file-reference-local/search` | The `fileReferences` service; no replacement public search helper |
 
 ## Migration
 
 1. Move identifier type imports from the five `/brand` paths to the corresponding `/types` entries, using `import type`. These entries do not replace runtime constructor imports.
-2. For existing constructor calls from the removed paths, commands, jobs and LLM callers can import the retained constructor from the package root. Browser/computer provider-name constructors were not root exports; use `brandString<ProviderName>(value)` with the type from `/types`. Add `@nexcorecode/harness-brand` as a direct dependency when importing its runtime helper. Keep validation and UUID/counter generation where they already occur.
+2. For existing constructor calls from the removed paths, commands, jobs and LLM callers can import the retained constructor from the package root. Browser/computer provider-name constructors were not root exports; use `brandString<ProviderName>(value)` with the type from `/types`. Add `@deepseek-ai/dsh-brand` as a direct dependency when importing its runtime helper. Keep validation and UUID/counter generation where they already occur.
 
    ```ts
-   import { brandString } from '@nexcorecode/harness-brand'
-   import type { BrowserUseProviderName } from '@nexcorecode/harness-browser-use/types'
+   import { brandString } from '@deepseek-ai/dsh-brand'
+   import type { BrowserUseProviderName } from '@deepseek-ai/dsh-browser-use/types'
 
    const providerName = brandString<BrowserUseProviderName>('my-browser-provider')
    ```

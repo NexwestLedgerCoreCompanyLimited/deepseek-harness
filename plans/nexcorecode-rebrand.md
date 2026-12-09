@@ -45,7 +45,7 @@ Package names use `harness-` instead of `dsh-` because `dsh` abbreviates DeepSee
 - DeepSeek as a model provider: `DEEPSEEK_API_KEY`, `DEEPSEEK_BASE_URL`, the `deepseek-official` provider, DeepSeek model names and the DeepSeek account integration.
 - The external `@deepseek-ai/libreoffice-kit*` packages.
 - Links to the upstream repository and its history, including issues, pull requests and release tags such as `dsh-v0.2.2`.
-- Frozen generations: archived Agent Notes under `.agents/notes/archived/`, release and historical-format files under `docs/persistence-changes/`, historical session fixtures that a `snapshot.yml` pins to a `sessionFormat.version`, and the `packages/session/session-format-v*-to-v*` migrations, which must keep matching the names that old sessions recorded.
+- Frozen generations: archived Agent Notes under `.agents/notes/archived/`, release and historical-format files under `docs/persistence-changes/`, the upgrade guides of released versions (every `docs/upgrade-guide/v<version>/` directory except the root `package.json` version's), historical session fixtures that a `snapshot.yml` pins to a `sessionFormat.version`, and the `packages/session/session-format-v*-to-v*` migrations, which must keep matching the names that old sessions recorded.
 - The Session format: event types, discriminators and `SESSION_FORMAT_VERSION`.
 - Internal TypeScript identifiers such as `Dsh*` and internal unscoped `dsh-` names, unless a later milestone shows one to users.
 - The dependency catalog (`scripts/dependency-catalog/`, its generator and `docs/dependency-catalog.json`), which records the npm resolution of the published `@deepseek-ai/dsh` package. It changes when `@nexcorecode/harness` is published.
@@ -63,7 +63,7 @@ The M1 audit found that Session format v4, the current version, records no packa
 `scripts/nexcore-rename.ts` applies the mapping to tracked text files, and `scripts/nexcore-rename.spec.ts` covers each rule.
 
 - It renames the plain spelling, the escaped spellings in regular expressions and JSON, Windows paths, split path segments such as `join('node_modules', '@deepseek-ai', 'dsh-core')`, the dashed spelling of npm tarballs and heading slugs (`deepseek-ai-dsh-core`), and the joined spelling that Markdown anchors use (`deepseek-aidsh-core`).
-- It skips the paths in [Kept as is](#kept-as-is), the `plans/` directory and the licensing files, and it renames no files or directories, because workspace directories do not contain the scope.
+- It skips the paths in [Kept as is](#kept-as-is), the `plans/` directory, the licensing files and this rename's own upgrade guide, and it renames no files or directories, because workspace directories do not contain the scope.
 - It renames `pnpm-lock.yaml`, `THIRD_PARTY_NOTICES.md` and the generated catalogs in place; the generators' `--check` modes confirm the result.
 - The `no-unknown-casts` and `empty-catch` gates key their recorded allowances by a fingerprint of the finding's syntax tokens, so a renamed string inside a finding changes its fingerprint. The script moves each such allowance to the new fingerprint, and the recorded counts stay the same. The Cordis root gate needs no move, because its fingerprints hold no package name.
 - It writes nothing until every file and inventory has passed its checks. It is idempotent, and `--check` exits non-zero while anything is left to rename.
@@ -75,7 +75,7 @@ To repeat the rename, for example after an upstream merge:
 3. Re-record the translation pairs that the rename changed on both sides with `npx tsx scripts/verify-translation-pairing.ts --write --all`. Step 1 makes this safe, because every pair was consistent before the rename.
 4. Run `pnpm install --frozen-lockfile` and the B1 checks. `@nexcorecode/harness-` is four characters longer than `@deepseek-ai/dsh-`, so `lint` can report a line over the 140-character limit; wrap it by hand.
 
-Step 2 on the M1 base commit produced the M1 tree in every file except the 639 translation records that step 3 re-records and one test line in `scripts/release/families.spec.ts` that step 4 wrapped.
+Steps 2 and 3 on the M1 base commit reproduce the M1 tree in every file except one test line in `scripts/release/families.spec.ts` that step 4 wrapped.
 
 ## Milestones
 
@@ -83,10 +83,10 @@ Step 2 on the M1 base commit produced the M1 tree in every file except the 639 t
 
 1. Audit the readers that compare persisted plugin names. Done: no alias table is needed.
 2. Write the rename script and its spec. Done.
-3. Run it on the whole repository, including the scope constant in `scripts/rescope-vendor.ts` so later vendor syncs produce the new scope. Done: 56,321 replacements in 7,751 files.
-4. Re-record the translation pairs and check the generated files. Done, except the third-party notices check, which needs the full install.
+3. Run it on the whole repository, including the scope constant in `scripts/rescope-vendor.ts` so later vendor syncs produce the new scope. Done: 55,668 replacements in 7,541 files.
+4. Re-record the translation pairs and check the generated files. Done for 536 pairs and every generated file, except the third-party notices check, which needs the full install.
 5. Run the B1 checks on the owner's MacBook Air (see [Check environments](#check-environments)); refresh current-generation snapshots and SDK expected outputs where the plugin names appear.
-6. Add an upgrade guide entry for the package names and for `cordis.yml` profiles that name plugins by package.
+6. Add an upgrade guide entry for the package names and for `cordis.yml` profiles that name plugins by package. Done: [package-scope-nexcorecode](../docs/upgrade-guide/v0.2.2-rc.5/package-scope-nexcorecode/guide.md).
 
 **M2 Surface.** Product name, the `nexcore` command with the `dsh` alias, icons from the NexCoreCode logo, window titles, the about dialog, README and website with their Chinese counterparts, and model-visible "DSH" wording in prompts. Changing prompt text changes model requests, so the affected snapshots need a re-recording with a DeepSeek API key, or a reviewed refresh where replay allows it.
 

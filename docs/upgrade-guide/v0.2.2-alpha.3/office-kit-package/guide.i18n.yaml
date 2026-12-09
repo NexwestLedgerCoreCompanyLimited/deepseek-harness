@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-alpha.3/office-kit-package/guide.md
 /:
-  en: 05a7f85e61feeebc
-  zh: bff409fecd5bcbcc
-/nexcorecode-harness-office-kit-replaces-nexcorecode-harness-office-to-pdf:
-  en: b9ec1c29e4e129b6
-  zh: 2a7531393d635a06
-/nexcorecode-harness-office-kit-replaces-nexcorecode-harness-office-to-pdf/change:
-  en: f88c71af42b6517f
-  zh: 01e73b46b2f16f10
-/nexcorecode-harness-office-kit-replaces-nexcorecode-harness-office-to-pdf/migration:
-  en: ce2f99e2a53dc9cd
-  zh: defd96db1286f173
+  en: 0e3fae218b0fe86f
+  zh: 31fa1f4ac5cfffe6
+/deepseek-ai-dsh-office-kit-replaces-deepseek-ai-dsh-office-to-pdf:
+  en: e9c8bf48217b3e1c
+  zh: 710a0cd0489a65b7
+/deepseek-ai-dsh-office-kit-replaces-deepseek-ai-dsh-office-to-pdf/change:
+  en: 885088211bc994ac
+  zh: ee8192f950f2597b
+/deepseek-ai-dsh-office-kit-replaces-deepseek-ai-dsh-office-to-pdf/migration:
+  en: 9871a035772e8bbd
+  zh: 53f05c66de3ceb0e

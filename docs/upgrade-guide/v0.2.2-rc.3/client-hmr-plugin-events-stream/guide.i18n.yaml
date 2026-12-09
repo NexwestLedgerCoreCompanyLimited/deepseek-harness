@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-rc.3/client-hmr-plugin-events-stream/guide.md
 /:
-  en: 9aa066893db72579
-  zh: 5725b76f94f31834
+  en: fc0f253f60ad41b4
+  zh: 4b7f02f9260c672a
 /plugin-events-stream-and-synced-browser-configuration:
   en: 2cd6093e448761ba
   zh: 66910abc17effed8
 /plugin-events-stream-and-synced-browser-configuration/change:
-  en: 9cffcd05ac4617e5
-  zh: 7b633b98ef9b5854
+  en: e80cac04584ccb64
+  zh: 4a5df915c8c20574
 /plugin-events-stream-and-synced-browser-configuration/migration:
-  en: 5514a38481460203
-  zh: 4a6d33a803a28f5c
+  en: a8c0674e9b91d83c
+  zh: 557341db53da1025

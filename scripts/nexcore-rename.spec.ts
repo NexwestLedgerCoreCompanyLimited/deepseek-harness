@@ -6,6 +6,7 @@ import { findUnknownCasts } from './verify-no-unknown-casts.ts'
 const context: RenameContext = {
   sessionFormatVersion: 4,
   pinnedScenarios: new Set(['snapshots/session/pinned']),
+  version: '0.2.2-rc.5',
 }
 
 function renamed(text: string, file = 'packages/example/src/index.ts'): string {
@@ -94,6 +95,7 @@ describe('nexcore-rename skipped paths', () => {
       'docs/persistence-changes/v3.schema.json',
       'scripts/nexcore-rename.ts',
       'scripts/nexcore-rename.spec.ts',
+      'docs/upgrade-guide/v0.2.2-rc.5/package-scope-nexcorecode/guide.zh.md',
       'scripts/dependency-catalog/package-lock.json',
       'scripts/gen-dependency-catalog.ts',
       'docs/dependency-catalog.json',
@@ -108,6 +110,12 @@ describe('nexcore-rename skipped paths', () => {
     expect(isSkippedPath('snapshots/session/pinned/session.v4.jsonl', context)).toBe(true)
     expect(isSkippedPath('apps/web/tests/fixtures/links/session.v3.jsonl', context)).toBe(true)
     expect(isSkippedPath('apps/cli/tests/expected/inheritance/child.replay.v3.jsonl', context)).toBe(true)
+  })
+
+  it('skips the upgrade guides of released versions only', () => {
+    expect(isSkippedPath('docs/upgrade-guide/v0.2.2-rc.4/forge-rate-limited-failure/guide.md', context)).toBe(true)
+    expect(isSkippedPath('docs/upgrade-guide/v0.1.7-rc.2/schedule-optional-bundle/guide.zh.md', context)).toBe(true)
+    expect(isSkippedPath('docs/upgrade-guide/v0.2.2-rc.5/package-scope/guide.md', context)).toBe(false)
   })
 
   it('renames current-generation fixtures and ordinary files', () => {

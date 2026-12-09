@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.1-rc.2/official-bundle-lists/guide.md
 /:
-  en: 40633163cb8fab59
-  zh: 32aee390c227391f
-/import-bundle-lists-from-nexcorecode-harness-official-bundles:
-  en: fe17af4a3708fc21
-  zh: 05bd81c5ab8b5fae
-/import-bundle-lists-from-nexcorecode-harness-official-bundles/change:
-  en: de6f8ae442156107
-  zh: b61d9fb44f6832b4
-/import-bundle-lists-from-nexcorecode-harness-official-bundles/migration:
-  en: 0e79dd902b6fbeca
-  zh: 5b8202e1c5a2ebb7
+  en: d6f85fefe3671f5d
+  zh: 2719b3d5ba1b2120
+/import-bundle-lists-from-deepseek-ai-dsh-official-bundles:
+  en: 89f87bcf95ee4262
+  zh: 00bbb48605743bcc
+/import-bundle-lists-from-deepseek-ai-dsh-official-bundles/change:
+  en: 0d8984d9bead43c6
+  zh: 60939a14fcf1ba9a
+/import-bundle-lists-from-deepseek-ai-dsh-official-bundles/migration:
+  en: ef2f3d6258a3b2bb
+  zh: 65a79e9551f8b237

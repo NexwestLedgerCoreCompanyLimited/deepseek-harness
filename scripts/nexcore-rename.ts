@@ -5,11 +5,11 @@
  * `@deepseek-ai/dsh-<name>` becomes `@nexcorecode/harness-<name>`, `@deepseek-ai/dsh` becomes
  * `@nexcorecode/harness`, and every other `@deepseek-ai/<name>` becomes `@nexcorecode/<name>`.
  * The rules cover the plain spelling, the spellings inside regular expressions, Windows paths and
- * split path segments, and the dashed spelling that heading slugs and npm tarball names use. The
- * external `@deepseek-ai/libreoffice-kit*` packages, frozen Session generations, frozen
- * documents, the recorded npm resolution of the published `@deepseek-ai/dsh` package, and the
- * plugin names that released sessions recorded keep their spelling. plans/nexcorecode-rebrand.md
- * explains each rule.
+ * split path segments, and the dashed and joined spellings that heading slugs and npm tarball
+ * names use. The external `@deepseek-ai/libreoffice-kit*` packages, frozen Session generations,
+ * frozen documents including the upgrade guides of released versions, the recorded npm
+ * resolution of the published `@deepseek-ai/dsh` package, and the plugin names that released
+ * sessions recorded keep their spelling. plans/nexcorecode-rebrand.md explains each rule.
  *
  * A recorded inventory of a source-form gate keys each allowance by a fingerprint of the finding's
  * syntax tokens, and a renamed string literal inside a finding changes that fingerprint. The rename
@@ -47,6 +47,9 @@ const DASHED_NAME = /deepseek-ai-(dsh(?!\w))?/gu
 /** The slug spelling without the slash, such as `deepseek-aidsh-tool-bash` for `@deepseek-ai/dsh-tool-bash`. */
 const JOINED_NAME = /deepseek-ai(?:(dsh)(?![a-z0-9_])|(?=[a-z]))/gu
 
+/** A file in the upgrade guides of one release, `docs/upgrade-guide/v<version>/`. */
+const UPGRADE_GUIDE = /^docs\/upgrade-guide\/v([^/]+)\//u
+
 /** A Session JSONL path with a `.v<N>` generation suffix, or a `session[.<n>].jsonl` v0 file. */
 const SESSION_FIXTURE = /^(?:(.+)\/)?(?:[^/]+\.v(\d+)|session(?:\.\d+)?)\.jsonl$/u
 
@@ -65,6 +68,7 @@ const SKIPPED_PATHS: readonly RegExp[] = [
   /^\.agents\/notes\/archived\//u,
   /^docs\/persistence-changes\//u,
   /^scripts\/nexcore-rename(?:\.spec)?\.ts$/u,
+  /^docs\/upgrade-guide\/v[^/]+\/package-scope-nexcorecode\//u,
   // The recorded public npm resolution of the published @deepseek-ai/dsh package and its catalog.
   /^scripts\/dependency-catalog\//u,
   /^scripts\/gen-dependency-catalog(?:\.spec)?\.ts$/u,
@@ -84,12 +88,14 @@ export const KEPT_LITERALS: readonly KeptLiteral[] = [
   { path: /^packages\/session\/session-format-v\d+-to-v\d+\//u, literal: '@deepseek-ai/dsh-system-prompt' },
 ]
 
-/** Facts about the repository that decide which Session fixtures are frozen. */
+/** Facts about the repository that decide which Session fixtures and upgrade guides are frozen. */
 export interface RenameContext {
   /** The current `SESSION_FORMAT_VERSION`; fixtures of an earlier generation are frozen. */
   readonly sessionFormatVersion: number
   /** Scenario directories whose `snapshot.yml` pins a `sessionFormat`; their fixtures are frozen. */
   readonly pinnedScenarios: ReadonlySet<string>
+  /** The root `package.json` version; upgrade guides of every other, released version are frozen. */
+  readonly version: string
 }
 
 /** Result of renaming one file's text. */
@@ -103,11 +109,13 @@ export interface RenameResult {
 /**
  * Decide whether a tracked path keeps its text unchanged.
  * @param file - Repository-relative path with `/` separators.
- * @param context - Session format version and pinned scenarios.
+ * @param context - Session format version, pinned scenarios and root version.
  * @returns true for frozen, generated-elsewhere and self-describing paths.
  */
 export function isSkippedPath(file: string, context: RenameContext): boolean {
   if (SKIPPED_PATHS.some(pattern => pattern.test(file))) return true
+  const guide = UPGRADE_GUIDE.exec(file)
+  if (guide !== null) return guide[1] !== context.version
   const fixture = SESSION_FIXTURE.exec(file)
   if (fixture === null) return false
   const directory = fixture[1] ?? ''
@@ -167,6 +175,18 @@ export function readSessionFormatVersion(repoRoot: string): number {
   const match = /export const SESSION_FORMAT_VERSION = (\d+)/u.exec(source)
   if (match?.[1] === undefined) throw new Error('nexcore-rename: SESSION_FORMAT_VERSION not found in packages/core/session/src/types.ts')
   return Number(match[1])
+}
+
+/**
+ * Read the root package version, whose upgrade-guide directory is the only one that still changes.
+ * @param repoRoot - Repository root.
+ * @returns The `version` field of the root `package.json`.
+ */
+export function readRootVersion(repoRoot: string): string {
+  const manifest: unknown = JSON.parse(readFileSync(resolve(repoRoot, 'package.json'), 'utf8'))
+  const version = isRecord(manifest) ? manifest.version : undefined
+  if (typeof version !== 'string') throw new Error('nexcore-rename: the root package.json has no version')
+  return version
 }
 
 function gitLines(repoRoot: string, args: readonly string[]): string[] {
@@ -320,6 +340,7 @@ function run(repoRoot: string, check: boolean, prefixes: readonly string[]): num
   const context: RenameContext = {
     sessionFormatVersion: readSessionFormatVersion(repoRoot),
     pinnedScenarios: readPinnedScenarios(repoRoot),
+    version: readRootVersion(repoRoot),
   }
   const candidates = gitLines(repoRoot, ['grep', '-z', '-l', '-F', '-e', 'deepseek-ai', '--', ...prefixes])
   const writes: PendingWrite[] = []
