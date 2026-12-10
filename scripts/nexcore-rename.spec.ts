@@ -1,6 +1,16 @@
 // SPDX-License-Identifier: SUL-1.0
 import { describe, expect, it } from 'vitest'
-import { isCommandSkippedPath, isSkippedPath, moveAllowances, moveFingerprints, renameCommandInMarkdown, renameText, type RenameContext } from './nexcore-rename.ts'
+import {
+  isCommandSkippedPath,
+  isOutputSkippedPath,
+  isSkippedPath,
+  moveAllowances,
+  moveFingerprints,
+  renameCommandInMarkdown,
+  renameOutputPrefixes,
+  renameText,
+  type RenameContext,
+} from './nexcore-rename.ts'
 import { findUnknownCasts } from './verify-no-unknown-casts.ts'
 
 const context: RenameContext = {
@@ -217,6 +227,79 @@ describe('nexcore-rename command paths', () => {
   it('renames ordinary Markdown', () => {
     for (const file of ['apps/cli/README.zh.md', 'docs/user/guide/index.md', '.agents/skills/dsh-pre-push-checks/SKILL.md']) {
       expect(isCommandSkippedPath(file, context)).toBe(false)
+    }
+  })
+})
+
+describe('nexcore-rename output prefixes', () => {
+  function prefixed(text: string, file = 'packages/example/src/index.ts'): string {
+    return renameOutputPrefixes(file, text).text
+  }
+
+  it('renames prefixes that a string, template or regular expression opens', () => {
+    expect(prefixed("process.stderr.write('dsh: warning: x')")).toBe("process.stderr.write('nexcore: warning: x')")
+    expect(prefixed('write(`dsh: ${String(error)}\\n`)')).toBe('write(`nexcore: ${String(error)}\\n`)')
+    expect(prefixed('"dsh plugin-manager: failed"')).toBe('"nexcore plugin-manager: failed"')
+    expect(prefixed('`\\ndsh: warning: ${found}\\ndsh: it stays`')).toBe('`\\nnexcore: warning: ${found}\\nnexcore: it stays`')
+    expect(prefixed('`${output}dsh: ${code}`')).toBe('`${output}nexcore: ${code}`')
+    expect(prefixed(String.raw`/dsh web: (http:\/\/[^\s]+)/u`)).toBe(String.raw`/nexcore web: (http:\/\/[^\s]+)/u`)
+    expect(prefixed('/^dsh: disabling/u and /(?:Full:|dsh: warning:)/u')).toBe('/^nexcore: disabling/u and /(?:Full:|nexcore: warning:)/u')
+    expect(prefixed("'Error: dsh: '")).toBe("'Error: nexcore: '")
+  })
+
+  it('renames prefixes in code spans, quoted output and expected-output lines', () => {
+    const markdown = 'apps/cli/README.md'
+    expect(prefixed('under a `dsh: reasoning:` heading, keeps `dsh:` diagnostics and a `dsh web:` line', markdown))
+      .toBe('under a `nexcore: reasoning:` heading, keeps `nexcore:` diagnostics and a `nexcore web:` line')
+    expect(prefixed('- status: "原因: dsh: cannot resolve"', markdown)).toBe('- status: "原因: nexcore: cannot resolve"')
+    expect(prefixed('dsh: reasoning:\nthought\ndsh: SERVER: failed\n', 'apps/cli/tests/expected/stderr.expected.txt'))
+      .toBe('nexcore: reasoning:\nthought\nnexcore: SERVER: failed\n')
+    expect(prefixed('dsh: reasoning:\n', 'apps/cli/tests/expected/stderr.expected.md')).toBe('dsh: reasoning:\n')
+  })
+
+  it('renames quoted startup labels and the runtime messages that name dsh web', () => {
+    expect(prefixed("entries.push({ label: 'dsh web', url })")).toBe("entries.push({ label: 'nexcore web', url })")
+    expect(prefixed('{ label: "dsh late" }')).toBe('{ label: "nexcore late" }')
+    expect(prefixed("'dsh web authentication required; reopen the URL printed by dsh web.\\n'"))
+      .toBe("'nexcore web authentication required; reopen the URL printed by nexcore web.\\n'")
+    expect(prefixed('`because ${reason}; use the dsh web URL printed at startup`'))
+      .toBe('`because ${reason}; use the nexcore web URL printed at startup`')
+  })
+
+  it('renames the diagnostic prefix that source files pass to app-boot', () => {
+    expect(prefixed("readProfileManifest('dsh', dir).dsh?.profile")).toBe("readProfileManifest('nexcore', dir).dsh?.profile")
+    expect(prefixed("loadProfileDirectory(\n  'dsh', dir, anchor)")).toBe("loadProfileDirectory(\n  'nexcore', dir, anchor)")
+    expect(prefixed("reconcileProfilePatches(this.ownerContext[Context.root], patches, 'dsh', [id])"))
+      .toBe("reconcileProfilePatches(this.ownerContext[Context.root], patches, 'nexcore', [id])")
+    expect(prefixed("const NAME = 'dsh'\nconst BIN_NAME = 'dsh'\n  binName = 'dsh',"))
+      .toBe("const NAME = 'nexcore'\nconst BIN_NAME = 'nexcore'\n  binName = 'nexcore',")
+    expect(prefixed(' * @param binName Diagnostic prefix; defaults to `dsh`.')).toBe(' * @param binName Diagnostic prefix; defaults to `nexcore`.')
+    expect(prefixed("readProfileManifest('dsh', dir)", 'docs/example.md')).toBe("readProfileManifest('dsh', dir)")
+  })
+
+  it('keeps manifest keys, other arguments, command names and prose', () => {
+    for (const text of [
+      "{ name: 'x', dsh: { bundle: {} } }, { engines: { dsh: range } }, function engines(dsh: unknown) {}",
+      '"dsh": { "bundle": {} } and \'{"name":"core","dsh":{"bundle":{}}}\'',
+      "Object.hasOwn(engines, 'dsh'); fields: ['name', 'dsh']; releaseFamily('dsh'); join(home, 'dsh')",
+      "optional(object, 'dsh', path); bundle('dsh'); publishRelease('dsh', directory)",
+      "[{ worktreePrefix: 'dsh:' }]; 'dsh://open'; `dsh-resource://x`; release:dsh; 'built dsh web'",
+      '/** Spawn `dsh web` and wait. */ the framework under dsh: plugins',
+    ]) expect(prefixed(text)).toBe(text)
+  })
+
+  it('counts replacements and is idempotent', () => {
+    const first = renameOutputPrefixes('packages/example/src/index.ts', "write('dsh: x'); readProfileManifest('dsh', dir); label: 'dsh web'")
+    expect(first.replacements).toBe(3)
+    expect(renameOutputPrefixes('packages/example/src/index.ts', first.text)).toEqual({ text: first.text, replacements: 0 })
+  })
+
+  it('skips frozen, vendored, Python and Desktop paths', () => {
+    for (const file of ['vendor/cordis/src/index.ts', 'python/sdk-runtime/src/cli.py', 'apps/desktop/src/main.ts', 'plans/x.md']) {
+      expect(isOutputSkippedPath(file, context)).toBe(true)
+    }
+    for (const file of ['apps/desktop-host/src/index.ts', 'snapshots/session/headless.snapshot.ts', 'apps/cli/tests/expected/a.txt']) {
+      expect(isOutputSkippedPath(file, context)).toBe(false)
     }
   })
 })

@@ -18,9 +18,15 @@
  *
  * In Markdown, `dsh` becomes `nexcore` where a code span or fenced code block invokes it with a
  * launcher argument, such as `dsh web` or `pnpm dsh --profile headless`, and where a code span that
- * holds only `dsh` names the command, as in "the `dsh` CLI". Prose, output prefixes such as
- * `dsh web:`, manifest keys such as `engines.dsh`, test inputs and expected outputs, snapshot text,
- * and the Python and Desktop documents, whose `dsh` commands later milestones rename, keep `dsh`.
+ * holds only `dsh` names the command, as in "the `dsh` CLI". Prose, manifest keys such as
+ * `engines.dsh`, test inputs and expected outputs, snapshot text, and the Python and Desktop
+ * documents, whose `dsh` commands later milestones rename, keep `dsh` there.
+ *
+ * In every text file, the launcher's output prefixes `dsh:`, `dsh web:` and `dsh <word>:` become
+ * `nexcore:`, `nexcore web:` and `nexcore <word>:` where a string, regular expression, code span or
+ * expected-output line opens them. Startup labels such as `'dsh web'`, the runtime messages that
+ * name `dsh web`, and the `'dsh'` diagnostic prefix that callers pass to app-boot follow them.
+ * Vendored files and the Python and Desktop sources keep their prefixes for later milestones.
  *
  * Usage: `node --experimental-strip-types scripts/nexcore-rename.ts [--check] [path-prefix ...]`.
  * With `--check` it writes nothing and exits 1 while a tracked file still needs the rename. It needs
@@ -120,6 +126,88 @@ const CODE_SPAN = /(`+)(?!`)(.+?)(?<!`)\1(?!`)/gu
 
 /** An opening or closing code fence. */
 const FENCE = /^ {0,3}(`{3,}|~{3,})/u
+
+/**
+ * Paths that keep the output prefixes in addition to {@link SKIPPED_PATHS}: vendored copies, and the
+ * Python and Desktop sources and documents, whose `dsh` commands and `dsh desktop:` prefixes later
+ * milestones rename.
+ */
+const OUTPUT_SKIPPED_PATHS: readonly RegExp[] = [
+  /^vendor\//u,
+  /^python\//u,
+  /^apps\/desktop\//u,
+]
+
+/** A JavaScript or TypeScript source file. */
+const CODE_FILE = /\.[cm]?[jt]sx?$/u
+
+/**
+ * The rest of an output prefix after `dsh`: an optional word such as ` web` or ` plugin-manager`,
+ * then a colon followed by the message's space or by the backtick that closes a code span.
+ */
+const PREFIX_TAIL = String.raw`(?: [a-z][a-z-]*)?:(?=[ \x60])`
+
+/**
+ * `dsh` that opens an output prefix inside a string, template, regular expression or code span: right
+ * after a quote or backtick, a `/`, `^` or `|` of a regular expression, a `(?:` group, an escaped
+ * newline, a template expression's `}`, or another prefix such as `Error: `. Manifest keys such as
+ * `dsh: { bundle }` and `engines: { dsh: range }` follow `{`, `,` or indentation, and prose follows a
+ * space, so they keep `dsh`.
+ */
+const OUTPUT_PREFIX = new RegExp(String.raw`(?<=['"\x60/^|}]|\\n|\(\?:|: )${OLD_COMMAND}(?=${PREFIX_TAIL})`, 'gu')
+
+/** `dsh` that opens an output prefix at the start of a line of an expected-output text file. */
+const OUTPUT_PREFIX_LINE = new RegExp(String.raw`^${OLD_COMMAND}(?=${PREFIX_TAIL})`, 'gmu')
+
+/**
+ * A quoted string that holds only a prefix label such as `dsh web`, which the Web runtime prints
+ * before a startup URL. The first group holds the quote and the second the rest of the label.
+ */
+const OUTPUT_LABEL = new RegExp(String.raw`(['"])${OLD_COMMAND}( [a-z][a-z-]*\1)`, 'gu')
+
+/** Runtime messages that name the `dsh web` command, with their renamed text. */
+const OUTPUT_MESSAGES: readonly (readonly [string, string])[] = [
+  [
+    'dsh web authentication required; reopen the URL printed by dsh web.',
+    'nexcore web authentication required; reopen the URL printed by nexcore web.',
+  ],
+  ['use the dsh web URL printed at startup', 'use the nexcore web URL printed at startup'],
+]
+
+/**
+ * app-boot functions that take the launcher's diagnostic prefix as an argument. Callers pass the
+ * command name, and app-boot opens each diagnostic with it.
+ */
+const PREFIX_PARAMETER_FUNCTIONS = [
+  'loadLayeredEnv',
+  'loadOptionalPatches',
+  'loadOverlayPatches',
+  'loadProfile',
+  'loadProfileDirectory',
+  'readBundlePatches',
+  'readProfileManifest',
+  'readProfilePatches',
+  'recomposeProfile',
+  'reconcileProfilePatches',
+  'reportSkippedBundles',
+  'resolveBundleDir',
+  'sanitizeProfile',
+]
+
+/**
+ * `'dsh'` passed as a whole argument to one of {@link PREFIX_PARAMETER_FUNCTIONS}, with no call or
+ * parenthesis between the function name and the argument. The first group holds the text before it.
+ */
+const PREFIX_ARGUMENT = new RegExp(
+  String.raw`(\b(?:${PREFIX_PARAMETER_FUNCTIONS.join('|')})\([^()]*?(?<=[(,]\s*))'${OLD_COMMAND}'(?=\s*[,)])`,
+  'gu',
+)
+
+/** The diagnostic prefix held in a launcher constant or a parameter default. */
+const PREFIX_VALUE = new RegExp(String.raw`(?<=\bconst (?:NAME|BIN_NAME) = |\bbinName = )'${OLD_COMMAND}'`, 'gu')
+
+/** The documented default of a diagnostic-prefix parameter. */
+const PREFIX_DEFAULT_DOC = new RegExp(String.raw`(?<=@param binName\b[^\n]*defaults to )\x60${OLD_COMMAND}\x60`, 'gu')
 
 /** One spelling that released Session generations recorded and that the files under `path` must keep. */
 export interface KeptLiteral {
@@ -234,6 +322,51 @@ export function renameCommandInMarkdown(text: string): RenameResult {
       })
   })
   return { text: lines.join('\n'), replacements }
+}
+
+/**
+ * Decide whether a tracked path keeps the `dsh` output prefixes unchanged.
+ * @param file - Repository-relative path with `/` separators.
+ * @param context - Session format version, pinned scenarios and root version.
+ * @returns true for frozen, vendored, Python and Desktop paths.
+ */
+export function isOutputSkippedPath(file: string, context: RenameContext): boolean {
+  return isSkippedPath(file, context) || OUTPUT_SKIPPED_PATHS.some(pattern => pattern.test(file))
+}
+
+/**
+ * Rename the launcher's output prefixes to `nexcore` in one file's text: prefixes that a string,
+ * regular expression, code span or expected-output line opens, startup labels and the runtime
+ * messages that name `dsh web`, and in source files the diagnostic prefix that callers pass to app-boot.
+ * @param file - Repository-relative path, whose extension selects the line and source rules.
+ * @param text - The file's text.
+ * @returns The renamed text and the number of replaced prefixes.
+ */
+export function renameOutputPrefixes(file: string, text: string): RenameResult {
+  let replacements = 0
+  const replaceWith = (replacement: string) => (): string => {
+    replacements += 1
+    return replacement
+  }
+  let working = text.replace(OUTPUT_PREFIX, replaceWith(NEW_COMMAND))
+  if (file.endsWith('.txt')) working = working.replace(OUTPUT_PREFIX_LINE, replaceWith(NEW_COMMAND))
+  working = working.replace(OUTPUT_LABEL, (_match: string, quote: string, rest: string) => {
+    replacements += 1
+    return quote + NEW_COMMAND + rest
+  })
+  for (const [message, renamed] of OUTPUT_MESSAGES) {
+    const parts = working.split(message)
+    replacements += parts.length - 1
+    working = parts.join(renamed)
+  }
+  if (!CODE_FILE.test(file)) return { text: working, replacements }
+  working = working.replace(PREFIX_ARGUMENT, (_match: string, call: string) => {
+    replacements += 1
+    return `${call}'${NEW_COMMAND}'`
+  })
+  working = working.replace(PREFIX_VALUE, replaceWith(`'${NEW_COMMAND}'`))
+  working = working.replace(PREFIX_DEFAULT_DOC, replaceWith(`\`${NEW_COMMAND}\``))
+  return { text: working, replacements }
 }
 
 /**
@@ -465,13 +598,16 @@ function run(repoRoot: string, check: boolean, prefixes: readonly string[]): num
     const text = readTextFile(path)
     if (text === undefined) continue
     const scoped = renameText(file, text)
-    const result = isCommandSkippedPath(file, context) ? scoped : renameCommandInMarkdown(scoped.text)
-    const replacements = scoped.replacements + (result === scoped ? 0 : result.replacements)
-    if (result.text === text) continue
+    const commanded = isCommandSkippedPath(file, context) ? undefined : renameCommandInMarkdown(scoped.text)
+    const commandedText = commanded?.text ?? scoped.text
+    const prefixed = isOutputSkippedPath(file, context) ? undefined : renameOutputPrefixes(file, commandedText)
+    const renamed = prefixed?.text ?? commandedText
+    const replacements = scoped.replacements + (commanded?.replacements ?? 0) + (prefixed?.replacements ?? 0)
+    if (renamed === text) continue
     total += replacements
-    INVENTORIES.forEach((inventory, index) => moves[index]?.push(...moveFingerprints(inventory.find, file, text, result.text)))
+    INVENTORIES.forEach((inventory, index) => moves[index]?.push(...moveFingerprints(inventory.find, file, text, renamed)))
     console.log(`${String(replacements).padStart(6)}  ${file}`)
-    writes.push({ path, text: result.text })
+    writes.push({ path, text: renamed })
   }
   const verb = check ? 'need' : 'got'
   console.log(`nexcore-rename: ${String(writes.length)} files ${verb} ${String(total)} replacements.`)

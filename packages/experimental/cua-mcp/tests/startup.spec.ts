@@ -146,7 +146,7 @@ describe('Computer Use MCP startup', () => {
     relative.ready()
     await vi.waitFor(() => { expect(relative.exit).toHaveBeenCalledWith(1) })
     expect(relative.stderr).toEqual([
-      'dsh: MCP startup failed: the workspace "relative/workspace" is not an absolute directory path; set DSH_CUA_WORKSPACE to an absolute path\n',
+      'nexcore: MCP startup failed: the workspace "relative/workspace" is not an absolute directory path; set DSH_CUA_WORKSPACE to an absolute path\n',
     ])
     // A file occupies the parent, so the directory cannot be created.
     await writeFile(join(scratch, 'occupied'), '')
@@ -155,7 +155,7 @@ describe('Computer Use MCP startup', () => {
     blocked.ready()
     await vi.waitFor(() => { expect(blocked.exit).toHaveBeenCalledWith(1) })
     expect(blocked.stderr).toHaveLength(1)
-    expect(blocked.stderr[0]).toContain(`dsh: MCP startup failed: the workspace directory ${JSON.stringify(occupied)} cannot be created (Error: ENOTDIR`)
+    expect(blocked.stderr[0]).toContain(`nexcore: MCP startup failed: the workspace directory ${JSON.stringify(occupied)} cannot be created (Error: ENOTDIR`)
     expect(blocked.stderr[0]).toContain('set DSH_CUA_WORKSPACE to a writable location\n')
     expect(blocked.stdout).toEqual([])
     expect(createCuaMcpServer).not.toHaveBeenCalled()
@@ -167,7 +167,7 @@ describe('Computer Use MCP startup', () => {
     const refused = await boot([])
     refused.ready()
     await vi.waitFor(() => { expect(refused.exit).toHaveBeenCalledWith(1) })
-    expect(refused.stderr).toEqual(['dsh: MCP startup failed: registry refused the Agent\n'])
+    expect(refused.stderr).toEqual(['nexcore: MCP startup failed: registry refused the Agent\n'])
     expect(connect).not.toHaveBeenCalled()
     await refused.ctx.fiber.dispose()
     // A rejection that is not an Error is reported as its string form.
@@ -175,7 +175,7 @@ describe('Computer Use MCP startup', () => {
     const failing = await boot([])
     failing.ready()
     await vi.waitFor(() => { expect(failing.exit).toHaveBeenCalledWith(1) })
-    expect(failing.stderr).toEqual(['dsh: MCP startup failed: transport start failed\n'])
+    expect(failing.stderr).toEqual(['nexcore: MCP startup failed: transport start failed\n'])
     // A transport that fails while the frontend is being disposed is not a startup failure.
     const opening = Promise.withResolvers<undefined>()
     connect.mockImplementationOnce(async () => { await opening.promise })

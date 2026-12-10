@@ -98,7 +98,7 @@ Examples:
       void opening.catch((error: unknown) => {
         if (lifetime.signal.aborted) return
         // The profile mounts no log sink, and stdout belongs to the protocol: stderr is the only place a client or its user sees this.
-        internals.stderr.write(`dsh: MCP startup failed: ${error instanceof Error ? error.message : String(error)}\n`)
+        internals.stderr.write(`nexcore: MCP startup failed: ${error instanceof Error ? error.message : String(error)}\n`)
         exit(1)
       })
     })

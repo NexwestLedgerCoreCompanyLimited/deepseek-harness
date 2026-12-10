@@ -816,14 +816,14 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
       initProfile(profileDir, bundles)
       // Process-specific rows load like a `--patch` file, so profile reads see the launcher's overlay layer.
       await writeFile(overlayPath, stringifyEntryYaml(processOverlays))
-      const manifest = readProfileManifest('dsh', profileDir)
+      const manifest = readProfileManifest('nexcore', profileDir)
       manifest.dependencies = dependencies
       await writeFile(join(profileDir, 'package.json'), JSON.stringify(manifest, null, 2) + '\n')
       profileContext = {
         name: 'scaffold', dir: profileDir, patchPath: profile.patchPath, installAnchor: INSTALL_ANCHOR,
         ...options.profile?.packageManager === undefined ? {} : { packageManager: options.profile.packageManager },
         cwd: workspaceCwd, home: harnessHome,
-        startedBundles: loadProfileDirectory('dsh', profileDir, INSTALL_ANCHOR).layers.map(layer => layer.packageName),
+        startedBundles: loadProfileDirectory('nexcore', profileDir, INSTALL_ANCHOR).layers.map(layer => layer.packageName),
         overlayPaths: [overlayPath], telemetryDisabledEnv: undefined,
       }
       // HMR gates file-driven reloads on application readiness, which the
@@ -855,7 +855,7 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
     const originalLog = console.log
     console.log = (...args: unknown[]) => {
       const line = args.length === 1 && typeof args[0] === 'string' ? args[0] : ''
-      const match = /^dsh web: (http:\/\/127\.0\.0\.1:\d+\/\?token=[A-Za-z0-9_-]+)$/u.exec(line)
+      const match = /^nexcore web: (http:\/\/127\.0\.0\.1:\d+\/\?token=[A-Za-z0-9_-]+)$/u.exec(line)
       if (match !== null) {
         const url = new URL(match[1]!)
         const boundPort = ctx.get('webServer')?.port
@@ -868,7 +868,7 @@ export async function launchWebScaffold(options: LaunchOptions = {}): Promise<We
     }
     let startupTimer: ReturnType<typeof setTimeout> | undefined
     try {
-      await mountRootInclude(ctx, rootConfig, readProfilePatches('dsh', profileContext))
+      await mountRootInclude(ctx, rootConfig, readProfilePatches('nexcore', profileContext))
       await ctx.loader.await()
       await auditStartupEntries(ctx, 'web e2e scaffold')
       startupTimer = setTimeout(() => {
