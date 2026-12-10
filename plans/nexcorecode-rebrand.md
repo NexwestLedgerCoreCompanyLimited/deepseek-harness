@@ -82,6 +82,8 @@ Steps 2 and 3 on the M1 base commit reproduce the M1 tree in every file except o
 
 The command rule needs hand fixes that a re-run does not repeat: Chinese sentences that open with the command (`` `dsh` 是… ``), and lines in which the rule renamed one mention and left a bare `` `dsh` `` beside it. After a re-run, `npx tsx scripts/verify-translation-pairing.ts` reports a pair that changed on one side only.
 
+Some names are split or derived where the script cannot see them: a scope directory listed apart from its `dsh-` entries, a sort order that put `@deepseek-ai/` before other scopes, regular expressions such as `/^dsh-/` that strip a prefix from a package segment, and the `.oxlintrc.json` fingerprints that `scripts/lint-rule-fingerprint.spec.ts` pins. The M1 `test` run found each of these; after a re-run, the B1 `test` run finds any new one.
+
 ## Milestones
 
 **M1 Package scope.**
@@ -90,7 +92,7 @@ The command rule needs hand fixes that a re-run does not repeat: Chinese sentenc
 2. Write the rename script and its spec. Done.
 3. Run it on the whole repository, including the scope constant in `scripts/rescope-vendor.ts` so later vendor syncs produce the new scope. Done: 55,668 replacements in 7,541 files.
 4. Re-record the translation pairs and check the generated files. Done for 536 pairs and every generated file, except the third-party notices check, which needs the full install.
-5. Run the B1 checks on the owner's MacBook Air (see [Check environments](#check-environments)); refresh current-generation snapshots and SDK expected outputs where the plugin names appear. Done on 2026-12-10: install, build, typecheck, lint, doc-sync, `test:snapshot` and `test:expected` pass; `hygiene` and `rescope-vendor:check` report only the upstream residue; `test` fails 21 of 60,226 tests, 19 because they still expect an old name and 2 because of timeouts under load that pass alone.
+5. Run the B1 checks on the owner's MacBook Air (see [Check environments](#check-environments)); refresh current-generation snapshots and SDK expected outputs where the plugin names appear. Done on 2026-12-10: install, build, typecheck, lint, doc-sync, `test:snapshot` and `test:expected` pass; `hygiene` and `rescope-vendor:check` report only the upstream residue; `test` fails 21 of 60,226 tests. The rename caused 17: tests that split or sorted names, the fingerprint pins, and the default-product isolation gate, which stopped rejecting the kit's platform engines once `@deepseek-ai/` was no longer the workspace scope. A search for the same pattern found two display-name helpers that still stripped only `dsh-`: the plugin manager's list order and the live-share plugin labels. All are fixed. Of the other four, `spawn-runner.spec.ts` read the host's `NoDefaultCurrentDirectoryInExePath`, which the agent environment sets, and now passes its own; `operator-connect.host.spec.ts` passed when re-run with the other failing files; two tests timed out under load and pass alone.
 6. Add an upgrade guide entry for the package names and for `cordis.yml` profiles that name plugins by package. Done: [package-scope-nexcorecode](../docs/upgrade-guide/v0.2.2-rc.5/package-scope-nexcorecode/guide.md).
 
 **M2 Surface.** Each step keeps the B1 checks green on its own:

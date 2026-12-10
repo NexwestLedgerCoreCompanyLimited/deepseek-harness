@@ -104,11 +104,11 @@ export function managementText(error: {
 /**
  * Compact a package name to what a person calls it.
  * @param name - the package name.
- * @returns the unscoped name without the harness prefixes.
+ * @returns the unscoped name without a leading `harness-` or `dsh-` and the `host-` or `client-` after it.
  */
 export function shortName(name: string): string {
   const unscoped = name.startsWith('@') ? name.slice(name.indexOf('/') + 1) : name
-  return unscoped.replace(/^dsh-(?:host-|client-)?/, '')
+  return unscoped.replace(/^(?:harness|dsh)-(?:host-|client-)?/, '')
 }
 
 /**

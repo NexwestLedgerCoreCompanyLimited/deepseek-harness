@@ -102,7 +102,7 @@ describe('RepositoryCleaner', () => {
 
     await new RepositoryCleaner(root).clean()
 
-    expect(readdirSync(join(hoisted, '@nexcorecode'))).toEqual(['dsh-live'])
+    expect(readdirSync(join(hoisted, '@nexcorecode'))).toEqual(['harness-live'])
     expect(readdirSync(hoisted)).toEqual(['@nexcorecode'])
     expect(readdirSync(join(root, 'node_modules/@nexcorecode'))).toEqual([])
     expect(existsSync(join(hoisted, '@nexcorecode/harness-live/package.json'))).toBe(true)

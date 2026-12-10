@@ -22,7 +22,7 @@ describe('nexcore-rename scope spellings', () => {
     expect(renamed('the `@deepseek-ai` scope')).toBe('the `@nexcorecode` scope')
   })
 
-  it('renames regular-expression, Windows-path and split path-segment spellings', () => {
+  it('renames regular-expression, URL-encoded, Windows-path and split path-segment spellings', () => {
     expect(renamed(String.raw`/^@deepseek-ai\/dsh-typert-protocol\//`)).toBe(String.raw`/^@nexcorecode\/harness-typert-protocol\//`)
     expect(renamed(String.raw`/^@deepseek-ai\//`)).toBe(String.raw`/^@nexcorecode\//`)
     expect(renamed(String.raw`'@deepseek-ai\\/dsh-core'`)).toBe(String.raw`'@nexcorecode\\/harness-core'`)
@@ -32,6 +32,8 @@ describe('nexcore-rename scope spellings', () => {
     expect(renamed("join('node_modules', '@deepseek-ai', 'dsh-tool-bash')")).toBe("join('node_modules', '@nexcorecode', 'harness-tool-bash')")
     expect(renamed('join(root, "@deepseek-ai", "dsh")')).toBe('join(root, "@nexcorecode", "harness")')
     expect(renamed("join(root, '@deepseek-ai'), { recursive: true }")).toBe("join(root, '@nexcorecode'), { recursive: true }")
+    expect(renamed('`${url}@deepseek-ai%2fdsh-private-thing`')).toBe('`${url}@nexcorecode%2fharness-private-thing`')
+    expect(renamed('@deepseek-ai%2Fcordis')).toBe('@nexcorecode%2Fcordis')
   })
 
   it('renames dashed slugs and tarball names', () => {

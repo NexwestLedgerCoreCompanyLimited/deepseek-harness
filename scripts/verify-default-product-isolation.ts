@@ -23,6 +23,10 @@ import {
 import { isExperimentalPackageName } from './experimental-package-policy.ts'
 // The independently published entry package owns platform-engine dependencies.
 const EXTERNAL_KIT_PACKAGES = new Set(['@deepseek-ai/libreoffice-kit'])
+// Workspace packages use the @nexcorecode scope. The external kit's scope also holds its platform
+// engines, which only the entry package may depend on, so every other name in that scope fails.
+const WORKSPACE_SCOPE = '@nexcorecode/'
+const EXTERNAL_KIT_SCOPES = new Set([...EXTERNAL_KIT_PACKAGES].map(name => name.slice(0, name.indexOf('/') + 1)))
 const PROFILE_SOURCE = 'packages/util/official-bundles/src/bundles.ts'
 const PRESET_PATTERN = 'packages/bundle/web-app/presets/*.patch.yml'
 const RUNTIME_SECTIONS = ['dependencies', 'optionalDependencies', 'peerDependencies'] as const
@@ -143,7 +147,10 @@ export function verifyDefaultProductIsolation(root: string): ProductIsolationRes
     const pkg = packages.get(packageName)
     if (pkg !== undefined) add(pkg, origin)
     else if (EXTERNAL_KIT_PACKAGES.has(packageName)) return
-    else if (packageName.startsWith('@nexcorecode/')) failures.push(`${origin}: unknown workspace package ${name}`)
+    else if (packageName.startsWith(WORKSPACE_SCOPE)) failures.push(`${origin}: unknown workspace package ${name}`)
+    else if (EXTERNAL_KIT_SCOPES.has(packageName.slice(0, packageName.indexOf('/') + 1))) {
+      failures.push(`${origin}: ${name} is not a workspace package, and its scope allows only ${[...EXTERNAL_KIT_PACKAGES].join(', ')}`)
+    }
   }
   const dependency = (name: string, range: string, owner: Package, origin: string): void => {
     reference(name, origin, owner)

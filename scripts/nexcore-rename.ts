@@ -45,10 +45,10 @@ const NEW_COMMAND = 'nexcore'
 
 /**
  * The scope, an optional separator and an optional package name that decides the rename. The
- * separators are `/`, a regular-expression `\/` or escaped `\\/`, a Windows `\` or escaped `\\`,
- * and a quoted argument list such as `'@deepseek-ai', 'dsh-core'`.
+ * separators are `/`, a regular-expression `\/` or escaped `\\/`, a URL-encoded `%2f` or `%2F`, a
+ * Windows `\` or escaped `\\`, and a quoted argument list such as `'@deepseek-ai', 'dsh-core'`.
  */
-const SCOPED_NAME = /@deepseek-ai(\/|\\\/|\\\\\/|\\\\|\\|['"`]\s*,\s*['"`])?(libreoffice-kit|dsh(?!\w))?/gu
+const SCOPED_NAME = /@deepseek-ai(\/|\\\/|\\\\\/|%2[fF]|\\\\|\\|['"`]\s*,\s*['"`])?(libreoffice-kit|dsh(?!\w))?/gu
 
 /** The dashed spelling: a heading slug or npm tarball name such as `deepseek-ai-dsh-core`. */
 const DASHED_NAME = /deepseek-ai-(dsh(?!\w))?/gu

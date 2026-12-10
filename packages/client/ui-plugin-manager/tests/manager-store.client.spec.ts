@@ -160,8 +160,10 @@ describe('sortPackages', () => {
     const plain = { enabled: true, installed: true, official: false, availability: 'profile' as const, optional: false, removable: true, rows: [], overrides: [] }
     const zeta: BundleInfo = { ...plain, name: 'dsh-zeta' }
     const alpha: BundleInfo = { ...plain, name: '@acme/dsh-alpha', enabled: false }
-    const views = [zeta, BUNDLE, alpha].map(bundle => packageView(bundle, PLUGINS))
-    expect(sortPackages(views).map(pkg => pkg.name)).toEqual(['@acme/dsh-alpha', 'dsh-better-sidebar', 'dsh-zeta'])
+    const cards: BundleInfo = { ...plain, name: '@nexcorecode/harness-host-cards', official: true }
+    const views = [zeta, cards, BUNDLE, alpha].map(bundle => packageView(bundle, PLUGINS))
+    expect(sortPackages(views).map(pkg => pkg.name))
+      .toEqual(['@acme/dsh-alpha', 'dsh-better-sidebar', '@nexcorecode/harness-host-cards', 'dsh-zeta'])
     // The store lists what it read in that order, whatever the Host's order.
     const { state, controller } = bench({ listBundles: vi.fn(() => Promise.resolve(ok([zeta, BUNDLE, alpha]))) })
     await controller.load()
