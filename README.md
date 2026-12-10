@@ -1,16 +1,16 @@
-# DeepSeek Harness
+# NexCoreCode Harness
 
 English | [中文](README.zh.md)
 
-DeepSeek Harness (`dsh`) is an open-source agent harness developed by [DeepSeek AI](https://deepseek.com).
+NexCoreCode Harness (`nexcore`) is an open agent harness that works with any model: engines, typed tools and skills arrive as plugins. It is built on [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), the open-source agent harness developed by [DeepSeek AI](https://deepseek.com). NexCoreCode Harness is an independent project, and DeepSeek does not endorse it.
 
-It is built on an **everything-is-a-plugin** architecture and powered by [Cordis](https://github.com/cordiverse/cordis), whose design is described in [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512).
+It keeps the **everything-is-a-plugin** architecture and runs on [Cordis](https://github.com/cordiverse/cordis), whose design is described in [_A Programming Paradigm for Spatiotemporal Composability_](https://arxiv.org/abs/2608.25512).
 
-Documentation: [https://deepseek-harness.github.io/deepseek-harness/](https://deepseek-harness.github.io/deepseek-harness/)
+Documentation: start with the [user guide](docs/user/index.md). The upstream DeepSeek Harness documentation is at [https://deepseek-harness.github.io/deepseek-harness/](https://deepseek-harness.github.io/deepseek-harness/).
 
 ## Developer preview
 
-DeepSeek Harness is in _developer preview_ and iterating rapidly. **THERE WILL BE COMPATIBILITY-BREAKING CHANGES.**
+NexCoreCode Harness is in _developer preview_ and iterating rapidly. **THERE WILL BE COMPATIBILITY-BREAKING CHANGES.**
 
 Review the [safety notice](SAFETY.md) before running the project.
 
@@ -18,33 +18,25 @@ Review the [safety notice](SAFETY.md) before running the project.
 
 ### Run from `npm`
 
-Install `Node.js`, then run:
-
-```sh
-npx @nexcorecode/harness web
-```
-
-The command starts the Web UI at `http://127.0.0.1:3080` by default and opens it in the default browser for a local launch. An SSH launch only prints the host URL because the SSH client or editor owns the local forwarded address. Pass `--no-open` to run the server without opening a browser. See [Web UI guide](docs/user/guide/index.md).
+The `@nexcorecode/harness` package is not published to npm yet. Until it is, [run from source](#run-from-source).
 
 ### Run from source
 
-To run from a repository checkout:
+Install `Node.js` 24.9 or later and `pnpm`, then run from a repository checkout:
 
 ```sh
-git clone https://github.com/deepseek-ai/deepseek-harness.git
+git clone https://github.com/NexwestLedgerCoreCompanyLimited/deepseek-harness.git
 cd deepseek-harness
 pnpm install
 pnpm run build
 pnpm nexcore web
 ```
 
-`pnpm run build` prepares the repository artifacts. `pnpm nexcore web` uses those built artifacts without rebuilding.
+`pnpm run build` prepares the repository artifacts. `pnpm nexcore web` uses those built artifacts without rebuilding, starts the Web UI at `http://127.0.0.1:3080` by default and opens it in the default browser for a local launch. An SSH launch only prints the host URL because the SSH client or editor owns the local forwarded address. Pass `--no-open` to run the server without opening a browser. See [Web UI guide](docs/user/guide/index.md).
 
 ## Community and support
 
-- Submit feedback or bug reports through [GitHub Discussions](https://github.com/deepseek-ai/deepseek-harness/discussions).
-- Add the [`dsh-plugin`](https://github.com/topics/dsh-plugin) topic to your plugin repository for discoverability.
-- Join <a href="https://discord.gg/4MrtZUhpxg">DeepSeek Harness Discord community</a>.
+NexCoreCode Harness does not have public community channels yet.
 
 ## Contributing
 
@@ -60,6 +52,8 @@ For agents, follow [AGENTS.md](AGENTS.md).
 
 ## Citation
 
+NexCoreCode Harness is built on DeepSeek Harness. To cite the upstream project:
+
 ```bibtex
 @misc{deepseek-harness2026,
   title={DeepSeek Harness: Everything is a Plugin},
@@ -72,6 +66,6 @@ For agents, follow [AGENTS.md](AGENTS.md).
 
 ## License
 
-[MIT](LICENSE)
+NexCoreCode Harness holds code under more than one license. Files that came from DeepSeek Harness stay under the [MIT license](LICENSE), and new NexCoreCode code is licensed under the [Sustainable Use License 1.0](licenses/SUL-1.0.md). [LICENSING.md](LICENSING.md) says which license covers which file.
 
 Third-party dependencies and their licenses are disclosed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/context/harness-dev-context/README.md
 /:
-  en: 8fed567b18e9dfa2
-  zh: 2ab54db218cc0197
+  en: 24b1d767c677172d
+  zh: a76b7e4acf1750b9
 /nexcorecode-harness-harness-dev-context:
   en: 83890b0bb4d448e4
   zh: a5a5a0ba116f580a
 /nexcorecode-harness-harness-dev-context/summary:
-  en: daf618174270461e
-  zh: 4c5b56fe4380c91f
+  en: fabafc3a37c9dbeb
+  zh: 173b58c67108341f
 /nexcorecode-harness-harness-dev-context/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb

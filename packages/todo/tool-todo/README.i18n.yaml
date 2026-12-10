@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/todo/tool-todo/README.md
 /:
-  en: 94e53ef3423c197f
-  zh: ad579992506261fa
+  en: e08d6c3c343ba8dd
+  zh: 4bbd606c7247f6be
 /nexcorecode-harness-tool-todo:
   en: 4126c20f91b49a10
   zh: e75af4c3d6c7d4b0

@@ -1,6 +1,6 @@
 {
   "name": "@nexcorecode/harness-session-title-llm",
-  "description": "Shared LLM generation policy for DeepSeek Harness session-title providers",
+  "description": "Shared LLM generation policy for NexCoreCode Harness session-title providers",
   "version": "0.2.2-rc.5",
   "publishConfig": {
     "access": "public"

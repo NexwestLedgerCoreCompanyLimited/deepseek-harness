@@ -6,38 +6,38 @@
   en: 68e63fd54584ecbc
   zh: e1cedbf64975bc53
 /agent-note-pi-plugins-compatibility-levels-of-support/problem:
-  en: f98ddabdc0ea831b
-  zh: e695439507286576
+  en: 0cc3d1638ed59f76
+  zh: 48c1cecccabca27f
 /agent-note-pi-plugins-compatibility-levels-of-support/proposal:
-  en: 37a27883d679bb6a
-  zh: 62c60e0cd06bf8fb
+  en: f92969f2ea6f0943
+  zh: d9b54a4aa3d227b3
 /agent-note-pi-plugins-compatibility-levels-of-support/what-a-pi-plugin-is:
   en: fd37c3aa5d6c092b
   zh: e39a84ef9aabaa48
 /agent-note-pi-plugins-compatibility-levels-of-support/level-1-session-facets:
-  en: 5e08e808af0a741a
-  zh: eae79e9c8f1fc301
+  en: 1d9a31fe4ca21ff1
+  zh: 1bb3d279a3f8229b
 /agent-note-pi-plugins-compatibility-levels-of-support/level-2-presentation-facets-on-the-host:
-  en: 6a4b96426808d653
-  zh: c341dd2ba594ed45
+  en: 0a5755690704d33d
+  zh: ac2e22fec5f0f630
 /agent-note-pi-plugins-compatibility-levels-of-support/level-3-transcript-and-stored-selection:
-  en: defc273e0759bb9f
-  zh: 59a4cf0dd0b46faa
+  en: 79a1a60610df84e7
+  zh: 7d989b1e921d0986
 /agent-note-pi-plugins-compatibility-levels-of-support/level-4-presentation-facets-in-the-browser:
-  en: 5b2fcfdb38eb6121
-  zh: 1d583d9a6486d2dd
+  en: 1af9b3e276eb721c
+  zh: 05f3f196dcd83c06
 /agent-note-pi-plugins-compatibility-levels-of-support/level-5-parity:
-  en: 657aa240a06f663f
-  zh: 74ca5260a5a3d215
+  en: 9181b6dde693f8b8
+  zh: 25f984afd9aff2de
 /agent-note-pi-plugins-compatibility-levels-of-support/runtime-differences-the-plugin-model-exposes:
-  en: 114b54fae1ff94cd
-  zh: 0d0dde9f0563b27b
-/agent-note-pi-plugins-compatibility-levels-of-support/chord-mechanisms-to-evaluate-for-dsh:
-  en: e44ed4dcd7fc9eb9
-  zh: 825a41daa69931f9
+  en: c91d6f8bb15916ec
+  zh: 67e67948fd0f67f4
+/agent-note-pi-plugins-compatibility-levels-of-support/chord-mechanisms-to-evaluate-for-nexcorecode:
+  en: f074bf67e3d043a8
+  zh: f56cad9a86afd42a
 /agent-note-pi-plugins-compatibility-levels-of-support/alternatives-considered:
-  en: 390883362b220cfb
-  zh: 1c072dd19744a92e
+  en: a33cd36b9d5279b4
+  zh: d61dc526b6c85a59
 /agent-note-pi-plugins-compatibility-levels-of-support/acceptance-criteria:
   en: 386ae81c30ec7cfc
   zh: 6f8bc4257fa8898c

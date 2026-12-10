@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/computer-use.md
 /computer-use:
-  en: 45a0f430190937de
-  zh: 7b48603bebfcd1c6
+  en: e2052d9120502aea
+  zh: cbb05c9f878a7cfd
 /computer-use/serve-computer-use-to-another-harness:
   en: 00d9c3069b0c3af0
   zh: 21bb0ba01b7e47da
@@ -12,8 +12,8 @@
   en: 4a72c1987678a47b
   zh: b039d15b4e782cc4
 /computer-use/lifetime-and-desktop-sharing:
-  en: 08ff155ad3d75953
-  zh: 48821856b6dff051
+  en: 624f95ef50531f7f
+  zh: ff995b1a68c777af
 /computer-use/results-and-platform-requirements:
   en: 9211e67d14dc1ac5
   zh: dc8e4da898a417d4

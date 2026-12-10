@@ -1,6 +1,6 @@
 {
   "name": "@nexcorecode/harness-experimental-claude-code-mods",
-  "description": "Experimental bridge: load Claude Code mods (hooks modules) and run their hook chains on DeepSeek Harness extension points",
+  "description": "Experimental bridge: load Claude Code mods (hooks modules) and run their hook chains on NexCoreCode Harness extension points",
   "version": "0.2.2-rc.5",
   "publishConfig": {
     "access": "public"

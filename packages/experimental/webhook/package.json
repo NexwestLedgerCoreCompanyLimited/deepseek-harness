@@ -1,6 +1,6 @@
 {
   "name": "@nexcorecode/harness-webhook",
-  "description": "Fire-and-forget webhook rule runtime that creates Workspace-backed DeepSeek Harness Sessions",
+  "description": "Fire-and-forget webhook rule runtime that creates Workspace-backed NexCoreCode Harness Sessions",
   "version": "0.2.2-rc.5",
   "publishConfig": {
     "access": "public"

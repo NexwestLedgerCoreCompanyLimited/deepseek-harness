@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/connector/upstream-skills/README.md
 /:
-  en: 2901b7fe88b3d1e8
-  zh: 231b9b01a75b317f
+  en: fafd983c4e9d42bf
+  zh: c806b2cc9ca38a80
 /nexcorecode-harness-upstream-skills:
   en: 12608b485eafd751
   zh: cca3f4b6ea42af64
 /nexcorecode-harness-upstream-skills/summary:
-  en: 985af9365ec4f322
-  zh: 62bf184310772f11
+  en: 3f1fb284a9381d53
+  zh: 514a6c2a915927ec
 /nexcorecode-harness-upstream-skills/table-of-contents:
   en: d152484eb41ac6b4
   zh: 5b6bd00fce5371c3

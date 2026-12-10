@@ -1,14 +1,14 @@
-# Uninstall DSH Desktop
+# Uninstall NexCoreCode Desktop
 
 English | [中文](desktop-uninstall-cleanup.zh.md)
 
-Use this guide to uninstall DeepSeek Harness Desktop on macOS or Windows. Local data cleanup is optional.
+Use this guide to uninstall NexCoreCode Harness Desktop on macOS or Windows. Local data cleanup is optional.
 
 ## 1. Uninstall the app
 
 Finish any commands using Desktop's bundled CLI. If you installed the `nexcore` command through Desktop, first select **Manage dsh Command… → Remove** in the application menu. This removes Desktop's command registration without uninstalling independent CLI programs.
 
-Quit DeepSeek Harness, then uninstall it using your platform's procedure:
+Quit NexCoreCode Harness, then uninstall it using your platform's procedure:
 
 - **macOS:** Delete the app from Applications in Finder.
 - **Windows:** Uninstall it through Settings → Apps → Installed apps on Windows 11, or Control Panel → Programs → Programs and Features.

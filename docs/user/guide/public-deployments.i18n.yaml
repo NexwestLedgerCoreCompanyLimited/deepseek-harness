@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/user/guide/public-deployments.md
 /publish-the-web-ui-behind-a-reverse-proxy:
-  en: f860b8936a1280db
-  zh: df7807a4f3264e7f
+  en: d34f8c27d0a8daf9
+  zh: a50f77304610e19e
 /publish-the-web-ui-behind-a-reverse-proxy/what-public-url-advertises:
   en: 924b28b211478f01
   zh: b098d5a53a29c883
@@ -15,5 +15,5 @@
   en: 08e5a6cc45918876
   zh: d59178e10e915748
 /publish-the-web-ui-behind-a-reverse-proxy/secure-the-external-leg:
-  en: 2afac1f10e2d2e88
-  zh: f9b4b03a5aad27e1
+  en: c895bc5a54003541
+  zh: 32c749a72d993833

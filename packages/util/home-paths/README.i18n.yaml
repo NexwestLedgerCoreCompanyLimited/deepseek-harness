@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/util/home-paths/README.md
 /:
-  en: f9a4cf8ae5a00fa2
-  zh: a7fccbffa7e63ae5
+  en: 50e504f39ae6ddfd
+  zh: 21b81d5c0afda774
 /nexcorecode-harness-home-paths:
   en: d4d338a8d7c7d0e0
   zh: a5f3ce96f50452d8
 /nexcorecode-harness-home-paths/summary:
-  en: 8d7e255513305e03
-  zh: 050dd0fb4ae63349
+  en: 2e26ab22b97804ac
+  zh: f516024a27362e77
 /nexcorecode-harness-home-paths/table-of-contents:
   en: 80b31a934611cb4a
   zh: 05f3f7f9cb2fd881

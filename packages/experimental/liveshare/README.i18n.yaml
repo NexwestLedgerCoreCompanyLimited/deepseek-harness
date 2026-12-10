@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/experimental/liveshare/README.md
 /:
-  en: 01889c844628a948
-  zh: 94366d9239f1c383
+  en: 4f4afa5aa11d8b22
+  zh: 4c222bc13c49352a
 /nexcorecode-harness-experimental-liveshare:
   en: 5aa332f5c90458e7
   zh: 27a76f8cb0ca7a28
 /nexcorecode-harness-experimental-liveshare/summary:
-  en: 5079cf4c5eb1d15a
-  zh: 96b21dd402dfae5c
+  en: c1f04535f2f346b6
+  zh: 536abb904a03a3ff
 /nexcorecode-harness-experimental-liveshare/table-of-contents:
   en: d152484eb41ac6b4
   zh: 405b30feaf48c087
@@ -30,8 +30,8 @@
   en: e1bad148f61e1e12
   zh: 0197ba5379c21cb2
 /nexcorecode-harness-experimental-liveshare/use-this-package/session-tiers:
-  en: f522fda7fdc1a764
-  zh: 55b0dd0c6763cc83
+  en: d2453727db72fa1a
+  zh: 1e8465336d712e4d
 /nexcorecode-harness-experimental-liveshare/understand-the-implementation:
   en: 185cbb5cd6256ba3
   zh: 3267377c79e011f1
@@ -45,8 +45,8 @@
   en: 22a9da7d4b23a015
   zh: 5700901ba5f655c8
 /nexcorecode-harness-experimental-liveshare/known-limitations-and-deferred-work:
-  en: e82e7fd4d3170f74
-  zh: fe1fa4ee21e92432
+  en: 34492a54e20ba73e
+  zh: 766ca427b072d7a7
 /nexcorecode-harness-experimental-liveshare/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 8ec3e73528ddb1a6

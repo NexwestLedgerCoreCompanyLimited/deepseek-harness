@@ -1,6 +1,6 @@
 {
   "name": "@nexcorecode/harness-deliverable-file-references",
-  "description": "Shared model guidance for file links and deliverables across DeepSeek Harness hosts",
+  "description": "Shared model guidance for file links and deliverables across NexCoreCode Harness hosts",
   "version": "0.2.2-rc.5",
   "publishConfig": {
     "access": "public"

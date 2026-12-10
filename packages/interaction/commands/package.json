@@ -1,6 +1,6 @@
 {
   "name": "@nexcorecode/harness-commands",
-  "description": "Plugin-owned human command registry for DeepSeek Harness UIs",
+  "description": "Plugin-owned human command registry for NexCoreCode Harness UIs",
   "version": "0.2.2-rc.5",
   "publishConfig": {
     "access": "public"

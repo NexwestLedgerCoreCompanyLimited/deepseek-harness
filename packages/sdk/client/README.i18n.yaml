@@ -3,14 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/sdk/client/README.md
 /:
-  en: 09cb25e4bcf56851
-  zh: a0a5913941d23eff
+  en: 39713b614d1a0ebb
+  zh: a14e0c16659d8337
 /nexcorecode-harness-sdk-client:
   en: 6f0fefb1748e3651
   zh: 4cde0dbc28e85499
 /nexcorecode-harness-sdk-client/summary:
-  en: 1d034dde12e4afcc
-  zh: 07b1a644fd65f5ed
+  en: 7f4035b50b1ac9f2
+  zh: 3abc9750e7717d7b
 /nexcorecode-harness-sdk-client/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb

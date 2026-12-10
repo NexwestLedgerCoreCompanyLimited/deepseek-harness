@@ -1,1 +1,1 @@
-![DSH badge skill feature preview](preview.svg)
+![NexCoreCode badge skill feature preview](preview.svg)

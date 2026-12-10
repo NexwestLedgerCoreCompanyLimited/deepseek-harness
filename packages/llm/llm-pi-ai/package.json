@@ -1,6 +1,6 @@
 {
   "name": "@nexcorecode/harness-llm-pi-ai",
-  "description": "pi-ai-backed DeepSeek adapter for the DeepSeek Harness LLM seam (design-verification twin of dsh-llm-deepseek)",
+  "description": "pi-ai-backed DeepSeek adapter for the NexCoreCode Harness LLM seam (design-verification twin of dsh-llm-deepseek)",
   "version": "0.2.2-rc.5",
   "publishConfig": {
     "access": "public"

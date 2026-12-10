@@ -1,6 +1,6 @@
 {
   "name": "@nexcorecode/harness-storage-sqlite",
-  "description": "SQLite storage backend (kv facet) for the DeepSeek Harness storage hub",
+  "description": "SQLite storage backend (kv facet) for the NexCoreCode Harness storage hub",
   "version": "0.2.2-rc.5",
   "publishConfig": {
     "access": "public"

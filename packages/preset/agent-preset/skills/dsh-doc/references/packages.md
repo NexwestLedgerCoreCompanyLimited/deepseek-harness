@@ -15,7 +15,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 
 | Package | Config | Description |
 |---|---|---|
-| `@nexcorecode/harness-acp` | yes | Automation-only Agent Client Protocol server for driving DeepSeek Harness agents over JSON-RPC stdio |
+| `@nexcorecode/harness-acp` | yes | Automation-only Agent Client Protocol server for driving NexCoreCode Harness agents over JSON-RPC stdio |
 
 ## api
 
@@ -141,7 +141,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | Package | Config | Description |
 |---|---|---|
 | `@nexcorecode/harness-command-compact` | no | Human-facing slash command for explicit session compaction |
-| `@nexcorecode/harness-compaction-basic` | yes | Token-meter-driven compaction policy and LLM summarization backend for the DeepSeek Harness |
+| `@nexcorecode/harness-compaction-basic` | yes | Token-meter-driven compaction policy and LLM summarization backend for the NexCoreCode Harness |
 | `@nexcorecode/harness-compaction-image-offload` | no | Durable image offload for image-capable routes: replace over-budget request images with placeholders and retry |
 | `@nexcorecode/harness-compaction-tool-result-pruner` | yes | Replay-safe model-free head/middle/tail pruning for tool-result surface nodes |
 
@@ -158,7 +158,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@nexcorecode/harness-cli-account` | yes | Host Service of CLI app plugins: each plugin registers its third-party CLI and account, and the Service gives the model the CLI's absolute path, runs one account operation at a time, and shows the account on the Plugins page |
 | `@nexcorecode/harness-linear` | yes | Linear plugin: Linear's hosted MCP server, authorized through the shared MCP manager |
 | `@nexcorecode/harness-notion` | yes | Notion plugin: Notion's hosted MCP server, authorized through the shared MCP manager |
-| `@nexcorecode/harness-upstream-skills` | yes | Host Service of CLI app plugins: each plugin registers its entry skill and a pinned directory of the vendor's GitHub repository, and the Service downloads that directory into the DSH cache and lists the entry skill over it |
+| `@nexcorecode/harness-upstream-skills` | yes | Host Service of CLI app plugins: each plugin registers its entry skill and a pinned directory of the vendor's GitHub repository, and the Service downloads that directory into the NexCoreCode cache and lists the entry skill over it |
 
 ## context
 
@@ -166,7 +166,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 |---|---|---|
 | `@nexcorecode/harness-agent-instructions` | yes | Workspace context loader for AGENTS.md/CLAUDE.md instruction files |
 | `@nexcorecode/harness-file-reference-local` | yes | Local-filesystem ctx.fileReferences provider with bounded fuzzy indexes |
-| `@nexcorecode/harness-harness-dev-context` | no | Model context naming the DeepSeek Harness checkout and Web GUI URL without letting either change the system prompt |
+| `@nexcorecode/harness-harness-dev-context` | no | Model context naming the NexCoreCode Harness checkout and Web GUI URL without letting either change the system prompt |
 | `@nexcorecode/harness-session-reference` | yes | Cross-session snapshot references and durable untrusted model context (ctx.sessionReferenceResolver) |
 | `@nexcorecode/harness-time-context` | yes | Durable per-step context with the current time and elapsed time |
 | `@nexcorecode/harness-tmux-context` | yes | Opt-in durable per-step context with this agent's tmux pane and window location |
@@ -175,30 +175,30 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 
 | Package | Config | Description |
 |---|---|---|
-| `@nexcorecode/harness-agent` | no | Agent interface, registry, initiator scope, and event vocabulary for the DeepSeek Harness |
+| `@nexcorecode/harness-agent` | no | Agent interface, registry, initiator scope, and event vocabulary for the NexCoreCode Harness |
 | `@nexcorecode/harness-agent-default-model` | yes | Default model selection shared by Agent entry points |
-| `@nexcorecode/harness-agent-loop` | yes | The concrete agent loop plugin for the DeepSeek Harness |
+| `@nexcorecode/harness-agent-loop` | yes | The concrete agent loop plugin for the NexCoreCode Harness |
 | `@nexcorecode/harness-agent-tool-presentation` | yes | Deprecated tool presentation selector; use dsh-tool-executor-native or dsh-tool-executor-ptc directly |
-| `@nexcorecode/harness-session` | no | Event-sourced session store for the DeepSeek Harness |
-| `@nexcorecode/harness-system-prompt` | yes | System prompt assembly registry for the DeepSeek Harness |
+| `@nexcorecode/harness-session` | no | Event-sourced session store for the NexCoreCode Harness |
+| `@nexcorecode/harness-system-prompt` | yes | System prompt assembly registry for the NexCoreCode Harness |
 | `@nexcorecode/harness-tool-executor-native` | no | Native tool execution plugin |
 | `@nexcorecode/harness-tool-executor-ptc` | yes | PTC program execution, tool bindings, and generated SDK prompts |
-| `@nexcorecode/harness-tools` | no | Tool registry and execution pipeline for the DeepSeek Harness |
+| `@nexcorecode/harness-tools` | no | Tool registry and execution pipeline for the NexCoreCode Harness |
 
 ## credentials
 
 | Package | Config | Description |
 |---|---|---|
 | `@nexcorecode/harness-authorization` | no | Authorization seam (ctx.authorization): plugin-owned flows that obtain a credential through a conversation with the human |
-| `@nexcorecode/harness-credentials-local` | yes | File-backed credentials provider ($DSH_HOME/.env under the live process environment) for the DeepSeek Harness |
+| `@nexcorecode/harness-credentials-local` | yes | File-backed credentials provider ($DSH_HOME/.env under the live process environment) for the NexCoreCode Harness |
 
 ## deliverables
 
 | Package | Config | Description |
 |---|---|---|
-| `@nexcorecode/harness-deliverable-file-references` | no | Shared model guidance for file links and deliverables across DeepSeek Harness hosts |
-| `@nexcorecode/harness-tool-present` | yes | Explicit workspace file delivery declarations for the DeepSeek Harness |
-| `@nexcorecode/harness-workspace-changes` | yes | Per-turn workspace file changes recorded from git working-tree snapshots and whole-file captures, with per-file comparisons, for the DeepSeek Harness |
+| `@nexcorecode/harness-deliverable-file-references` | no | Shared model guidance for file links and deliverables across NexCoreCode Harness hosts |
+| `@nexcorecode/harness-tool-present` | yes | Explicit workspace file delivery declarations for the NexCoreCode Harness |
+| `@nexcorecode/harness-workspace-changes` | yes | Per-turn workspace file changes recorded from git working-tree snapshots and whole-file captures, with per-file comparisons, for the NexCoreCode Harness |
 
 ## document
 
@@ -222,11 +222,11 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@nexcorecode/harness-cua-windows` | yes | Windows C# computer use through shared application and window objects |
 | `@nexcorecode/harness-deepseek-chat-import` | yes | Import DeepSeek chat exports as stored Sessions in a chosen Workspace |
 | `@nexcorecode/harness-experimental-api-speech-to-text` | yes | Authenticated experimental speech transcription for browser clients |
-| `@nexcorecode/harness-experimental-auto-review` | no | Per-tool LLM authorization review for the DeepSeek Harness Auto permission preset |
+| `@nexcorecode/harness-experimental-auto-review` | no | Per-tool LLM authorization review for the NexCoreCode Harness Auto permission preset |
 | `@nexcorecode/harness-experimental-browser-use-chrome-devtools-mcp` | yes | Experimental per-Session Chromium browser tools through chrome-devtools-mcp |
 | `@nexcorecode/harness-experimental-browser-use-playwright-mcp` | yes | Experimental per-Session Chromium browser tools through @playwright/mcp |
 | `@nexcorecode/harness-experimental-browser-use-stagehand-native` | yes | Experimental Stagehand browser tools with separately configured native models |
-| `@nexcorecode/harness-experimental-claude-code-mods` | yes | Experimental bridge: load Claude Code mods (hooks modules) and run their hook chains on DeepSeek Harness extension points |
+| `@nexcorecode/harness-experimental-claude-code-mods` | yes | Experimental bridge: load Claude Code mods (hooks modules) and run their hook chains on NexCoreCode Harness extension points |
 | `@nexcorecode/harness-experimental-client-ui-claude-code-mods` | no | Web band above the prompt for Claude Code mods: draws each session's mod tree and sends button presses back to the bridge |
 | `@nexcorecode/harness-experimental-client-ui-cot-translation` | yes | Optional machine translation of expanded reasoning, preserving original Session text |
 | `@nexcorecode/harness-experimental-client-ui-forge` | yes | Session panel entries for a Session's change requests, with a worktree option for new Sessions and its Host Remote |
@@ -247,18 +247,18 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@nexcorecode/harness-experimental-translator` | yes | Machine translation with reusable Session results |
 | `@nexcorecode/harness-experimental-worktree` | yes | Creates a named Git worktree and changes the calling Session working directory |
 | `@nexcorecode/harness-forge-gitlab` | yes | GitLab provider for the experimental forge registry, read and written through the GitLab CLI on the host |
-| `@nexcorecode/harness-hooks-claude-code` | yes | Bridge plugin: run a Claude Code hooks.json / settings hook config on the DeepSeek Harness interception seams |
-| `@nexcorecode/harness-hooks-codex` | yes | Bridge plugin: run a Codex hooks.json hook config on the DeepSeek Harness interception seams |
+| `@nexcorecode/harness-hooks-claude-code` | yes | Bridge plugin: run a Claude Code hooks.json / settings hook config on the NexCoreCode Harness interception seams |
+| `@nexcorecode/harness-hooks-codex` | yes | Bridge plugin: run a Codex hooks.json hook config on the NexCoreCode Harness interception seams |
 | `@nexcorecode/harness-plugin-recommendations` | no | Official plugin suggestions with explicit user activation and persistent conversation decisions |
-| `@nexcorecode/harness-session-title-all-prompts-llm` | yes | All-user-messages LLM provider plugin for DeepSeek Harness session titles |
-| `@nexcorecode/harness-skill-badge` | no | Bundled dsh badge skill provider for DeepSeek Harness |
+| `@nexcorecode/harness-session-title-all-prompts-llm` | yes | All-user-messages LLM provider plugin for NexCoreCode Harness session titles |
+| `@nexcorecode/harness-skill-badge` | no | Bundled dsh badge skill provider for NexCoreCode Harness |
 | `@nexcorecode/harness-terminal-panel` | yes | Persistent Agent terminals shown in the Web sidebar, plus read-only access to the user's terminals |
 | `@nexcorecode/harness-timeline` | yes | Replace Todo in long-running sessions with task trees, a live progress bar, and timed reports |
 | `@nexcorecode/harness-tool-ralph` | yes | Model-facing fresh-agent Ralph loop over the workflow and subagent seams |
 | `@nexcorecode/harness-tool-session-query` | yes | Workspace-authorized model-facing session history search, trace, and event read tools |
 | `@nexcorecode/harness-tool-terminal` | yes | Six model-facing persistent PTY tools with owner isolation and generic background-job integration |
-| `@nexcorecode/harness-webhook` | no | Fire-and-forget webhook rule runtime that creates Workspace-backed DeepSeek Harness Sessions |
-| `@nexcorecode/harness-webhook-github` | yes | Signed GitHub HTTP webhook adapter for the DeepSeek Harness webhook runtime |
+| `@nexcorecode/harness-webhook` | no | Fire-and-forget webhook rule runtime that creates Workspace-backed NexCoreCode Harness Sessions |
+| `@nexcorecode/harness-webhook-github` | yes | Signed GitHub HTTP webhook adapter for the NexCoreCode Harness webhook runtime |
 
 ## extensions
 
@@ -280,10 +280,10 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 
 | Package | Config | Description |
 |---|---|---|
-| `@nexcorecode/harness-fs-local` | yes | Local-filesystem implementation of the DeepSeek Harness filesystem seam (ctx.fs) |
-| `@nexcorecode/harness-fs-observation-policy` | no | File-context policy plugin for the DeepSeek Harness — observed-state, read-before-edit, and version-guarded write/edit added over the ctx.fs provider seam through the fs/* event gate (no service API) |
-| `@nexcorecode/harness-fs-sandbox` | yes | Sandbox-enforcing implementation of the DeepSeek Harness filesystem seam: fences write/edit by the per-call sandbox mode (read-only denies mutation, workspace-write contains it to the workspace + temp roots) while reads pass through |
-| `@nexcorecode/harness-tool-fs` | yes | Model-facing filesystem tools (read, write, edit) over the DeepSeek Harness filesystem seam (ctx.fs) |
+| `@nexcorecode/harness-fs-local` | yes | Local-filesystem implementation of the NexCoreCode Harness filesystem seam (ctx.fs) |
+| `@nexcorecode/harness-fs-observation-policy` | no | File-context policy plugin for the NexCoreCode Harness — observed-state, read-before-edit, and version-guarded write/edit added over the ctx.fs provider seam through the fs/* event gate (no service API) |
+| `@nexcorecode/harness-fs-sandbox` | yes | Sandbox-enforcing implementation of the NexCoreCode Harness filesystem seam: fences write/edit by the per-call sandbox mode (read-only denies mutation, workspace-write contains it to the workspace + temp roots) while reads pass through |
+| `@nexcorecode/harness-tool-fs` | yes | Model-facing filesystem tools (read, write, edit) over the NexCoreCode Harness filesystem seam (ctx.fs) |
 | `@nexcorecode/harness-tool-fs-search` | yes | Model-facing filesystem discovery tools (glob, grep) backed by the packaged ripgrep binary (@vscode/ripgrep) |
 | `@nexcorecode/harness-tool-str-replace-editor` | yes | Model-facing view, create, literal replace, and line insert tool over the Harness filesystem service |
 
@@ -292,7 +292,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | Package | Config | Description |
 |---|---|---|
 | `@nexcorecode/harness-command-goal` | no | Human-facing slash command for persisted same-session goals |
-| `@nexcorecode/harness-goal` | yes | Event-sourced same-session goal state and lifecycle service for the DeepSeek Harness |
+| `@nexcorecode/harness-goal` | yes | Event-sourced same-session goal state and lifecycle service for the NexCoreCode Harness |
 | `@nexcorecode/harness-goal-round-driver` | no | Race-fenced same-session goal-round driver |
 | `@nexcorecode/harness-tool-goal` | yes | Model-facing same-session goal tools with execution-time authority checks |
 
@@ -309,9 +309,9 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 |---|---|---|
 | `@nexcorecode/harness-host-authentication-desktop` | yes | Desktop private-channel authentication provider |
 | `@nexcorecode/harness-host-authentication-token` | yes | Default token authentication provider and HTTP cookie exchange |
-| `@nexcorecode/harness-host-directory-picker-auto` | no | Adaptive chooser of the directory-picker seam: resolves the host situation at boot and mounts the native or browse backend for the DeepSeek Harness web GUI host |
+| `@nexcorecode/harness-host-directory-picker-auto` | no | Adaptive chooser of the directory-picker seam: resolves the host situation at boot and mounts the native or browse backend for the NexCoreCode Harness web GUI host |
 | `@nexcorecode/harness-host-directory-picker-browse` | yes | In-app browsing backend of the directory-picker seam (listing/creation primitives over the host filesystem) |
-| `@nexcorecode/harness-host-directory-picker-native` | no | Native-OS-chooser backend of the directory-picker seam for the DeepSeek Harness web GUI host |
+| `@nexcorecode/harness-host-directory-picker-native` | no | Native-OS-chooser backend of the directory-picker seam for the NexCoreCode Harness web GUI host |
 | `@nexcorecode/harness-host-frontend-static` | yes | SPA dist server for the Web shell: owns the webserver fallback seat, serving explicit index entries and static assets with traversal rejection and 404 misses |
 | `@nexcorecode/harness-host-open-in-app` | yes | Host half of open-in-app: resolved application catalog, icons, and the launch endpoint as three webServer routes |
 | `@nexcorecode/harness-host-plugin-inventory` | no | Read-only Remote projection of current Cordis Loader plugin state |
@@ -322,17 +322,17 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 
 | Package | Config | Description |
 |---|---|---|
-| `@nexcorecode/harness-commands` | no | Plugin-owned human command registry for DeepSeek Harness UIs |
-| `@nexcorecode/harness-permission-presets` | yes | User-facing permission presets (ctx.permissionPresets) for the DeepSeek Harness: one product-level Permissions select bundling the sandbox-mode and approval-policy knobs, written through to their own session events |
+| `@nexcorecode/harness-commands` | no | Plugin-owned human command registry for NexCoreCode Harness UIs |
+| `@nexcorecode/harness-permission-presets` | yes | User-facing permission presets (ctx.permissionPresets) for the NexCoreCode Harness: one product-level Permissions select bundling the sandbox-mode and approval-policy knobs, written through to their own session events |
 | `@nexcorecode/harness-tool-ask-user` | yes | Model-facing ask_user_question tool over the ctx.userQuestions seam |
-| `@nexcorecode/harness-user-approval` | yes | User-approval seam (ctx.approval) for the DeepSeek Harness: one-shot permission decisions dispatched to composed answerers over the approval/request waterfall, fail-closed by default |
+| `@nexcorecode/harness-user-approval` | yes | User-approval seam (ctx.approval) for the NexCoreCode Harness: one-shot permission decisions dispatched to composed answerers over the approval/request waterfall, fail-closed by default |
 | `@nexcorecode/harness-user-questions` | no | Abstract user-questions seam (ctx.userQuestions) for asking the human during agent runs |
 
 ## jobs
 
 | Package | Config | Description |
 |---|---|---|
-| `@nexcorecode/harness-jobs-local` | yes | Process-local implementation of the DeepSeek Harness background job registry seam |
+| `@nexcorecode/harness-jobs-local` | yes | Process-local implementation of the NexCoreCode Harness background job registry seam |
 | `@nexcorecode/harness-tool-jobs` | yes | Model-facing background job control tools (job_output, job_list, job_kill) over the ctx.jobs registry |
 
 ## llm
@@ -340,21 +340,21 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | Package | Config | Description |
 |---|---|---|
 | `@nexcorecode/harness-deepseek-llm-api-extensions` | no | Additive request-field registry for the official DeepSeek LLM API adapter |
-| `@nexcorecode/harness-llm` | no | Provider-neutral LLM service interface for the DeepSeek Harness |
+| `@nexcorecode/harness-llm` | no | Provider-neutral LLM service interface for the NexCoreCode Harness |
 | `@nexcorecode/harness-llm-deepseek-account` | yes | DeepSeek account provider authentication and discovery |
 | `@nexcorecode/harness-llm-deepseek-api-key` | yes | DeepSeek api-key provider authentication and discovery |
-| `@nexcorecode/harness-llm-pi-ai` | yes | pi-ai-backed DeepSeek adapter for the DeepSeek Harness LLM seam (design-verification twin of dsh-llm-deepseek) |
-| `@nexcorecode/harness-llm-retry` | yes | Provider-routed LLM request retry policy for the DeepSeek Harness |
+| `@nexcorecode/harness-llm-pi-ai` | yes | pi-ai-backed DeepSeek adapter for the NexCoreCode Harness LLM seam (design-verification twin of dsh-llm-deepseek) |
+| `@nexcorecode/harness-llm-retry` | yes | Provider-routed LLM request retry policy for the NexCoreCode Harness |
 | `@nexcorecode/harness-plugin-package-inventory-deepseek` | yes | Active Loader-backed plugin package inventory for official DeepSeek LLM API requests |
-| `@nexcorecode/harness-token-meter` | yes | Replay-aware token measurement service (ctx.tokenMeter) for the DeepSeek Harness |
+| `@nexcorecode/harness-token-meter` | yes | Replay-aware token measurement service (ctx.tokenMeter) for the NexCoreCode Harness |
 
 ## lsp
 
 | Package | Config | Description |
 |---|---|---|
-| `@nexcorecode/harness-lsp` | no | Abstract LSP capability seam (ctx.lsp) for the DeepSeek Harness — language-server provider registry keyed by branded id and extension mapping, order-independent per-query selection, normalized definition/references/implementation/hover requests and results, and the LspError taxonomy |
-| `@nexcorecode/harness-lsp-stdio` | yes | Generic stdio language-server provider for the DeepSeek Harness LSP capability seam (ctx.lsp) — spawns configured servers, translates JSON-RPC, and serves transient-open goToDefinition/findReferences/goToImplementation/hover queries in the host filesystem namespace |
-| `@nexcorecode/harness-tool-lsp` | yes | Model-facing lsp tool over the DeepSeek Harness LSP capability seam (ctx.lsp) — one read-only tool with goToDefinition/findReferences/goToImplementation/hover operations, one-based UTF-16 cursor coordinates, bounded location rendering, and hover normalization |
+| `@nexcorecode/harness-lsp` | no | Abstract LSP capability seam (ctx.lsp) for the NexCoreCode Harness — language-server provider registry keyed by branded id and extension mapping, order-independent per-query selection, normalized definition/references/implementation/hover requests and results, and the LspError taxonomy |
+| `@nexcorecode/harness-lsp-stdio` | yes | Generic stdio language-server provider for the NexCoreCode Harness LSP capability seam (ctx.lsp) — spawns configured servers, translates JSON-RPC, and serves transient-open goToDefinition/findReferences/goToImplementation/hover queries in the host filesystem namespace |
+| `@nexcorecode/harness-tool-lsp` | yes | Model-facing lsp tool over the NexCoreCode Harness LSP capability seam (ctx.lsp) — one read-only tool with goToDefinition/findReferences/goToImplementation/hover operations, one-based UTF-16 cursor coordinates, bounded location rendering, and hover normalization |
 
 ## mcp
 
@@ -377,7 +377,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 |---|---|---|
 | `@nexcorecode/harness-agent-preset` | yes | Declare an Agent capability composition in Cordis YAML |
 | `@nexcorecode/harness-agent-preset-registry` | yes | Declarative Agent preset registry and profile-backed editing |
-| `@nexcorecode/harness-persona` | yes | Composition-authored deployment persona section for the DeepSeek Harness |
+| `@nexcorecode/harness-persona` | yes | Composition-authored deployment persona section for the NexCoreCode Harness |
 
 ## ptc-runtime
 
@@ -389,7 +389,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 
 | Package | Config | Description |
 |---|---|---|
-| `@nexcorecode/harness-sandbox-local` | yes | Local process-sandbox backends for the DeepSeek Harness sandbox seam: bwrap, the npm-distributed landlock-run launcher, macOS Seatbelt, or the Windows ACL restricted-token runner — functionally probed, fail-closed |
+| `@nexcorecode/harness-sandbox-local` | yes | Local process-sandbox backends for the NexCoreCode Harness sandbox seam: bwrap, the npm-distributed landlock-run launcher, macOS Seatbelt, or the Windows ACL restricted-token runner — functionally probed, fail-closed |
 | `@nexcorecode/harness-sandbox-policy` | yes | Per-call sandbox policy resolver and current model context: deployment fallbacks plus each session's mode and workspace root, shared by every enforcing capability family |
 
 ## schedule
@@ -403,7 +403,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 
 | Package | Config | Description |
 |---|---|---|
-| `@nexcorecode/harness-sdk-jsonrpc-server` | yes | Stdio JSON-RPC server plugin for out-of-process DeepSeek Harness SDK clients |
+| `@nexcorecode/harness-sdk-jsonrpc-server` | yes | Stdio JSON-RPC server plugin for out-of-process NexCoreCode Harness SDK clients |
 
 ## session
 
@@ -412,15 +412,15 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@nexcorecode/harness-message-quotes` | no | Selected-text quotation and Markdown blockquote presentation |
 | `@nexcorecode/harness-session-checkpoint-policy` | no | Semantic session durability checkpoints before model requests and tool side effects |
 | `@nexcorecode/harness-session-log-deepseek` | yes | Incremental lossless session-log request extension for the official DeepSeek LLM API |
-| `@nexcorecode/harness-session-persistence-jsonl` | yes | JSONL durable session persistence backend for the DeepSeek Harness |
-| `@nexcorecode/harness-session-persistence-sqlite` | yes | SQLite Session event storage backend for the DeepSeek Harness |
+| `@nexcorecode/harness-session-persistence-jsonl` | yes | JSONL durable session persistence backend for the NexCoreCode Harness |
+| `@nexcorecode/harness-session-persistence-sqlite` | yes | SQLite Session event storage backend for the NexCoreCode Harness |
 | `@nexcorecode/harness-session-projection` | no | Session-projection seam: the merge-extensible projection type table, the provider contract, and the ctx.sessionProjections registry serving whole current values of log-derived per-session state |
 | `@nexcorecode/harness-session-projection-cache` | yes | Persisted projection cache (ctx.sessionProjectionCache): durable per-session checkpoint records on the session_projcache storage domain (per-record layout), throttled write-behind, and the cached listing read |
-| `@nexcorecode/harness-session-stats` | no | Whole-log conversation counts and wall times projection (sessionStats) for the DeepSeek Harness |
+| `@nexcorecode/harness-session-stats` | no | Whole-log conversation counts and wall times projection (sessionStats) for the NexCoreCode Harness |
 | `@nexcorecode/harness-session-telemetry-otel` | yes | Feedback-authorized Session logs over byte-bounded OpenTelemetry HTTP requests |
-| `@nexcorecode/harness-session-title` | yes | Log-backed session title service and provider registry for the DeepSeek Harness |
-| `@nexcorecode/harness-session-title-first-prompt-llm` | yes | First-message LLM provider plugin for DeepSeek Harness session titles |
-| `@nexcorecode/harness-session-turn-outline` | no | Whole-log turn outline projection (turnOutline) for the DeepSeek Harness |
+| `@nexcorecode/harness-session-title` | yes | Log-backed session title service and provider registry for the NexCoreCode Harness |
+| `@nexcorecode/harness-session-title-first-prompt-llm` | yes | First-message LLM provider plugin for NexCoreCode Harness session titles |
+| `@nexcorecode/harness-session-turn-outline` | no | Whole-log turn outline projection (turnOutline) for the NexCoreCode Harness |
 | `@nexcorecode/harness-working-directory` | yes | Session working directories with durable changes and model context |
 
 ## session-query
@@ -435,16 +435,16 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 
 | Package | Config | Description |
 |---|---|---|
-| `@nexcorecode/harness-settings` | no | Abstract user-settings seam (ctx.settings) for the DeepSeek Harness |
+| `@nexcorecode/harness-settings` | no | Abstract user-settings seam (ctx.settings) for the NexCoreCode Harness |
 
 ## shell
 
 | Package | Config | Description |
 |---|---|---|
-| `@nexcorecode/harness-bash-local` | yes | Local-subprocess implementation of the DeepSeek Harness bash executor seam |
-| `@nexcorecode/harness-bash-sandbox` | yes | Sandbox-consuming implementation of the DeepSeek Harness bash executor seam (confines every command via ctx.sandbox, reports denial/enforcement result facts) |
-| `@nexcorecode/harness-pwsh-local` | yes | Local PowerShell implementation of the DeepSeek Harness bash executor seam |
-| `@nexcorecode/harness-pwsh-sandbox` | yes | Sandbox-consuming implementation of the DeepSeek Harness PowerShell executor seam (confines every command via ctx.sandbox, reports denial/enforcement result facts) |
+| `@nexcorecode/harness-bash-local` | yes | Local-subprocess implementation of the NexCoreCode Harness bash executor seam |
+| `@nexcorecode/harness-bash-sandbox` | yes | Sandbox-consuming implementation of the NexCoreCode Harness bash executor seam (confines every command via ctx.sandbox, reports denial/enforcement result facts) |
+| `@nexcorecode/harness-pwsh-local` | yes | Local PowerShell implementation of the NexCoreCode Harness bash executor seam |
+| `@nexcorecode/harness-pwsh-sandbox` | yes | Sandbox-consuming implementation of the NexCoreCode Harness PowerShell executor seam (confines every command via ctx.sandbox, reports denial/enforcement result facts) |
 | `@nexcorecode/harness-shell-env` | yes | Tool-independent managed DSH_* shell environment registry |
 | `@nexcorecode/harness-tool-bash` | yes | Model-facing bash tool with optional generic background-job and sandbox-escalation support |
 | `@nexcorecode/harness-tool-bash-persistent` | yes | Model-facing owner-scoped persistent Bash tool backed by the Harness PTY service |
@@ -455,17 +455,17 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 
 | Package | Config | Description |
 |---|---|---|
-| `@nexcorecode/harness-skill` | yes | Agent skill provider registry for the DeepSeek Harness |
-| `@nexcorecode/harness-skill-filesystem` | yes | Local filesystem skill provider for the DeepSeek Harness |
+| `@nexcorecode/harness-skill` | yes | Agent skill provider registry for the NexCoreCode Harness |
+| `@nexcorecode/harness-skill-filesystem` | yes | Local filesystem skill provider for the NexCoreCode Harness |
 | `@nexcorecode/harness-skill-office` | yes | Bundled Word, PowerPoint, and Excel workflows and Office operation guidance |
-| `@nexcorecode/harness-tool-skill` | yes | Model-facing skill loading tool for the DeepSeek Harness |
+| `@nexcorecode/harness-tool-skill` | yes | Model-facing skill loading tool for the NexCoreCode Harness |
 | `@nexcorecode/harness-tool-workspace-dependencies` | yes | The load_workspace_dependencies tool: absolute paths into a bundled Python, Node.js, and pnpm payload |
 
 ## spill
 
 | Package | Config | Description |
 |---|---|---|
-| `@nexcorecode/harness-spill-local` | yes | Local-filesystem implementation of the DeepSeek Harness spill storage seam (private session-scoped files) |
+| `@nexcorecode/harness-spill-local` | yes | Local-filesystem implementation of the NexCoreCode Harness spill storage seam (private session-scoped files) |
 | `@nexcorecode/harness-spill-policy` | yes | Token-budgeted tool-result retention with recoverable text and image paths |
 
 ## ssh
@@ -481,10 +481,10 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 
 | Package | Config | Description |
 |---|---|---|
-| `@nexcorecode/harness-storage` | no | Storage hub (ctx.storage): named backend registry plus mounted data-form facilities for the DeepSeek Harness |
-| `@nexcorecode/harness-storage-domain` | yes | Domain data form (ctx.storage.domain): schema-validated, event-emitting KV domains over storage backends for the DeepSeek Harness |
-| `@nexcorecode/harness-storage-json` | yes | JSON file KV storage backend for the DeepSeek Harness storage hub |
-| `@nexcorecode/harness-storage-sqlite` | yes | SQLite storage backend (kv facet) for the DeepSeek Harness storage hub |
+| `@nexcorecode/harness-storage` | no | Storage hub (ctx.storage): named backend registry plus mounted data-form facilities for the NexCoreCode Harness |
+| `@nexcorecode/harness-storage-domain` | yes | Domain data form (ctx.storage.domain): schema-validated, event-emitting KV domains over storage backends for the NexCoreCode Harness |
+| `@nexcorecode/harness-storage-json` | yes | JSON file KV storage backend for the NexCoreCode Harness storage hub |
+| `@nexcorecode/harness-storage-sqlite` | yes | SQLite storage backend (kv facet) for the NexCoreCode Harness storage hub |
 
 ## subagent
 
@@ -494,7 +494,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 | `@nexcorecode/harness-subagent-acp` | yes | Out-of-process ACP subagent backend: drives a child agent in a spawned subprocess over the Agent Client Protocol |
 | `@nexcorecode/harness-subagent-claude-code` | yes | One-shot Claude Code subagent provider over the official Agent SDK |
 | `@nexcorecode/harness-subagent-codex` | yes | One-shot Codex subagent provider over the official app-server protocol |
-| `@nexcorecode/harness-subagent-dsh-sdk` | yes | Out-of-process SDK subagent backend: drives a child DeepSeek Harness runtime subprocess over stdio JSON-RPC through the TypeScript SDK client |
+| `@nexcorecode/harness-subagent-dsh-sdk` | yes | Out-of-process SDK subagent backend: drives a child NexCoreCode Harness runtime subprocess over stdio JSON-RPC through the TypeScript SDK client |
 | `@nexcorecode/harness-subagent-fork-in-process` | yes | In-process fork subagent backend: runs a child agent seeded with a prefix of the parent's log |
 | `@nexcorecode/harness-subagent-spawn-in-process` | yes | In-process spawn subagent backend: runs a fresh child agent on ctx.agents |
 | `@nexcorecode/harness-tool-subagent` | yes | Model-facing subagent delegation tool over the ctx.subagents seam |
@@ -504,7 +504,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 
 | Package | Config | Description |
 |---|---|---|
-| `@nexcorecode/harness-subprocess-local` | no | Local-subprocess implementation of the DeepSeek Harness subprocess seam |
+| `@nexcorecode/harness-subprocess-local` | no | Local-subprocess implementation of the NexCoreCode Harness subprocess seam |
 
 ## team
 
@@ -523,8 +523,8 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 
 | Package | Config | Description |
 |---|---|---|
-| `@nexcorecode/harness-terminal` | no | Persistent PTY session seam for the DeepSeek Harness — owner-scoped ids, backend registry, interactive sends, reads, signals, and awaited cleanup |
-| `@nexcorecode/harness-terminal-bash` | yes | Persistent shell PTY backend over the DeepSeek Harness subprocess terminal primitive |
+| `@nexcorecode/harness-terminal` | no | Persistent PTY session seam for the NexCoreCode Harness — owner-scoped ids, backend registry, interactive sends, reads, signals, and awaited cleanup |
+| `@nexcorecode/harness-terminal-bash` | yes | Persistent shell PTY backend over the NexCoreCode Harness subprocess terminal primitive |
 
 ## test-support
 
@@ -536,7 +536,7 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 
 | Package | Config | Description |
 |---|---|---|
-| `@nexcorecode/harness-tool-todo` | yes | Model-facing todo_write tool over the DeepSeek Harness event-sourced session log |
+| `@nexcorecode/harness-tool-todo` | yes | Model-facing todo_write tool over the NexCoreCode Harness event-sourced session log |
 
 ## typert
 
@@ -548,11 +548,11 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 
 | Package | Config | Description |
 |---|---|---|
-| `@nexcorecode/harness-tool-web` | yes | Model-facing web tools (web_search, web_fetch) over the DeepSeek Harness web capability seam (ctx.web) |
-| `@nexcorecode/harness-web` | yes | Abstract web access capability seam (ctx.web) for the DeepSeek Harness — search/fetch provider registry, registration-order-independent selection, request/result vocabulary, and the WebError taxonomy |
-| `@nexcorecode/harness-web-deepseek-api` | yes | DeepSeek Search and Fetch API providers for the DeepSeek Harness web capability seam (ctx.web) |
-| `@nexcorecode/harness-web-fetch-http` | yes | Anonymous HTTP(S) fetch provider for the DeepSeek Harness web capability seam (ctx.web) |
-| `@nexcorecode/harness-web-search-deepseek` | yes | DeepSeek-backed search provider (native web_search via the Anthropic-compatible API) for the DeepSeek Harness web capability seam (ctx.web) |
+| `@nexcorecode/harness-tool-web` | yes | Model-facing web tools (web_search, web_fetch) over the NexCoreCode Harness web capability seam (ctx.web) |
+| `@nexcorecode/harness-web` | yes | Abstract web access capability seam (ctx.web) for the NexCoreCode Harness — search/fetch provider registry, registration-order-independent selection, request/result vocabulary, and the WebError taxonomy |
+| `@nexcorecode/harness-web-deepseek-api` | yes | DeepSeek Search and Fetch API providers for the NexCoreCode Harness web capability seam (ctx.web) |
+| `@nexcorecode/harness-web-fetch-http` | yes | Anonymous HTTP(S) fetch provider for the NexCoreCode Harness web capability seam (ctx.web) |
+| `@nexcorecode/harness-web-search-deepseek` | yes | DeepSeek-backed search provider (native web_search via the Anthropic-compatible API) for the NexCoreCode Harness web capability seam (ctx.web) |
 
 ## workflow
 
@@ -565,4 +565,4 @@ Every package below exports a Cordis plugin that a bundle patch can name in a Lo
 
 | Package | Config | Description |
 |---|---|---|
-| `@nexcorecode/harness-workspace` | no | Workspace entity registry (ctx.workspaceRegistry): durable workspace records with validated session attachment over the domain data form for the DeepSeek Harness |
+| `@nexcorecode/harness-workspace` | no | Workspace entity registry (ctx.workspaceRegistry): durable workspace records with validated session attachment over the domain data form for the NexCoreCode Harness |

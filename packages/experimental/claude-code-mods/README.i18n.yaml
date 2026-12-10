@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/experimental/claude-code-mods/README.md
 /:
-  en: 2330eeb4e52d6577
-  zh: bcd3e315c445acb6
+  en: d544f7b7749cd687
+  zh: 6250f5e4112871cc
 /nexcorecode-harness-experimental-claude-code-mods:
   en: 2db2b06e44ff7a2c
   zh: 040b2d9aff8fb7db
@@ -15,8 +15,8 @@
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /nexcorecode-harness-experimental-claude-code-mods/use-this-package:
-  en: 2b06de0b2be32031
-  zh: ef41a9a2c6dda821
+  en: 5cff09a5acda81be
+  zh: e4b5bdc6edd4f6ee
 /nexcorecode-harness-experimental-claude-code-mods/use-this-package/which-events-your-mod-receives:
   en: d2d735b07524c08a
   zh: 6b90dc578d61ab22

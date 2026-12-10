@@ -2,33 +2,33 @@
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write README.md
-/deepseek-harness:
-  en: f68c4f080ce55ff2
-  zh: 88a76d7f7f0b260e
-/deepseek-harness/developer-preview:
-  en: 4ef4d8a71ac143f0
-  zh: 1bfc3149ba8e5543
-/deepseek-harness/run:
+/nexcorecode-harness:
+  en: f7d6dc90153649b7
+  zh: 5e495a8173e02858
+/nexcorecode-harness/developer-preview:
+  en: 230e2e90713b9cc5
+  zh: 27634ee6bbc187b6
+/nexcorecode-harness/run:
   en: 4e0248e4c6474fc6
   zh: eb2fb8d78c7d6bc0
-/deepseek-harness/run/run-from-npm:
-  en: e22005cd42e6cbad
-  zh: 0f536f4208df1d60
-/deepseek-harness/run/run-from-source:
-  en: 18f67c6cc6282f6c
-  zh: 530c7ffa77e4e053
-/deepseek-harness/community-and-support:
-  en: 20acf6451fdc869b
-  zh: d06246dd019ecef7
-/deepseek-harness/contributing:
+/nexcorecode-harness/run/run-from-npm:
+  en: 3484618b96bf4d85
+  zh: 4022fa89b65f6ab7
+/nexcorecode-harness/run/run-from-source:
+  en: cbc738a772521296
+  zh: e4cfb4ec3736e919
+/nexcorecode-harness/community-and-support:
+  en: a07cdbfdd6de3b42
+  zh: 2295318195e9e64d
+/nexcorecode-harness/contributing:
   en: cabc2d3e9f8898bd
   zh: 83b6d238bae29ce3
-/deepseek-harness/development:
+/nexcorecode-harness/development:
   en: 803ca2b11b497bed
   zh: 8b4071eb0e7783ef
-/deepseek-harness/citation:
-  en: 6704e9e5a8d49a91
-  zh: 85c9cdd8d56f8e9d
-/deepseek-harness/license:
-  en: 926995344fc1c72b
-  zh: c92fab5abf85932f
+/nexcorecode-harness/citation:
+  en: 5e177f2f489f0226
+  zh: 05a38d55a2d0dab2
+/nexcorecode-harness/license:
+  en: 65944af1a64ce030
+  zh: eb27ae4aa5842d83

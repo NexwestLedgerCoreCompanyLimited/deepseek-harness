@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/sdk/server/README.md
 /:
-  en: 9fd8e0cf5872dc5b
-  zh: c5209369edd2e941
+  en: b5aef1301da3b8a5
+  zh: dde148b3ba0b0d62
 /nexcorecode-harness-sdk-jsonrpc-server:
   en: 3a39c13fd298a78f
   zh: 9f8c78fb37f5f13d

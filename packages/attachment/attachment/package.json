@@ -1,6 +1,6 @@
 {
   "name": "@nexcorecode/harness-attachment",
-  "description": "Durable immutable attachment storage seam for the DeepSeek Harness",
+  "description": "Durable immutable attachment storage seam for the NexCoreCode Harness",
   "version": "0.2.2-rc.5",
   "publishConfig": {
     "access": "public"
