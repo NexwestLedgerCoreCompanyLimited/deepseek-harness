@@ -31,7 +31,7 @@ Measured on the `master` head of 2026-11-18.
 | Other `@deepseek-ai/<name>` workspace packages | `@nexcorecode/<name>` | M1 |
 | Escaped forms of the scope in regular expressions, URLs and pnpm store paths | The same mapping | M1 |
 | Product name "DeepSeek Harness" | "NexCoreCode Harness", or "NexCoreCode" where space is short | M2 |
-| CLI `dsh` | `nexcore`, with `dsh` kept as an alias for one release | M2 |
+| CLI `dsh` | `nexcore`, with `dsh` kept as an alias for one release | M2a, M2d |
 | Icons, desktop product name, window titles, about dialog, README and website | The NexCoreCode logo and name | M2 |
 | `~/.dsh`, `DSH_HOME` and other `DSH_*` variables | `~/.nexcore`, `NEXCORE_HOME`, `NEXCORE_*`; the old names are read as a fallback with a warning | M3 |
 | `com.deepseek.harness` and other desktop app identifiers | `com.nexcorecode.harness` | M3 |
@@ -48,6 +48,8 @@ Package names use `harness-` instead of `dsh-` because `dsh` abbreviates DeepSee
 - Frozen generations: archived Agent Notes under `.agents/notes/archived/`, release and historical-format files under `docs/persistence-changes/`, the upgrade guides of released versions (every `docs/upgrade-guide/v<version>/` directory except the root `package.json` version's), historical session fixtures that a `snapshot.yml` pins to a `sessionFormat.version`, and the `packages/session/session-format-v*-to-v*` migrations, which must keep matching the names that old sessions recorded.
 - The Session format: event types, discriminators and `SESSION_FORMAT_VERSION`.
 - Internal TypeScript identifiers such as `Dsh*` and internal unscoped `dsh-` names, unless a later milestone shows one to users.
+- Plugin manifest keys under `dsh` (`dsh.profile`, `dsh.bundle`, `dsh.client`, `engines.dsh`), the `dsh://` protocol and the `dsh-profile/<profile>` User-Agent token, which third-party plugins and servers read. M3 decides whether they move, with the old names read as a fallback.
+- The release tooling's `--dsh-version` flag and `release:dsh` scripts.
 - The dependency catalog (`scripts/dependency-catalog/`, its generator and `docs/dependency-catalog.json`), which records the npm resolution of the published `@deepseek-ai/dsh` package. It changes when `@nexcorecode/harness` is published.
 
 ## Persisted package names
@@ -66,6 +68,7 @@ The M1 audit found that Session format v4, the current version, records no packa
 - It skips the paths in [Kept as is](#kept-as-is), the `plans/` directory, the licensing files and this rename's own upgrade guide, and it renames no files or directories, because workspace directories do not contain the scope.
 - It renames `pnpm-lock.yaml`, `THIRD_PARTY_NOTICES.md` and the generated catalogs in place; the generators' `--check` modes confirm the result.
 - The `no-unknown-casts` and `empty-catch` gates key their recorded allowances by a fingerprint of the finding's syntax tokens, so a renamed string inside a finding changes its fingerprint. The script moves each such allowance to the new fingerprint, and the recorded counts stay the same. The Cordis root gate needs no move, because its fingerprints hold no package name.
+- In Markdown, it renames the `dsh` command to `nexcore` where a code span or fenced code block invokes it with a launcher argument (`dsh web`, `pnpm dsh --profile headless`), and where a code span that holds only `dsh` is followed by a word that names the command (`` the `dsh` CLI ``, `` `dsh` 命令 ``). In fenced code it narrows the padding before an aligned `#` comment by the added width. It keeps prose, output prefixes such as `dsh web:`, manifest keys, test inputs and expected outputs, snapshot text, vendored files, the Python and Desktop documents, and the command's own upgrade guide.
 - It writes nothing until every file and inventory has passed its checks. It is idempotent, and `--check` exits non-zero while anything is left to rename.
 
 To repeat the rename, for example after an upstream merge:
@@ -77,6 +80,8 @@ To repeat the rename, for example after an upstream merge:
 
 Steps 2 and 3 on the M1 base commit reproduce the M1 tree in every file except one test line in `scripts/release/families.spec.ts` that step 4 wrapped.
 
+The command rule needs hand fixes that a re-run does not repeat: Chinese sentences that open with the command (`` `dsh` 是… ``), and lines in which the rule renamed one mention and left a bare `` `dsh` `` beside it. After a re-run, `npx tsx scripts/verify-translation-pairing.ts` reports a pair that changed on one side only.
+
 ## Milestones
 
 **M1 Package scope.**
@@ -85,10 +90,17 @@ Steps 2 and 3 on the M1 base commit reproduce the M1 tree in every file except o
 2. Write the rename script and its spec. Done.
 3. Run it on the whole repository, including the scope constant in `scripts/rescope-vendor.ts` so later vendor syncs produce the new scope. Done: 55,668 replacements in 7,541 files.
 4. Re-record the translation pairs and check the generated files. Done for 536 pairs and every generated file, except the third-party notices check, which needs the full install.
-5. Run the B1 checks on the owner's MacBook Air (see [Check environments](#check-environments)); refresh current-generation snapshots and SDK expected outputs where the plugin names appear.
+5. Run the B1 checks on the owner's MacBook Air (see [Check environments](#check-environments)); refresh current-generation snapshots and SDK expected outputs where the plugin names appear. Done on 2026-12-10: install, build, typecheck, lint, doc-sync, `test:snapshot` and `test:expected` pass; `hygiene` and `rescope-vendor:check` report only the upstream residue; `test` fails 21 of 60,226 tests, 19 because they still expect an old name and 2 because of timeouts under load that pass alone.
 6. Add an upgrade guide entry for the package names and for `cordis.yml` profiles that name plugins by package. Done: [package-scope-nexcorecode](../docs/upgrade-guide/v0.2.2-rc.5/package-scope-nexcorecode/guide.md).
 
-**M2 Surface.** Product name, the `nexcore` command with the `dsh` alias, icons from the NexCoreCode logo, window titles, the about dialog, README and website with their Chinese counterparts, and model-visible "DSH" wording in prompts. Changing prompt text changes model requests, so the affected snapshots need a re-recording with a DeepSeek API key, or a reviewed refresh where replay allows it.
+**M2 Surface.** Each step keeps the B1 checks green on its own:
+
+- **M2a Command.** `@nexcorecode/harness` installs `nexcore` and keeps `dsh` as an alias for one release, and the root `package.json` adds `pnpm nexcore` beside `pnpm dsh`. Help and usage lines, the command hints in errors and in the Web UI's eight locales, the TypeScript SDK launcher, the generated CLI help and the documented invocations name `nexcore`. The upgrade guide is [nexcore-command](../docs/upgrade-guide/v0.2.2-rc.5/nexcore-command/guide.md).
+- **M2a-2 Output prefixes.** The `dsh:` and `dsh web:` prefixes on standard error and startup output, the browser-authentication 401 text, the headless stderr contract in its README, `scripts/publish-npm-baseline.ts` and `snapshots/session/headless.snapshot.ts`, with the nexcore-command guide updated to match.
+- **M2b Product name.** "DeepSeek Harness", "DSH" and the remaining bare `` `dsh` `` code spans in README files, docs, the website and UI copy become "NexCoreCode Harness", "NexCoreCode" or `nexcore`. Each mention needs a decision, so this step is reviewed by hand; about 150 bare `` `dsh` `` spans in 97 Markdown files remained after M2a.
+- **M2c Brand assets.** Icons, favicons, window titles and the about dialog from the NexCoreCode logo.
+- **M2d Desktop.** The command that the Desktop app installs, its shim, the command manager and the "Manage dsh Command…" menu in every locale.
+- **M2e Model-visible wording.** The system prompt, the harness development context and tool text that name DSH. Changing prompt text changes model requests, so the affected snapshots need a re-recording with a DeepSeek API key, or a reviewed refresh where replay allows it.
 
 **M3 Identity.** Home directory and environment variables with fallback to the old names, desktop app identifiers, Python distribution and module names, and an upgrade guide entry for each.
 

@@ -5,30 +5,30 @@
 /:
   en: d11ca88bdc409249
   zh: d11ca88bdc409249
-/dsh-cli-help:
-  en: b7174eab3476579d
-  zh: 5ddab967320e3cff
-/dsh-cli-help/contents:
-  en: 00308bcc6dc90afd
-  zh: 16f7442b76686a02
-/dsh-cli-help/dsh:
-  en: e0695abcf7d8b521
-  zh: 712c23b3c8a115ca
-/dsh-cli-help/dsh-plugin:
-  en: adad99c125d0ac51
-  zh: f11024971184f737
-/dsh-cli-help/dsh-acp:
-  en: bcb0f84577ce5f03
-  zh: 4382e617006849db
-/dsh-cli-help/dsh-headless:
-  en: 878a1dd78017964d
-  zh: bb43d91b4beb9bda
-/dsh-cli-help/dsh-sdk:
-  en: 701f239c5157dedb
-  zh: ee11be2932b05ce4
-/dsh-cli-help/dsh-sdk-minimal:
-  en: 8f0d7548d299ffd3
-  zh: fa2262e70d6819a0
-/dsh-cli-help/dsh-web:
-  en: 5d073104e8954cc8
-  zh: 91cd28f7c6ac96ac
+/nexcore-cli-help:
+  en: 76b67102289fabea
+  zh: e9580382b7a864aa
+/nexcore-cli-help/contents:
+  en: f93d81a82bc1a1ed
+  zh: 41bc0ffbe1d8b0fc
+/nexcore-cli-help/nexcore:
+  en: a77adc755e6ffc38
+  zh: 349635bff1478f12
+/nexcore-cli-help/nexcore-plugin:
+  en: 0b95d21a732719de
+  zh: fa569122ac49fedd
+/nexcore-cli-help/nexcore-acp:
+  en: a43568486d582516
+  zh: 418784ed11afd0b0
+/nexcore-cli-help/nexcore-headless:
+  en: 046389cecaa9b816
+  zh: 9bb3dbd9e98b1566
+/nexcore-cli-help/nexcore-sdk:
+  en: 17880571b51b53ce
+  zh: 9860fe74932ea3dc
+/nexcore-cli-help/nexcore-sdk-minimal:
+  en: a4d13122911702c7
+  zh: da70d5ce88676500
+/nexcore-cli-help/nexcore-web:
+  en: 271ab7e8d4070889
+  zh: c65ce41345186e86

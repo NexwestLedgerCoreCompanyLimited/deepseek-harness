@@ -1,6 +1,6 @@
 {
   "name": "@nexcorecode/harness-web-frontend",
-  "description": "Web application entry: vite build over the @nexcorecode/harness-client-web shell library; dist/ served by apps/cli's dsh web",
+  "description": "Web application entry: vite build over the @nexcorecode/harness-client-web shell library; dist/ served by apps/cli's nexcore web",
   "version": "0.2.2-rc.5",
   "publishConfig": {
     "access": "public"

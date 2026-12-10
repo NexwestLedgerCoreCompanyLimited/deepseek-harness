@@ -30,7 +30,7 @@ The Notion plugin registers Notion's hosted MCP server, `https://mcp.notion.com/
 Install the package as a bundle, for example from the Web sidebar's **Plugins** page or with the CLI:
 
 ```sh
-dsh plugin --profile web add @nexcorecode/harness-notion
+nexcore plugin --profile web add @nexcorecode/harness-notion
 ```
 
 The bundle patch inserts the `notion` row after the profile's other layers. The plugin requires the `mcpManager` and `systemPrompt` services, which the Web and Desktop compositions provide through [`dsh-web-app`](../../bundle/web-app/README.md). In a profile without the MCP manager, such as `headless`, the plugin does not activate, and startup prints a warning that names the missing `mcpManager` service.

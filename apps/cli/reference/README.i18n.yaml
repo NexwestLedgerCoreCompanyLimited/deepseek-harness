@@ -2,30 +2,30 @@
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write apps/cli/reference/README.md
-/dsh-cli-behavior-reference:
-  en: abffba1bcc44698c
-  zh: d58c479481cfa5fe
-/dsh-cli-behavior-reference/profile-boot:
-  en: 977cee614854edbb
-  zh: c10fd2aba35cfdcb
-/dsh-cli-behavior-reference/profile-boot/app-arguments:
-  en: 60b4e6837299427e
-  zh: 88eac566a2e63881
-/dsh-cli-behavior-reference/profile-boot/config-schema-dump:
+/nexcore-cli-behavior-reference:
+  en: ddf447c5e5a8d49d
+  zh: 7e3894a442a93690
+/nexcore-cli-behavior-reference/profile-boot:
+  en: dd6d025d2602011c
+  zh: 723418c8e7b65192
+/nexcore-cli-behavior-reference/profile-boot/app-arguments:
+  en: 15a31bf1140a044f
+  zh: 1c5568e429033bf9
+/nexcore-cli-behavior-reference/profile-boot/config-schema-dump:
   en: a356f8a68f3b3685
   zh: c718713b5d709295
-/dsh-cli-behavior-reference/startup-diagnostics:
+/nexcore-cli-behavior-reference/startup-diagnostics:
   en: d6368bf97a02bd57
   zh: 2ab7888a108961ce
-/dsh-cli-behavior-reference/plugin-management:
-  en: d53e026bfb5905d8
-  zh: a50bf40f376b3c8c
-/dsh-cli-behavior-reference/web-profile:
-  en: b9bf517793555b80
-  zh: 3dd96ecaaa6faea3
-/dsh-cli-behavior-reference/shared-deployment-behavior:
-  en: 5dd219b76269444b
-  zh: bf165d7698f51155
-/dsh-cli-behavior-reference/source-execution:
-  en: 0fd6c72ba9a7eb3b
-  zh: 011c0ac4008ee480
+/nexcore-cli-behavior-reference/plugin-management:
+  en: 41458da2fe36a2f6
+  zh: 8d49c077a987ae4e
+/nexcore-cli-behavior-reference/web-profile:
+  en: 7de4047d3a491aaa
+  zh: 998b13db54e3be57
+/nexcore-cli-behavior-reference/shared-deployment-behavior:
+  en: c7438d69abe3d980
+  zh: f7fecba90dc4a446
+/nexcore-cli-behavior-reference/source-execution:
+  en: c1208af85487c57e
+  zh: 881dd2d0e516eb52

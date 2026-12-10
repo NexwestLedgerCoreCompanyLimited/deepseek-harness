@@ -64,16 +64,16 @@ async function prepareWorkspace(workspace: string): Promise<void> {
  * process through the launcher's bounded shutdown.
  * @param ctx - Profile context carrying the command line, readiness, exit request, and profile identity.
  * @param config - Validated consent mode and workspace directory.
- * @throws Error when the plugin runs outside the dsh profile launcher.
+ * @throws Error when the plugin runs outside the nexcore profile launcher.
  */
 export function apply(ctx: Context, config: Config): void {
   const ready = ctx.get('appReady')
   const exit = ctx.get('appExit')
   const profile = ctx.get('profileContext')
-  if (ready === undefined || exit === undefined || profile === undefined) throw new Error('Computer Use MCP requires the dsh profile launcher')
-  const commandName = `dsh --profile ${profile.name}`
+  if (ready === undefined || exit === undefined || profile === undefined) throw new Error('Computer Use MCP requires the nexcore profile launcher')
+  const commandName = `nexcore --profile ${profile.name}`
   const program = new Command(commandName)
-    .description('Serve DeepSeek Harness Computer Use to an MCP client over stdio.')
+    .description('Serve NexCoreCode Harness Computer Use to an MCP client over stdio.')
     .addHelpText('after', `
 Examples:
   ${commandName}                          serve one MCP client until it closes stdin

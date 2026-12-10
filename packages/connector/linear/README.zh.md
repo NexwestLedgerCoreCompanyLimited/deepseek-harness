@@ -30,7 +30,7 @@ Linear 插件在加载期间把 Linear 托管的 MCP 服务器 `https://mcp.line
 将本包作为 bundle 安装，例如在 Web 侧栏的**插件**页面安装，或使用 CLI：
 
 ```sh
-dsh plugin --profile web add @nexcorecode/harness-linear
+nexcore plugin --profile web add @nexcorecode/harness-linear
 ```
 
 bundle patch 在 profile 其他层之后插入 `linear` 行。插件需要 `mcpManager` 与 `systemPrompt` 服务：[base bundle](../../bundle/base/README.zh.md) 提供 `systemPrompt`，Web 与 Desktop 组合通过 [`dsh-web-app`](../../bundle/web-app/README.zh.md) 补上 MCP 管理器。在没有 MCP 管理器的 profile（例如 `headless`）中，插件不会激活，启动时会打印一条警告，指出缺少 `mcpManager` 服务。

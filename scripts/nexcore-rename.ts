@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: SUL-1.0
 /**
- * Rename the DeepSeek Harness npm scope to the NexCoreCode scope in tracked text files.
+ * Rename the DeepSeek Harness npm scope to the NexCoreCode scope in tracked text files, and the
+ * `dsh` command to `nexcore` where Markdown code shows it.
  *
  * `@deepseek-ai/dsh-<name>` becomes `@nexcorecode/harness-<name>`, `@deepseek-ai/dsh` becomes
  * `@nexcorecode/harness`, and every other `@deepseek-ai/<name>` becomes `@nexcorecode/<name>`.
@@ -14,6 +15,12 @@
  * A recorded inventory of a source-form gate keys each allowance by a fingerprint of the finding's
  * syntax tokens, and a renamed string literal inside a finding changes that fingerprint. The rename
  * moves each such allowance to the renamed fingerprint, so the recorded counts stay the same.
+ *
+ * In Markdown, `dsh` becomes `nexcore` where a code span or fenced code block invokes it with a
+ * launcher argument, such as `dsh web` or `pnpm dsh --profile headless`, and where a code span that
+ * holds only `dsh` names the command, as in "the `dsh` CLI". Prose, output prefixes such as
+ * `dsh web:`, manifest keys such as `engines.dsh`, test inputs and expected outputs, snapshot text,
+ * and the Python and Desktop documents, whose `dsh` commands later milestones rename, keep `dsh`.
  *
  * Usage: `node --experimental-strip-types scripts/nexcore-rename.ts [--check] [path-prefix ...]`.
  * With `--check` it writes nothing and exits 1 while a tracked file still needs the rename. It needs
@@ -33,6 +40,8 @@ const NEW_SCOPE = '@nexcorecode'
 const OLD_NAME_PREFIX = 'dsh'
 const NEW_NAME_PREFIX = 'harness'
 const KEPT_EXTERNAL_NAME = 'libreoffice-kit'
+const OLD_COMMAND = 'dsh'
+const NEW_COMMAND = 'nexcore'
 
 /**
  * The scope, an optional separator and an optional package name that decides the rename. The
@@ -69,11 +78,48 @@ const SKIPPED_PATHS: readonly RegExp[] = [
   /^docs\/persistence-changes\//u,
   /^scripts\/nexcore-rename(?:\.spec)?\.ts$/u,
   /^docs\/upgrade-guide\/v[^/]+\/package-scope-nexcorecode\//u,
+  /^docs\/upgrade-guide\/v[^/]+\/nexcore-command\//u,
   // The recorded public npm resolution of the published @deepseek-ai/dsh package and its catalog.
   /^scripts\/dependency-catalog\//u,
   /^scripts\/gen-dependency-catalog(?:\.spec)?\.ts$/u,
   /^docs\/dependency-catalog\.json$/u,
 ]
+
+/**
+ * Markdown paths that keep the `dsh` command in addition to {@link SKIPPED_PATHS}: test inputs and
+ * expected outputs, snapshot text that models see, vendored copies, and the Python and Desktop
+ * documents, whose wheel and application still install a command named `dsh`.
+ */
+const COMMAND_SKIPPED_PATHS: readonly RegExp[] = [
+  /^snapshots\//u,
+  /(?:^|\/)(?:expected|fixtures)\//u,
+  /^vendor\//u,
+  /^python\//u,
+  /^apps\/desktop\//u,
+]
+
+/**
+ * Launcher arguments that follow the command name in an invocation: launcher flags, help
+ * placeholders, the shipped profile names and the `plugin` forwarder.
+ */
+const COMMAND_ARGUMENT = String.raw`(?:--profile|--patch|--help|--version|--dump-config-schema|--dump-default-config|--dump-config`
+  + String.raw`|--from-default-profile|-h|-V|\[--profile\]|<[a-z.-]+>|\.\.\.|…|web|tui|headless|acp|sdk-minimal|sdk|rescue|plugin|cua-mcp)`
+
+/**
+ * `dsh` as a command word followed by a launcher argument. An argument followed by `:`, `-` or a
+ * word character is part of an output prefix such as `dsh web:` or `dsh plugin-manager:`, and a
+ * preceding `:` belongs to a script name such as `release:dsh`.
+ */
+const COMMAND_INVOCATION = new RegExp(String.raw`(?<![\w@/.$:-])${OLD_COMMAND}(?= ${COMMAND_ARGUMENT}(?![\w:-]))`, 'gu')
+
+/** A code span that holds only the command name, followed by a word that names it as the command. */
+const COMMAND_NAME = new RegExp(`\`${OLD_COMMAND}\`(?= (?:CLI|launcher|commands|command|bin|executable|命令|启动器|可执行程序)(?![A-Za-z]))`, 'gu')
+
+/** A code span delimited by one run of backticks. */
+const CODE_SPAN = /(`+)(?!`)(.+?)(?<!`)\1(?!`)/gu
+
+/** An opening or closing code fence. */
+const FENCE = /^ {0,3}(`{3,}|~{3,})/u
 
 /** One spelling that released Session generations recorded and that the files under `path` must keep. */
 export interface KeptLiteral {
@@ -121,6 +167,73 @@ export function isSkippedPath(file: string, context: RenameContext): boolean {
   const directory = fixture[1] ?? ''
   const generation = fixture[2] === undefined ? 0 : Number(fixture[2])
   return generation < context.sessionFormatVersion || context.pinnedScenarios.has(directory)
+}
+
+/**
+ * Decide whether a tracked path keeps the `dsh` command unchanged.
+ * @param file - Repository-relative path with `/` separators.
+ * @param context - Session format version, pinned scenarios and root version.
+ * @returns true for every path that is not Markdown, and for frozen, test, snapshot, vendored, Python and Desktop Markdown.
+ */
+export function isCommandSkippedPath(file: string, context: RenameContext): boolean {
+  return !file.endsWith('.md') || isSkippedPath(file, context) || COMMAND_SKIPPED_PATHS.some(pattern => pattern.test(file))
+}
+
+function renameInvocations(text: string): RenameResult {
+  let replacements = 0
+  const renamed = text.replace(COMMAND_INVOCATION, () => {
+    replacements += 1
+    return NEW_COMMAND
+  })
+  return { text: renamed, replacements }
+}
+
+/**
+ * Take the width that the longer command name added out of the padding before a trailing `#`
+ * comment, so that comments aligned in one code block stay aligned.
+ */
+function keepCommentColumn(line: string, replacements: number): string {
+  const added = replacements * (NEW_COMMAND.length - OLD_COMMAND.length)
+  const padding = new RegExp(String.raw`(\S)( {${String(added + 1)},})#`, 'u')
+  return line.replace(padding, (_match: string, before: string, spaces: string) => `${before}${spaces.slice(added)}#`)
+}
+
+/**
+ * Rename the `dsh` command to `nexcore` where Markdown code shows it: invocations inside code spans
+ * and fenced code blocks, and code spans that name the command.
+ * @param text - The Markdown text.
+ * @returns The renamed text and the number of replaced command names.
+ */
+export function renameCommandInMarkdown(text: string): RenameResult {
+  let replacements = 0
+  let fence: string | undefined
+  const lines = text.split('\n').map((line) => {
+    const marker = FENCE.exec(line)?.[1]
+    if (fence === undefined && marker !== undefined) {
+      fence = marker
+      return line
+    }
+    if (fence !== undefined) {
+      if (marker !== undefined && marker[0] === fence[0] && marker.length >= fence.length && line.trim() === marker) {
+        fence = undefined
+        return line
+      }
+      const renamed = renameInvocations(line)
+      replacements += renamed.replacements
+      return renamed.replacements === 0 ? line : keepCommentColumn(renamed.text, renamed.replacements)
+    }
+    return line
+      .replace(CODE_SPAN, (span: string) => {
+        const renamed = renameInvocations(span)
+        replacements += renamed.replacements
+        return renamed.text
+      })
+      .replace(COMMAND_NAME, () => {
+        replacements += 1
+        return `\`${NEW_COMMAND}\``
+      })
+  })
+  return { text: lines.join('\n'), replacements }
 }
 
 /**
@@ -342,7 +455,7 @@ function run(repoRoot: string, check: boolean, prefixes: readonly string[]): num
     pinnedScenarios: readPinnedScenarios(repoRoot),
     version: readRootVersion(repoRoot),
   }
-  const candidates = gitLines(repoRoot, ['grep', '-z', '-l', '-F', '-e', 'deepseek-ai', '--', ...prefixes])
+  const candidates = gitLines(repoRoot, ['grep', '-z', '-l', '-F', '-e', 'deepseek-ai', '-e', OLD_COMMAND, '--', ...prefixes])
   const writes: PendingWrite[] = []
   let total = 0
   const moves = INVENTORIES.map((): FingerprintMove[] => [])
@@ -351,11 +464,13 @@ function run(repoRoot: string, check: boolean, prefixes: readonly string[]): num
     const path = resolve(repoRoot, file)
     const text = readTextFile(path)
     if (text === undefined) continue
-    const result = renameText(file, text)
+    const scoped = renameText(file, text)
+    const result = isCommandSkippedPath(file, context) ? scoped : renameCommandInMarkdown(scoped.text)
+    const replacements = scoped.replacements + (result === scoped ? 0 : result.replacements)
     if (result.text === text) continue
-    total += result.replacements
+    total += replacements
     INVENTORIES.forEach((inventory, index) => moves[index]?.push(...moveFingerprints(inventory.find, file, text, result.text)))
-    console.log(`${String(result.replacements).padStart(6)}  ${file}`)
+    console.log(`${String(replacements).padStart(6)}  ${file}`)
     writes.push({ path, text: result.text })
   }
   const verb = check ? 'need' : 'got'

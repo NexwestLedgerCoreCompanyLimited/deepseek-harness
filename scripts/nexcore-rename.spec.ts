@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: SUL-1.0
 import { describe, expect, it } from 'vitest'
-import { isSkippedPath, moveAllowances, moveFingerprints, renameText, type RenameContext } from './nexcore-rename.ts'
+import { isCommandSkippedPath, isSkippedPath, moveAllowances, moveFingerprints, renameCommandInMarkdown, renameText, type RenameContext } from './nexcore-rename.ts'
 import { findUnknownCasts } from './verify-no-unknown-casts.ts'
 
 const context: RenameContext = {
@@ -96,6 +96,7 @@ describe('nexcore-rename skipped paths', () => {
       'scripts/nexcore-rename.ts',
       'scripts/nexcore-rename.spec.ts',
       'docs/upgrade-guide/v0.2.2-rc.5/package-scope-nexcorecode/guide.zh.md',
+      'docs/upgrade-guide/v0.2.2-rc.5/nexcore-command/guide.md',
       'scripts/dependency-catalog/package-lock.json',
       'scripts/gen-dependency-catalog.ts',
       'docs/dependency-catalog.json',
@@ -125,6 +126,96 @@ describe('nexcore-rename skipped paths', () => {
     expect(isSkippedPath('apps/cli/tests/expected/inheritance/child.replay.v4.jsonl', context)).toBe(false)
     expect(isSkippedPath('packages/example/tests/fixtures/events.jsonl', context)).toBe(false)
     expect(isSkippedPath('packages/core/session/src/index.ts', context)).toBe(false)
+  })
+})
+
+describe('nexcore-rename command in Markdown', () => {
+  function command(text: string): string {
+    return renameCommandInMarkdown(text).text
+  }
+
+  it('renames invocations inside code spans', () => {
+    expect(command('Run `dsh web` or `dsh --profile headless "job"`.')).toBe('Run `nexcore web` or `nexcore --profile headless "job"`.')
+    expect(command('From a checkout, `pnpm dsh <args...>` runs the source.')).toBe('From a checkout, `pnpm nexcore <args...>` runs the source.')
+    expect(command('`dsh plugin --profile <name> add <package>`')).toBe('`nexcore plugin --profile <name> add <package>`')
+    expect(command('`dsh [--profile] <name>` and `dsh …`')).toBe('`nexcore [--profile] <name>` and `nexcore …`')
+  })
+
+  it('renames a code span that names the command', () => {
+    expect(command('The `dsh` command and the `dsh` CLI')).toBe('The `nexcore` command and the `nexcore` CLI')
+    expect(command('`dsh` 命令与 `dsh` 启动器')).toBe('`nexcore` 命令与 `nexcore` 启动器')
+  })
+
+  it('keeps prose, output prefixes, manifest keys and other names', () => {
+    for (const text of [
+      'run dsh web from a shell',
+      'the `dsh` key and a running `dsh`',
+      '`dsh web:` and `dsh: reasoning:` and `dsh plugin-manager:`',
+      '`engines.dsh`, `dsh.profile`, `release:dsh`, `$DSH_HOME` and `dsh-cmdline`',
+      '`dsh webhook`',
+    ]) expect(command(text)).toBe(text)
+  })
+
+  it('renames invocations in fenced code and keeps aligned comments aligned', () => {
+    const before = [
+      '```sh',
+      'dsh --profile web --port 8080       # --port belongs to the web app',
+      'dsh --help                          # the launcher help',
+      'dsh --version # one space stays',
+      '```',
+      '',
+      '```json',
+      '"engines": { "dsh": "*" }',
+      '```',
+    ].join('\n')
+    expect(command(before)).toBe([
+      '```sh',
+      'nexcore --profile web --port 8080   # --port belongs to the web app',
+      'nexcore --help                      # the launcher help',
+      'nexcore --version # one space stays',
+      '```',
+      '',
+      '```json',
+      '"engines": { "dsh": "*" }',
+      '```',
+    ].join('\n'))
+  })
+
+  it('closes a fence only on a matching marker', () => {
+    const before = ['````md', '```sh', 'dsh web', '```', 'dsh tui', '````', 'dsh web'].join('\n')
+    expect(command(before)).toBe(['````md', '```sh', 'nexcore web', '```', 'nexcore tui', '````', 'dsh web'].join('\n'))
+  })
+
+  it('counts replacements and is idempotent', () => {
+    const first = renameCommandInMarkdown('`dsh web` and the `dsh` CLI\n```sh\ndsh --help\n```')
+    expect(first.replacements).toBe(3)
+    expect(renameCommandInMarkdown(first.text)).toEqual({ text: first.text, replacements: 0 })
+  })
+})
+
+describe('nexcore-rename command paths', () => {
+  it('skips every file that is not Markdown', () => {
+    for (const file of ['apps/cli/src/args.ts', 'docs/cli-help.i18n.yaml', 'package.json']) expect(isCommandSkippedPath(file, context)).toBe(true)
+  })
+
+  it('skips frozen, test, snapshot, vendored, Python and Desktop Markdown', () => {
+    for (const file of [
+      '.agents/notes/archived/feature/2026-07-21-dsh-system-prompt-source-path.md',
+      'docs/upgrade-guide/v0.2.2-rc.5/nexcore-command/guide.zh.md',
+      'docs/upgrade-guide/v0.2.2-rc.4/forge-rate-limited-failure/guide.md',
+      'snapshots/session/skill-load/README.md',
+      'apps/web/tests/expected/plugin-manager/missing-bundle.expected.md',
+      'packages/example/tests/fixtures/notes.md',
+      'vendor/cordis/README.md',
+      'python/README.md',
+      'apps/desktop/README.md',
+    ]) expect(isCommandSkippedPath(file, context)).toBe(true)
+  })
+
+  it('renames ordinary Markdown', () => {
+    for (const file of ['apps/cli/README.zh.md', 'docs/user/guide/index.md', '.agents/skills/dsh-pre-push-checks/SKILL.md']) {
+      expect(isCommandSkippedPath(file, context)).toBe(false)
+    }
   })
 })
 

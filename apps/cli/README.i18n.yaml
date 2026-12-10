@@ -3,17 +3,17 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write apps/cli/README.md
 /nexcorecode-harness:
-  en: 24a57404daf85396
-  zh: ea4d5a613046d7bf
+  en: cde78437a955d312
+  zh: 4030755b892ae56f
 /nexcorecode-harness/entry-modes:
-  en: a1e035a813554366
-  zh: b87053214afe71b6
+  en: d5ee04969bf28a39
+  zh: 2fc55c6d9e15122b
 /nexcorecode-harness/app-arguments:
   en: cc03e6b75206661b
   zh: 99e41f4143198352
 /nexcorecode-harness/profiles:
-  en: eb8a1809e45cffa4
-  zh: 8e1173ec8b938440
+  en: 6243123e3a283391
+  zh: f248bb5ce4969436
 /nexcorecode-harness/optional-overlays:
   en: 3a40ddc44e55f79c
   zh: 8d3949132e1ef93c
@@ -21,5 +21,5 @@
   en: c19f3d56f611f173
   zh: 5002a7a318414960
 /nexcorecode-harness/development:
-  en: 922d088865fc4053
-  zh: a121dfb70985d388
+  en: 06811d8bc8174d90
+  zh: 9067bed0156d6f9c

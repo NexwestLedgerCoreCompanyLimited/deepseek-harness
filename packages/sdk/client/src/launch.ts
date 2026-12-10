@@ -47,10 +47,10 @@ function manifest(url: string): PackageManifest {
 }
 
 /**
- * Resolve and version-check a dsh executable from package manifests.
- * @param dshManifestUrl - resolved URL of the dsh package manifest.
+ * Resolve and version-check the `nexcore` executable from package manifests.
+ * @param dshManifestUrl - resolved URL of the CLI package manifest.
  * @param clientManifestUrl - resolved URL of the SDK client manifest.
- * @returns the absolute dsh executable path.
+ * @returns the absolute `nexcore` executable path.
  */
 export function resolveDshBinFromManifests(dshManifestUrl: string, clientManifestUrl: string): string {
   const dshManifest = manifest(dshManifestUrl)
@@ -59,9 +59,9 @@ export function resolveDshBinFromManifests(dshManifestUrl: string, clientManifes
     throw new Error(`dsh SDK client ${String(clientManifest.version)} requires the same dsh version, got ${String(dshManifest.version)}`)
   }
   const bin = typeof dshManifest.bin === 'object' && dshManifest.bin !== null
-    ? (dshManifest.bin as Record<string, unknown>).dsh
+    ? (dshManifest.bin as Record<string, unknown>).nexcore
     : dshManifest.bin
-  if (typeof bin !== 'string' || bin === '') throw new Error('@nexcorecode/harness declares no dsh executable')
+  if (typeof bin !== 'string' || bin === '') throw new Error('@nexcorecode/harness declares no nexcore executable')
   return resolve(dirname(fileURLToPath(dshManifestUrl)), bin)
 }
 

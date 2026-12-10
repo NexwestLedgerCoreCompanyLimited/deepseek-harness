@@ -17,7 +17,7 @@ Every workspace package leaves the `@deepseek-ai` npm scope:
 | `@deepseek-ai/dsh`, the CLI package | `@nexcorecode/harness` |
 | Every other `@deepseek-ai/<name>`, such as `@deepseek-ai/cordis` | `@nexcorecode/<name>` |
 
-The external `@deepseek-ai/libreoffice-kit*` packages keep their names. The `dsh` command, `$DSH_HOME`, the `DSH_*` and `DEEPSEEK_*` variables, and the Python distributions do not change.
+The external `@deepseek-ai/libreoffice-kit*` packages keep their names. `$DSH_HOME`, the `DSH_*` and `DEEPSEEK_*` variables, and the Python distributions do not change; the [`nexcore` command guide](../nexcore-command/guide.md) covers the launcher command.
 
 An old name no longer resolves, so these files and programs need the new names:
 
@@ -30,7 +30,7 @@ Sessions that earlier releases recorded keep their recorded plugin names and sti
 ## Migration
 
 1. In each of those files, replace `@deepseek-ai/dsh-` with `@nexcorecode/harness-`, then replace `@deepseek-ai/dsh` where it names the CLI package with `@nexcorecode/harness`, then replace every remaining `@deepseek-ai/` with `@nexcorecode/`, except `@deepseek-ai/libreoffice-kit`.
-2. Run `dsh plugin --profile <name> install` for each profile, so that pnpm installs the renamed bundles and rewrites the profile's `pnpm-lock.yaml`.
+2. Run `nexcore plugin --profile <name> install` for each profile, so that pnpm installs the renamed bundles and rewrites the profile's `pnpm-lock.yaml`.
 3. In a plugin or SDK program, reinstall its dependencies and run its typecheck.
 4. Confirm that this command prints nothing:
 
@@ -38,4 +38,4 @@ Sessions that earlier releases recorded keep their recorded plugin names and sti
    grep -rn --exclude-dir=node_modules --include='*.json' --include='*.yml' --include='*.yaml' '@deepseek-ai/' "$DSH_HOME/profiles" "$DSH_HOME/cordis.patch.yml" 2>/dev/null | grep -v libreoffice-kit
    ```
 
-   Then run `dsh --profile <name> --dump-config` for each profile and check that it prints the composed profile tree instead of an error.
+   Then run `nexcore --profile <name> --dump-config` for each profile and check that it prints the composed profile tree instead of an error.
