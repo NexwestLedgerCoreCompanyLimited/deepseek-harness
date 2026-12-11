@@ -28,7 +28,7 @@ Once `~/.nexcore` exists, the harness ignores `~/.dsh`. `$DSH_HOME` still works 
 
 The TypeScript SDK's `dshHome` option and the Python SDK's `dsh_home` now set both `NEXCORE_HOME` and `DSH_HOME` for the runtime they start. The Python SDK and the Python runtime's `dsh` command accept `NEXCORE_HOME` as well as `DSH_HOME`, and still never pick a home on their own.
 
-These names do not change in this release: the `DSH_HOME` value that agent shells receive, the other `DSH_*` variables, and `$DSH_AGENTS_HOME`.
+The `DSH_HOME` value that agent shells receive does not change in this release. [`NEXCORE_*` names for the `DSH_*` launch options](../nexcore-env/guide.md) covers `NEXCORE_AGENTS_HOME` and the other variables.
 
 This change affects scripts, CI jobs, and service units that set `DSH_HOME`, backups and sync rules that name `~/.dsh`, and tools that read files under it.
 

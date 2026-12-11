@@ -1,0 +1,16 @@
+# Bilingual-pair consistency record for guide.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/upgrade-guide/v0.2.2-rc.5/nexcore-env/guide.md
+/:
+  en: a873c2a33d912aef
+  zh: c99c12e809794bac
+/nexcore-names-for-the-dsh-launch-options:
+  en: 8f460a9015926ec8
+  zh: 561ea0b22cc69afa
+/nexcore-names-for-the-dsh-launch-options/change:
+  en: a6c8561645836d95
+  zh: 8c86bb370dd6d872
+/nexcore-names-for-the-dsh-launch-options/migration:
+  en: b5415c14a876d95e
+  zh: 57ba48e30d4a60fd

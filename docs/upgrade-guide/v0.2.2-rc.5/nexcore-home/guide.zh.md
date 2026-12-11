@@ -28,7 +28,7 @@ nexcore: using the legacy home ~/.dsh; rename it to ~/.nexcore or set NEXCORE_HO
 
 TypeScript SDK 的 `dshHome` 选项和 Python SDK 的 `dsh_home` 现在会为其启动的运行时同时设置 `NEXCORE_HOME` 和 `DSH_HOME`。Python SDK 和 Python 运行时的 `dsh` 命令除 `DSH_HOME` 外也接受 `NEXCORE_HOME`，并且仍不会自行选择主目录。
 
-以下名称本版本不变：agent shell 收到的 `DSH_HOME` 值、其他 `DSH_*` 变量，以及 `$DSH_AGENTS_HOME`。
+agent shell 收到的 `DSH_HOME` 值本版本不变。[`DSH_*` 启动选项的 `NEXCORE_*` 名称](../nexcore-env/guide.zh.md)介绍 `NEXCORE_AGENTS_HOME` 和其他变量。
 
 此变更影响设置 `DSH_HOME` 的脚本、CI 任务和服务单元，指向 `~/.dsh` 的备份和同步规则，以及读取其中文件的工具。
 
