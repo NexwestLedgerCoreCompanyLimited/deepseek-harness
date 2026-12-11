@@ -29,8 +29,8 @@ NexCoreCode Harness 处于 _开发者预览_ 阶段，正在快速迭代。**未
 安装 `Node.js` 24.9 或更高版本以及 `pnpm`，然后在仓库源码中运行：
 
 ```sh
-git clone https://github.com/NexwestLedgerCoreCompanyLimited/deepseek-harness.git
-cd deepseek-harness
+git clone https://github.com/NexwestLedgerCoreCompanyLimited/nexcorecode-harness.git
+cd nexcorecode-harness
 pnpm install
 pnpm run build
 pnpm nexcore web

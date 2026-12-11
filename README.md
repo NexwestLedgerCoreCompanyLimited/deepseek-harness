@@ -25,8 +25,8 @@ The `@nexcorecode/harness` package is not published to npm yet. Until it is, [ru
 Install `Node.js` 24.9 or later and `pnpm`, then run from a repository checkout:
 
 ```sh
-git clone https://github.com/NexwestLedgerCoreCompanyLimited/deepseek-harness.git
-cd deepseek-harness
+git clone https://github.com/NexwestLedgerCoreCompanyLimited/nexcorecode-harness.git
+cd nexcorecode-harness
 pnpm install
 pnpm run build
 pnpm nexcore web
