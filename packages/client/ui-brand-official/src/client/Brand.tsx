@@ -4,7 +4,7 @@ import type { SidebarBrandMarkOwnerProps } from '@nexcorecode/harness-client-ui-
 /**
  * Render the official mark with the presentation requested by its host surface.
  * @param props - Host-supplied mark presentation.
- * @returns the official whale mark.
+ * @returns the NexCoreCode mark.
  */
 export function OfficialBrandMark({ size }: SidebarBrandMarkOwnerProps) {
   return <FishLogo size={size} />
