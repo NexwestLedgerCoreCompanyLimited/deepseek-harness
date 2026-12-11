@@ -140,7 +140,8 @@ jobs:
   # persistent pnpm store and tool caches make them redundant (and saving here
   # would poison the hosted cache namespace with self-hosted paths).
   serial-linux-selfhosted:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    # Runs only where the owner has registered the self-hosted pool and set NEXCORE_SELFHOSTED_RUNNERS=true.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master' && vars.NEXCORE_SELFHOSTED_RUNNERS == 'true'
     name: serial / linux (self-hosted standby)
     runs-on: [self-hosted, linux, x64, vm-backup]
     steps:
@@ -234,7 +235,8 @@ jobs:
   # (and saving here would poison the hosted cache namespace with self-hosted
   # paths).
   serial-windows:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    # Runs only where the owner has registered the self-hosted pool and set NEXCORE_SELFHOSTED_RUNNERS=true.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master' && vars.NEXCORE_SELFHOSTED_RUNNERS == 'true'
     name: serial / windows (self-hosted standby)
     runs-on: [self-hosted, dsh-win-ci, windows]
     timeout-minutes: 120
