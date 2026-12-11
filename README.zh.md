@@ -29,8 +29,8 @@ NexCoreCode Harness 处于 _开发者预览_ 阶段，正在快速迭代。**未
 安装 `Node.js` 24.9 或更高版本以及 `pnpm`，然后在仓库源码中运行：
 
 ```sh
-git clone https://github.com/NexwestLedgerCoreCompanyLimited/deepseek-harness.git
-cd deepseek-harness
+git clone https://github.com/NexwestLedgerCoreCompanyLimited/nexcorecode-harness.git
+cd nexcorecode-harness
 pnpm install
 pnpm run build
 pnpm nexcore web
@@ -70,6 +70,6 @@ NexCoreCode Harness 基于 DeepSeek Harness 构建。引用上游项目时请使
 
 ## 许可证
 
-NexCoreCode Harness 的代码采用多种许可证。来自 DeepSeek Harness 的文件继续采用 [MIT 许可证](LICENSE)，NexCoreCode 新增的代码采用 [Sustainable Use License 1.0](licenses/SUL-1.0.md)。[LICENSING.md](LICENSING.md) 说明每个文件适用哪种许可证。
+NexCoreCode Harness 的代码采用多种许可证。来自 DeepSeek Harness 的文件继续采用 [MIT 许可证](LICENSE)，NexCoreCode 新增的代码采用 [NexCoreCode License 1.0](licenses/NexCoreCode-1.0.md)，允许在自己的工作中使用和修改，但不允许出售或推出竞争产品。[LICENSING.md](LICENSING.md) 说明每个文件适用哪种许可证，[商标政策](TRADEMARKS.md) 适用于 NexCoreCode 名称和标志。
 
 第三方依赖及其许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

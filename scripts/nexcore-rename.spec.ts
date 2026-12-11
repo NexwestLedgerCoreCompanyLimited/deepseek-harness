@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: SUL-1.0
+// SPDX-License-Identifier: LicenseRef-NexCoreCode-1.0
 import { describe, expect, it } from 'vitest'
 import {
   isCommandSkippedPath,
@@ -103,7 +103,8 @@ describe('nexcore-rename skipped paths', () => {
     for (const file of [
       'LICENSE',
       'LICENSING.md',
-      'licenses/SUL-1.0.md',
+      'licenses/NexCoreCode-1.0.md',
+      'TRADEMARKS.md',
       'plans/nexcorecode-rebrand.md',
       '.agents/notes/archived/2026-01-01-old.md',
       'docs/persistence-changes/v3.schema.json',

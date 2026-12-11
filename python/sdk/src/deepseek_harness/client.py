@@ -610,11 +610,15 @@ class HarnessClient:
         if self.config.dsh_home is not None:
             if not self.config.dsh_home.strip():
                 raise ValueError("HarnessConfig requires a non-empty dsh_home")
-            env["DSH_HOME"] = str(Path(self.config.dsh_home).expanduser().resolve())
-        elif not env.get("DSH_HOME", "").strip():
+            home = str(Path(self.config.dsh_home).expanduser().resolve())
+            # The runtime reads NEXCORE_HOME before the legacy DSH_HOME, so set both: an inherited
+            # NEXCORE_HOME must not outrank the home this config names.
+            env["NEXCORE_HOME"] = home
+            env["DSH_HOME"] = home
+        elif not (env.get("NEXCORE_HOME", "").strip() or env.get("DSH_HOME", "").strip()):
             raise ValueError(
-                "HarnessConfig requires an explicit dsh_home or non-empty DSH_HOME; "
-                "the Python SDK never uses ~/.dsh implicitly"
+                "HarnessConfig requires an explicit dsh_home or non-empty NEXCORE_HOME (or DSH_HOME); "
+                "the Python SDK never uses ~/.nexcore or ~/.dsh implicitly"
             )
 
         patches = tuple(
