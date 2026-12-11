@@ -28,7 +28,7 @@
     "lib/**/*.js.map",
     "src"
   ],
-  "license": "SUL-1.0",
+  "license": "LicenseRef-NexCoreCode-1.0",
   "peerDependencies": {
     "@nexcorecode/cordis": "workspace:~"
   },

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: SUL-1.0
+// SPDX-License-Identifier: LicenseRef-NexCoreCode-1.0
 // Copyright (c) 2026 Nexwest Ledger Core Company Limited
 
 /**
