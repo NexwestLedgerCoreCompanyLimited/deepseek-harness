@@ -8,6 +8,7 @@ import {
   DEFAULT_DSH_HOME_DISPLAY,
   DEFAULT_NEXCORE_HOME_DISPLAY,
   DSH_HOME_DIR_NAME,
+  NEXCORE_AGENTS_HOME_ENV,
   NEXCORE_HOME_DIR_NAME,
   agentsHomeDisplay,
   canonicalizeWatchPath,
@@ -134,8 +135,19 @@ describe('dsh path helpers', () => {
   })
 
   it('labels a resolved agents home by whether it is the default root', () => {
-    expect(agentsHomeDisplay(resolve(defaultAgentsHome()))).toBe('~/.agents')
-    expect(agentsHomeDisplay('/some/other/root')).toBe('$DSH_AGENTS_HOME')
+    expect(agentsHomeDisplay(resolve(defaultAgentsHome()), {})).toBe('~/.agents')
+    expect(agentsHomeDisplay('/some/other/root', {})).toBe('$NEXCORE_AGENTS_HOME')
+    expect(agentsHomeDisplay('/some/other/root', { NEXCORE_AGENTS_HOME: '/some/other/root' })).toBe('$NEXCORE_AGENTS_HOME')
+    expect(agentsHomeDisplay('/some/other/root', { DSH_AGENTS_HOME: '/some/other/root' })).toBe('$DSH_AGENTS_HOME')
+    expect(agentsHomeDisplay('/some/other/root', { NEXCORE_AGENTS_HOME: ' ', DSH_AGENTS_HOME: '/some/other/root' })).toBe('$DSH_AGENTS_HOME')
+  })
+
+  it('reads NEXCORE_AGENTS_HOME before the legacy DSH_AGENTS_HOME', () => {
+    const env = { NEXCORE_AGENTS_HOME: '~/nexcore-agents', DSH_AGENTS_HOME: '~/env-agents' }
+    expect(NEXCORE_AGENTS_HOME_ENV).toBe('NEXCORE_AGENTS_HOME')
+    expect(resolveAgentsHome(undefined, env)).toBe(join(homedir(), 'nexcore-agents'))
+    expect(resolveAgentsHome('/tmp/explicit-agents', env)).toBe(resolve('/tmp/explicit-agents'))
+    expect(resolveAgentsHome(undefined, { NEXCORE_AGENTS_HOME: '  ', DSH_AGENTS_HOME: '~/env-agents' })).toBe(join(homedir(), 'env-agents'))
   })
 
   it.each([

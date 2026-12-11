@@ -59,15 +59,15 @@ Existing entries keep their current locations: conventional top-level entries su
 ```ts
 import { resolveAgentsHome, agentsHomeDisplay } from '@nexcorecode/harness-home-paths'
 
-const agents = resolveAgentsHome()   // configured path, else $DSH_AGENTS_HOME, else ~/.agents
-agentsHomeDisplay(agents)            // ~/.agents, or $DSH_AGENTS_HOME for any configured root
+const agents = resolveAgentsHome()   // configured path, else $NEXCORE_AGENTS_HOME, $DSH_AGENTS_HOME, ~/.agents
+agentsHomeDisplay(agents)            // ~/.agents, or $NEXCORE_AGENTS_HOME for any configured root
 ```
 
 `resolveAgentsHome` applies the same precedence, blank-value handling, and tilde expansion as `resolveDshHome`. The root is deliberately outside the harness home because other agent tools share it; `dsh-agent-instructions` reads its user-global `AGENTS.md`, and `dsh-skill-filesystem` scans its `skills/` directory.
 
 ### Displaying a home
 
-For user-facing paths, render a root symbolically rather than as a machine path: the default harness home displays as `~/.nexcore` (or `~/.dsh` while the home falls back to it), any configured harness home as `$NEXCORE_HOME` (or `$DSH_HOME` when only the legacy variable is set), the default shared agents root as `~/.agents`, and any configured shared agents root as `$DSH_AGENTS_HOME`. Neither display form leaks an absolute machine path.
+For user-facing paths, render a root symbolically rather than as a machine path: the default harness home displays as `~/.nexcore` (or `~/.dsh` while the home falls back to it), any configured harness home as `$NEXCORE_HOME` (or `$DSH_HOME` when only the legacy variable is set), the default shared agents root as `~/.agents`, and any configured shared agents root as `$NEXCORE_AGENTS_HOME` (or `$DSH_AGENTS_HOME` when only the legacy variable is set). Neither display form leaks an absolute machine path.
 
 ### Expanding user paths
 
@@ -95,7 +95,7 @@ The package is built on one principle: harness user data lives under one root, a
 
 ### Resolution rules
 
-`resolveDshHome` reads the explicit override, then `$NEXCORE_HOME`, then `$DSH_HOME`, then falls back to the operating-system home joined with `.nexcore`, or with `.dsh` when only that directory exists. `resolveAgentsHome` reads the same three levels for `$DSH_AGENTS_HOME` and `~/.agents`. The chosen value is tilde-expanded and normalized to an absolute path; `dshHomePath` and `dshPath` join child segments with Node's platform path rules. `dshHomeDisplay` and `agentsHomeDisplay` compare the resolved path against the default root and return the symbolic label, so a configured root never leaks its absolute path.
+`resolveDshHome` reads the explicit override, then `$NEXCORE_HOME`, then `$DSH_HOME`, then falls back to the operating-system home joined with `.nexcore`, or with `.dsh` when only that directory exists. `resolveAgentsHome` reads the same levels for `$NEXCORE_AGENTS_HOME`, the legacy `$DSH_AGENTS_HOME`, and `~/.agents`. The chosen value is tilde-expanded and normalized to an absolute path; `dshHomePath` and `dshPath` join child segments with Node's platform path rules. `dshHomeDisplay` and `agentsHomeDisplay` compare the resolved path against the default root and return the symbolic label, so a configured root never leaks its absolute path.
 
 ### Canonicalization mechanics
 

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { PROXY_ENV_NAMES } from '../packages/util/http-proxy/src/policy.ts'
-import { clearAmbientHomeEnv, clearAmbientProxyEnv, TEST_PROXY_SETUP_FILE, vitestConfigFiles } from './test-proxy-environment.ts'
+import { clearAmbientNexcoreEnv, clearAmbientProxyEnv, TEST_PROXY_SETUP_FILE, vitestConfigFiles } from './test-proxy-environment.ts'
 
 describe('ambient proxy environment', () => {
   it('clears every name the policy resolver reads, in both casings', () => {
@@ -43,16 +43,22 @@ describe('ambient proxy environment', () => {
   })
 })
 
-describe('ambient home environment', () => {
-  it('clears NEXCORE_HOME and leaves the legacy DSH_HOME a suite set', () => {
-    const env: NodeJS.ProcessEnv = { NEXCORE_HOME: '/home/me/.nexcore', DSH_HOME: '/tmp/suite-home', PATH: '/usr/bin' }
-    expect(clearAmbientHomeEnv(env)).toBe(true)
-    expect(env).toEqual({ DSH_HOME: '/tmp/suite-home', PATH: '/usr/bin' })
+describe('ambient NEXCORE_* environment', () => {
+  it('clears every NEXCORE_* name and leaves the legacy DSH_* names a suite set', () => {
+    const env: NodeJS.ProcessEnv = {
+      NEXCORE_HOME: '/home/me/.nexcore',
+      DSH_HOME: '/tmp/suite-home',
+      NEXCORE_PERMISSION_MODE: 'yolo',
+      DSH_PERMISSION_MODE: 'default',
+      PATH: '/usr/bin',
+    }
+    expect(clearAmbientNexcoreEnv(env)).toEqual(['NEXCORE_HOME', 'NEXCORE_PERMISSION_MODE'])
+    expect(env).toEqual({ DSH_HOME: '/tmp/suite-home', DSH_PERMISSION_MODE: 'default', PATH: '/usr/bin' })
   })
 
-  it('reports false when nothing was set', () => {
-    const env: NodeJS.ProcessEnv = { HOME: '/home/me' }
-    expect(clearAmbientHomeEnv(env)).toBe(false)
-    expect(env).toEqual({ HOME: '/home/me' })
+  it('returns no names when nothing was set', () => {
+    const env: NodeJS.ProcessEnv = { HOME: '/home/me', NEXCORE: 'not a prefixed name' }
+    expect(clearAmbientNexcoreEnv(env)).toEqual([])
+    expect(env).toEqual({ HOME: '/home/me', NEXCORE: 'not a prefixed name' })
   })
 })

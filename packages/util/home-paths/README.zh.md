@@ -59,15 +59,15 @@ const models = dshPath({ category: 'cache', dshHome: '~/other-dsh' }, 'my-plugin
 ```ts
 import { resolveAgentsHome, agentsHomeDisplay } from '@nexcorecode/harness-home-paths'
 
-const agents = resolveAgentsHome()   // configured path, else $DSH_AGENTS_HOME, else ~/.agents
-agentsHomeDisplay(agents)            // ~/.agents, or $DSH_AGENTS_HOME for any configured root
+const agents = resolveAgentsHome()   // configured path, else $NEXCORE_AGENTS_HOME, $DSH_AGENTS_HOME, ~/.agents
+agentsHomeDisplay(agents)            // ~/.agents, or $NEXCORE_AGENTS_HOME for any configured root
 ```
 
 `resolveAgentsHome` 采用与 `resolveDshHome` 相同的优先级、空白值处理与波浪号展开。该根目录刻意位于 Harness 主目录之外，因为其他 agent 工具也会共享它：`dsh-agent-instructions` 读取其中的用户全局 `AGENTS.md`，`dsh-skill-filesystem` 扫描其中的 `skills/` 目录。
 
 ### 展示主目录
 
-面向用户的路径请以符号形式渲染根目录，而不是机器路径：默认主目录显示为 `~/.nexcore`（回退到旧目录时为 `~/.dsh`），任何已配置的主目录显示为 `$NEXCORE_HOME`（仅设置旧变量时为 `$DSH_HOME`），默认共享 agents 根目录显示为 `~/.agents`，任何已配置的共享 agents 根目录显示为 `$DSH_AGENTS_HOME`。两种展示形式都不会泄露机器的绝对路径。
+面向用户的路径请以符号形式渲染根目录，而不是机器路径：默认主目录显示为 `~/.nexcore`（回退到旧目录时为 `~/.dsh`），任何已配置的主目录显示为 `$NEXCORE_HOME`（仅设置旧变量时为 `$DSH_HOME`），默认共享 agents 根目录显示为 `~/.agents`，任何已配置的共享 agents 根目录显示为 `$NEXCORE_AGENTS_HOME`（仅设置旧变量时为 `$DSH_AGENTS_HOME`）。两种展示形式都不会泄露机器的绝对路径。
 
 ### 展开用户路径
 
@@ -95,7 +95,7 @@ agentsHomeDisplay(agents)            // ~/.agents, or $DSH_AGENTS_HOME for any c
 
 ### 解析规则
 
-`resolveDshHome` 先读显式覆盖值，然后读 `$NEXCORE_HOME`，再读 `$DSH_HOME`，最后回退到操作系统主目录拼接 `.nexcore`；仅 `.dsh` 存在时拼接 `.dsh`。`resolveAgentsHome` 对 `$DSH_AGENTS_HOME` 与 `~/.agents` 读取同样的三层值。选中的值经过波浪号展开并规范化为绝对路径；`dshHomePath` 与 `dshPath` 用 Node 的平台路径规则拼接子路径段。`dshHomeDisplay` 与 `agentsHomeDisplay` 把解析出的路径与默认根目录比较并返回符号标签，因此已配置的根目录绝不泄露其绝对路径。
+`resolveDshHome` 先读显式覆盖值，然后读 `$NEXCORE_HOME`，再读 `$DSH_HOME`，最后回退到操作系统主目录拼接 `.nexcore`；仅 `.dsh` 存在时拼接 `.dsh`。`resolveAgentsHome` 对 `$NEXCORE_AGENTS_HOME`、旧的 `$DSH_AGENTS_HOME` 与 `~/.agents` 读取同样的层级。选中的值经过波浪号展开并规范化为绝对路径；`dshHomePath` 与 `dshPath` 用 Node 的平台路径规则拼接子路径段。`dshHomeDisplay` 与 `agentsHomeDisplay` 把解析出的路径与默认根目录比较并返回符号标签，因此已配置的根目录绝不泄露其绝对路径。
 
 ### 规范化机制
 

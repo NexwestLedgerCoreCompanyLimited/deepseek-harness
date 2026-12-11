@@ -45,6 +45,13 @@ export const AGENTS_HOME_DIR_NAME = '.agents'
 export const DEFAULT_AGENTS_HOME_DISPLAY = `~/${AGENTS_HOME_DIR_NAME}`
 
 /** Environment variable that overrides the default shared agent configuration root. */
+export const NEXCORE_AGENTS_HOME_ENV = 'NEXCORE_AGENTS_HOME'
+
+/**
+ * Legacy environment variable that overrides the shared agent configuration
+ * root when `NEXCORE_AGENTS_HOME` is unset.
+ * New code reads {@link NEXCORE_AGENTS_HOME_ENV} first; this name is read only as a fallback.
+ */
 export const AGENTS_HOME_ENV = 'DSH_AGENTS_HOME'
 
 /**
@@ -183,17 +190,17 @@ export function resolveDshHome(configured?: string, env: Record<string, string |
 /**
  * Resolve the shared agent configuration root.
  *
- * Precedence, highest first: an explicit configured path, `$DSH_AGENTS_HOME`,
- * then `~/.agents`. The root holds configuration shared with other agent tools,
- * so it stays independent of the DeepSeek Harness home. An empty or
- * whitespace-only `$DSH_AGENTS_HOME` is treated as unset, so a blank override
+ * Precedence, highest first: an explicit configured path, `$NEXCORE_AGENTS_HOME`,
+ * the legacy `$DSH_AGENTS_HOME`, then `~/.agents`. The root holds configuration
+ * shared with other agent tools, so it stays independent of the Harness home.
+ * An empty or whitespace-only variable is treated as unset, so a blank override
  * never resolves the root to the current working directory.
  * @param configured - explicit shared-root override, which has highest precedence.
- * @param env - environment mapping used to read `DSH_AGENTS_HOME`.
+ * @param env - environment mapping used to read `NEXCORE_AGENTS_HOME` and `DSH_AGENTS_HOME`.
  * @returns the normalized absolute shared agent configuration root.
  */
 export function resolveAgentsHome(configured?: string, env: Record<string, string | undefined> = process.env): string {
-  return resolveRoot(configured, env, [AGENTS_HOME_ENV], defaultAgentsHome)
+  return resolveRoot(configured, env, [NEXCORE_AGENTS_HOME_ENV, AGENTS_HOME_ENV], defaultAgentsHome)
 }
 
 /**
@@ -283,10 +290,14 @@ export function dshHomeDisplay(resolvedHome: string, env: Record<string, string 
  * Describe a resolved shared agent configuration root symbolically for user-facing display.
  *
  * It never returns an absolute machine path: the default root is labelled
- * `~/.agents`, and any configured root is labelled `$DSH_AGENTS_HOME`.
+ * `~/.agents`, and any configured root is labelled `$NEXCORE_AGENTS_HOME`, or
+ * `$DSH_AGENTS_HOME` when only the legacy variable is set.
  * @param resolvedHome - the absolute path returned by {@link resolveAgentsHome}.
- * @returns `~/.agents` for the default root, otherwise `$DSH_AGENTS_HOME`.
+ * @param env - environment mapping used to choose the variable name in the label.
+ * @returns `~/.agents` for the default root, otherwise the variable label.
  */
-export function agentsHomeDisplay(resolvedHome: string): string {
-  return rootDisplay(resolvedHome, defaultAgentsHome(), DEFAULT_AGENTS_HOME_DISPLAY, AGENTS_HOME_ENV)
+export function agentsHomeDisplay(resolvedHome: string, env: Record<string, string | undefined> = process.env): string {
+  const legacyOnly = nonBlank(env[NEXCORE_AGENTS_HOME_ENV]) === undefined && nonBlank(env[AGENTS_HOME_ENV]) !== undefined
+  const envName = legacyOnly ? AGENTS_HOME_ENV : NEXCORE_AGENTS_HOME_ENV
+  return rootDisplay(resolvedHome, defaultAgentsHome(), DEFAULT_AGENTS_HOME_DISPLAY, envName)
 }

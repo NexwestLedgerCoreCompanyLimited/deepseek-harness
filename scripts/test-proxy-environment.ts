@@ -61,26 +61,27 @@ export function clearAmbientProxyEnv(env: NodeJS.ProcessEnv): string[] {
 }
 
 /**
- * The home variable that outranks the legacy `DSH_HOME`.
+ * Prefix of the variables that outrank their legacy `DSH_*` names.
  *
- * Suites point a child or an in-process runtime at a temporary home by setting `DSH_HOME` on top of
- * the inherited environment. A developer who has moved to `NEXCORE_HOME` exports it, and the
- * resolver reads it first, so an ambient value would send those suites to the developer's real
- * home. Clearing it here keeps them hermetic until each one names its home with `NEXCORE_HOME`.
+ * Suites point a child or an in-process runtime at a temporary home, and set other options, by
+ * setting `DSH_*` names on top of the inherited environment. A developer who has moved to the
+ * `NEXCORE_*` names exports them, and the resolver and the launcher read them first, so an ambient
+ * value would send those suites to the developer's real home or settings. Clearing them here keeps
+ * the suites hermetic until each one names its settings with `NEXCORE_*`.
  */
-const AMBIENT_HOME_NAME = 'NEXCORE_HOME'
+const AMBIENT_NEXCORE_PREFIX = 'NEXCORE_'
 
 /**
- * Delete the ambient `NEXCORE_HOME` from one environment.
+ * Delete every ambient `NEXCORE_*` variable from one environment.
  *
  * @param env - the environment to clear.
- * @returns whether the name carried a value.
+ * @returns the names that were deleted, in environment order.
  */
-export function clearAmbientHomeEnv(env: NodeJS.ProcessEnv): boolean {
-  if (env[AMBIENT_HOME_NAME] === undefined) return false
-  Reflect.deleteProperty(env, AMBIENT_HOME_NAME)
-  return true
+export function clearAmbientNexcoreEnv(env: NodeJS.ProcessEnv): string[] {
+  const cleared = Object.keys(env).filter(name => name.startsWith(AMBIENT_NEXCORE_PREFIX))
+  for (const name of cleared) Reflect.deleteProperty(env, name)
+  return cleared
 }
 
 clearAmbientProxyEnv(process.env)
-clearAmbientHomeEnv(process.env)
+clearAmbientNexcoreEnv(process.env)
