@@ -31,12 +31,12 @@ Use these helpers wherever a package must agree with the rest of the harness abo
 ```ts
 import { resolveDshHome, dshHomePath, dshCachePath } from '@nexcorecode/harness-home-paths'
 
-const home = resolveDshHome()                // configured path, else $DSH_HOME, else ~/.dsh
+const home = resolveDshHome()                // configured path, else $NEXCORE_HOME, else $DSH_HOME, else ~/.nexcore
 const settings = dshHomePath('settings')     // join one child onto the resolved home
-const cache = dshCachePath('models')         // $DSH_HOME/cache/models, default ~/.dsh/cache/models
+const cache = dshCachePath('models')         // <home>/cache/models, default ~/.nexcore/cache/models
 ```
 
-An explicit configured path has the highest precedence, then `$DSH_HOME`, then the default `~/.dsh`. An empty or whitespace-only `$DSH_HOME` is treated as unset, so a blank override never resolves the home to the current working directory.
+An explicit configured path has the highest precedence, then `$NEXCORE_HOME`, then the legacy `$DSH_HOME`, then the default `~/.nexcore`. While `~/.nexcore` does not exist and the legacy `~/.dsh` does, the default is `~/.dsh`, and `legacyHomeNotice()` returns the one-line notice that the launcher prints for it; nothing is moved. An empty or whitespace-only variable is treated as unset, so a blank override never resolves the home to the current working directory. The [upgrade guide](../../../docs/upgrade-guide/v0.2.2-rc.5/nexcore-home/guide.md) covers moving an existing home.
 
 `dshCachePath(...segments)` derives paths from the resolved home's `cache` directory. With no segments it returns the cache directory itself. Pass an initial options object, `dshCachePath({ dshHome: home }, ...segments)`, to use an explicit configured home with the same precedence and tilde expansion. It returns an absolute path without creating directories.
 
@@ -46,7 +46,7 @@ An explicit configured path has the highest precedence, then `$DSH_HOME`, then t
 ```ts
 import { dshPath } from '@nexcorecode/harness-home-paths'
 
-const index = dshPath('state', 'my-plugin', 'index.json')             // $DSH_HOME/state/my-plugin/index.json
+const index = dshPath('state', 'my-plugin', 'index.json')             // <home>/state/my-plugin/index.json
 const models = dshPath({ category: 'cache', dshHome: '~/other-dsh' }, 'my-plugin') // ~/other-dsh/cache/my-plugin
 ```
 
@@ -63,11 +63,11 @@ const agents = resolveAgentsHome()   // configured path, else $DSH_AGENTS_HOME, 
 agentsHomeDisplay(agents)            // ~/.agents, or $DSH_AGENTS_HOME for any configured root
 ```
 
-`resolveAgentsHome` applies the same precedence, blank-value handling, and tilde expansion as `resolveDshHome`. The root is deliberately outside `$DSH_HOME` because other agent tools share it; `dsh-agent-instructions` reads its user-global `AGENTS.md`, and `dsh-skill-filesystem` scans its `skills/` directory.
+`resolveAgentsHome` applies the same precedence, blank-value handling, and tilde expansion as `resolveDshHome`. The root is deliberately outside the harness home because other agent tools share it; `dsh-agent-instructions` reads its user-global `AGENTS.md`, and `dsh-skill-filesystem` scans its `skills/` directory.
 
 ### Displaying a home
 
-For user-facing paths, render a root symbolically rather than as a machine path: the default harness home displays as `~/.dsh`, any configured harness home as `$DSH_HOME`, the default shared agents root as `~/.agents`, and any configured shared agents root as `$DSH_AGENTS_HOME`. Neither display form leaks an absolute machine path.
+For user-facing paths, render a root symbolically rather than as a machine path: the default harness home displays as `~/.nexcore` (or `~/.dsh` while the home falls back to it), any configured harness home as `$NEXCORE_HOME` (or `$DSH_HOME` when only the legacy variable is set), the default shared agents root as `~/.agents`, and any configured shared agents root as `$DSH_AGENTS_HOME`. Neither display form leaks an absolute machine path.
 
 ### Expanding user paths
 
@@ -95,7 +95,7 @@ The package is built on one principle: harness user data lives under one root, a
 
 ### Resolution rules
 
-`resolveDshHome` reads the explicit override, then `$DSH_HOME`, then falls back to the operating-system home joined with `.dsh`. `resolveAgentsHome` reads the same three levels for `$DSH_AGENTS_HOME` and `~/.agents`. The chosen value is tilde-expanded and normalized to an absolute path; `dshHomePath` and `dshPath` join child segments with Node's platform path rules. `dshHomeDisplay` and `agentsHomeDisplay` compare the resolved path against the default root and return the symbolic label, so a configured root never leaks its absolute path.
+`resolveDshHome` reads the explicit override, then `$NEXCORE_HOME`, then `$DSH_HOME`, then falls back to the operating-system home joined with `.nexcore`, or with `.dsh` when only that directory exists. `resolveAgentsHome` reads the same three levels for `$DSH_AGENTS_HOME` and `~/.agents`. The chosen value is tilde-expanded and normalized to an absolute path; `dshHomePath` and `dshPath` join child segments with Node's platform path rules. `dshHomeDisplay` and `agentsHomeDisplay` compare the resolved path against the default root and return the symbolic label, so a configured root never leaks its absolute path.
 
 ### Canonicalization mechanics
 

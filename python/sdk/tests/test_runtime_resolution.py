@@ -221,12 +221,30 @@ def test_python_dsh_command_requires_explicit_home(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     monkeypatch.delenv("DSH_HOME", raising=False)
+    monkeypatch.delenv("NEXCORE_HOME", raising=False)
 
     with pytest.raises(SystemExit) as excinfo:
         main()
 
     assert excinfo.value.code == 2
-    assert "explicit DSH_HOME" in capsys.readouterr().err
+    assert "explicit NEXCORE_HOME (or the legacy DSH_HOME)" in capsys.readouterr().err
+
+
+def test_python_dsh_command_accepts_nexcore_home(monkeypatch: pytest.MonkeyPatch) -> None:
+    called: dict[str, object] = {}
+    monkeypatch.delenv("DSH_HOME", raising=False)
+    monkeypatch.setenv("NEXCORE_HOME", "/explicit/nexcore-home")
+    monkeypatch.setattr(runtime, "resolve_bundled_launch_args", lambda: ("/runtime",))
+    monkeypatch.setattr(runtime, "sys", SimpleNamespace(platform="linux", argv=["dsh", "plugin", "--profile", "sdk", "list"]))
+
+    def execvpe(file: str, args: tuple[str, ...], env: dict[str, str]) -> None:
+        called.update(file=file, home=env.get("NEXCORE_HOME"))
+
+    monkeypatch.setattr(runtime.os, "execvpe", execvpe)
+
+    main()
+
+    assert called == {"file": "/runtime", "home": "/explicit/nexcore-home"}
 
 
 def test_python_dsh_command_executes_the_bundled_cli(

@@ -145,7 +145,9 @@ export function resolveDshLaunch(
     environment: () => ({
       ...(options.env ?? process.env),
       ...dshLaunch.environment,
-      ...dshHome === undefined ? {} : { DSH_HOME: dshHome },
+      // The runtime reads NEXCORE_HOME before the legacy DSH_HOME; set both so an inherited
+      // NEXCORE_HOME cannot outrank the home this launch names.
+      ...dshHome === undefined ? {} : { NEXCORE_HOME: dshHome, DSH_HOME: dshHome },
     }),
     description: `dsh profile ${JSON.stringify(profile)}`,
     initializeTimeoutMs: options.initializeTimeoutMs ?? DEFAULT_INITIALIZE_TIMEOUT_MS,

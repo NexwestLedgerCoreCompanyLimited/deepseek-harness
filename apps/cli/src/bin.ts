@@ -7,7 +7,7 @@
 /* v8 ignore file -- built-bin acceptance exercises this self-executing dispatch. */
 
 import { getDshRuntimeVersion, loadLayeredEnv, StartupError } from '@nexcorecode/harness-app-boot'
-import { resolveDshHome } from '@nexcorecode/harness-home-paths'
+import { legacyHomeNotice, resolveDshHome } from '@nexcorecode/harness-home-paths'
 import { parseDshArgs } from './args.ts'
 import { reportStartupFailure } from './startup-diagnostics.ts'
 import type { RunProfileOptions } from './profile-boot.ts'
@@ -27,6 +27,10 @@ export async function runCli(options: RunCliOptions = {}): Promise<void> {
   const version = getDshRuntimeVersion()
   const { manageDesktopProfile, ...profileOptions } = options
   const invocation = parseDshArgs(process.argv.slice(2), version, manageDesktopProfile)
+  if (invocation.mode === 'profile' || invocation.mode === 'plugin') {
+    const notice = legacyHomeNotice()
+    if (notice !== undefined) process.stderr.write(`nexcore: ${notice}\n`)
+  }
 
   switch (invocation.mode) {
     case 'profile': {
