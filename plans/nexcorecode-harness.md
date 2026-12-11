@@ -412,6 +412,8 @@ Licensing:
 - Entitlements: a signed license file verified offline and refreshed online, with a grace period; a missing entitlement fails loudly with an actionable message; core features are never gated.
 - Payments, **decision needed**: a merchant of record for global VAT and GST (Paddle, Lemon Squeezy or Stripe with tax handling); confirm support for a Thailand-registered seller and Thai VAT.
 
+[nexcorecode-open-core.md](nexcorecode-open-core.md) breaks this model into repository milestones and lists the steps that wait for the owner.
+
 Moats: engine quality backed by cross-model eval evidence; Thai and Southeast Asian localization and business Packs; marketplace network effects; trust (open core, private by default, local first, no telemetry by default).
 
 ## 13. Rebrand plan

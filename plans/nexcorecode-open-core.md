@@ -1,0 +1,33 @@
+# NexCoreCode open-core milestones
+
+This plan turns the [open-core business model](nexcorecode-harness.md#12-open-core-business-model) and roadmap phases P1 and P3 into milestones that can be built and tested in this repository. The business model, prices and licensing policy stay in [nexcorecode-harness.md](nexcorecode-harness.md); this file holds the order of work, what each milestone delivers and which steps wait for the owner.
+
+## Ground rules
+
+- The free core is never gated. Only a paid Pack that declares an entitlement can be refused, and the refusal names the Pack, the entitlement and how to fix it.
+- New NexCoreCode code goes into new packages licensed `SUL-1.0`, as [LICENSING.md](../LICENSING.md) describes. The Pack SDK, the Pack manifest schema and the Pack index format use MIT so that third parties can build and sell Packs.
+- Nothing in this repository spends money, opens accounts with payment providers or package registries, publishes packages, or states public prices. Those steps are listed under [Owner decisions and actions](#owner-decisions-and-actions) and happen only after the owner says yes.
+
+## Milestones
+
+| Id | Milestone | Roadmap | Status |
+|---|---|---|---|
+| OC1 | Entitlement verifier: `@nexcorecode/harness-pack-entitlement` verifies signed license files offline (Ed25519 over the payload bytes), applies a grace period after expiry, and builds the refusal message | P1 | Done on 2026-12-11, not yet consumed |
+| OC2 | Pack manifest schema (MIT): the `nexcore-pack` manifest with components, permissions and the optional `license.entitlement` field, with a validator | P1 | Planned |
+| OC3 | Pack loader gate: the loader reads installed license files from the NexCoreCode home, verifies them with OC1 and refuses a paid Pack without an entitlement before mounting it (acceptance A3) | P1 | Planned |
+| OC4 | Signed Pack index, format 2: format 1 of the plugin market index plus publisher, signature, permissions, price display, entitlement id and eval results, verified against trusted index keys | P1 | Planned |
+| OC5 | `nexcore pack` CLI: list, install, remove, and `license import` and `license status` for license files | P1 | Planned |
+| OC6 | Billing integration seam: a provider-neutral interface for checkout links and license delivery, with a test double and no live provider | P3 | Planned, waits for the merchant-of-record decision before any live provider |
+| OC7 | License server and hosted services (Sync, Publish, Gateway) | P3 | Outside this repository under commercial terms; this repository only holds their client sides |
+
+Each milestone gets its own branch and draft pull request, with tests in the package and a README in English and Chinese.
+
+## Owner decisions and actions
+
+These are prepared in the repository but need the owner's yes before anything happens outside it:
+
+- **Merchant of record**: Paddle, Lemon Squeezy, or Stripe with tax handling. Confirm that the provider accepts a Thailand-registered seller and handles Thai VAT. Opening the account and accepting its terms are the owner's steps.
+- **Prices**: the plan's prices are hypotheses. Publishing any price on a website, index or store waits for the owner.
+- **Issuer keys**: the Ed25519 key pair that signs licenses. The owner creates and holds the private key; only the public key goes into the product.
+- **Publishing**: publishing `@nexcorecode/*` packages to npm, Python packages to PyPI, or a Pack index, and creating the GitHub organization or domain.
+- **Legal review**: `SUL-1.0`, the licensor's legal name, the contributor license agreement and the commercial EULA, before launch.

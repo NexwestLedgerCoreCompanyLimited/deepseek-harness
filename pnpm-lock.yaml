@@ -19639,6 +19639,12 @@ importers:
         specifier: workspace:~
         version: link:../../../vendor/cordis
 
+  packages/util/pack-entitlement:
+    devDependencies:
+      '@nexcorecode/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+
   packages/util/package-manifest:
     devDependencies:
       '@nexcorecode/cordis':

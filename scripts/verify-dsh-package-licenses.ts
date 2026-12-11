@@ -1,5 +1,6 @@
 /**
- * Enforce the MIT license declaration for repository-owned DSH npm packages.
+ * Enforce the license declaration for repository-owned DSH npm packages: MIT,
+ * or `SUL-1.0` for NexCoreCode packages, as LICENSING.md defines.
  * @module scripts/verify-dsh-package-licenses
  */
 
@@ -8,12 +9,14 @@ import { resolve, sep } from 'node:path'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const DSH_PACKAGE_NAME = /^@nexcorecode\/harness(?:-|$)/
+/** Licenses a package may declare: MIT for code built on DeepSeek Harness, SUL-1.0 for NexCoreCode code (LICENSING.md). */
+const ALLOWED_LICENSES = new Set(['MIT', 'SUL-1.0'])
 
 /** Result of checking every DSH package reachable through the root workspace list. */
 export interface DshPackageLicenseReport {
   /** Number of DSH package manifests checked. */
   packageCount: number
-  /** Repository-relative diagnostics for non-MIT declarations. */
+  /** Repository-relative diagnostics for declarations outside the allowed licenses. */
   failures: string[]
 }
 
@@ -52,7 +55,7 @@ function printable(value: unknown): string {
 /**
  * Check every DSH npm package declared by the repository workspace.
  * @param root - absolute repository root containing the workspace package.json.
- * @returns the checked package count and every non-MIT declaration.
+ * @returns the checked package count and every declaration outside the allowed licenses.
  */
 export function inspectDshPackageLicenses(root: string): DshPackageLicenseReport {
   let packageCount = 0
@@ -64,10 +67,10 @@ export function inspectDshPackageLicenses(root: string): DshPackageLicenseReport
     if (typeof name !== 'string' || !DSH_PACKAGE_NAME.test(name)) continue
 
     packageCount++
-    if (manifest.license !== 'MIT') {
+    if (typeof manifest.license !== 'string' || !ALLOWED_LICENSES.has(manifest.license)) {
       const normalizedFile = file.split(sep).join('/')
       failures.push(
-        `${normalizedFile}: ${name} must declare "license": "MIT"; found ${printable(manifest.license)}.`,
+        `${normalizedFile}: ${name} must declare "license": "MIT" or "SUL-1.0"; found ${printable(manifest.license)}.`,
       )
     }
   }
@@ -78,12 +81,12 @@ export function inspectDshPackageLicenses(root: string): DshPackageLicenseReport
 if (process.argv[1] && import.meta.filename === resolve(process.argv[1])) {
   const report = inspectDshPackageLicenses(ROOT)
   if (report.failures.length > 0) {
-    process.stderr.write('verify-dsh-package-licenses: non-MIT DSH package declarations found:\n')
+    process.stderr.write('verify-dsh-package-licenses: DSH package declarations outside MIT and SUL-1.0 found:\n')
     for (const failure of report.failures) process.stderr.write(`  ${failure}\n`)
     process.exitCode = 1
   } else {
     process.stdout.write(
-      `verify-dsh-package-licenses: ${String(report.packageCount)} DSH package(s) checked; all declare MIT.\n`,
+      `verify-dsh-package-licenses: ${String(report.packageCount)} DSH package(s) checked; all declare MIT or SUL-1.0.\n`,
     )
   }
 }
