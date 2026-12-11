@@ -48,9 +48,9 @@ If you use the software in breach of these terms, that use is not licensed and y
 
 As far as the law allows, the software comes as is, without any warranty or condition, and the licensor is not liable to you for any damages arising out of these terms or the use or nature of the software, under any kind of legal claim.
 
-## 7. Governing law
+## 7. Where these terms apply
 
-These terms are governed by the laws of Thailand, and the courts of Thailand have jurisdiction over any dispute about them.
+These terms apply worldwide. The license in section 1 and the limits in section 2 apply in every country where you use, copy, modify or distribute the software, and these terms do not choose the law of any one country.
 
 ## 8. Other rights
 
