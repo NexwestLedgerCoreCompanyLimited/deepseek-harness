@@ -63,7 +63,11 @@ describe('nexcore-rename scope spellings', () => {
       "'@deepseek-ai/libreoffice-kit-wasm'",
       "join('node_modules', '@deepseek-ai', 'libreoffice-kit')",
       String.raw`'@deepseek-ai\\libreoffice-kit-win32-x64'`,
+      'office / "node_modules/@deepseek-ai").glob("libreoffice-kit-*/prebuilds.json")',
+      'office / "node_modules" / "@deepseek-ai" / "libreoffice-kit-wasm" / "assets"',
+      'office / "node_modules/@deepseek-ai" / ("libreoffice-kit-darwin-arm64" if wasm else "libreoffice-kit-wasm")',
     ]) expect(renamed(text)).toBe(text)
+    expect(renamed('office / "node_modules/@deepseek-ai").glob("dsh-*")')).toBe('office / "node_modules/@nexcorecode").glob("dsh-*")')
   })
 
   it('keeps plugin names inside recorded plugin message sources', () => {
