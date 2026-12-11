@@ -19645,6 +19645,19 @@ importers:
         specifier: workspace:~
         version: link:../../../vendor/cordis
 
+  packages/util/pack-manifest:
+    dependencies:
+      semver:
+        specifier: ^7.8.5
+        version: 7.8.5
+    devDependencies:
+      '@nexcorecode/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@types/semver':
+        specifier: ^7.8.0
+        version: 7.8.0
+
   packages/util/package-manifest:
     devDependencies:
       '@nexcorecode/cordis':

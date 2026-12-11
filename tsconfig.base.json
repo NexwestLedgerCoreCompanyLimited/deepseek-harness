@@ -539,6 +539,7 @@
       "@nexcorecode/harness-official-bundles": ["./packages/util/official-bundles/src"],
       "@nexcorecode/harness-output-retention": ["./packages/util/output-retention/src"],
       "@nexcorecode/harness-pack-entitlement": ["./packages/util/pack-entitlement/src"],
+      "@nexcorecode/harness-pack-manifest": ["./packages/util/pack-manifest/src"],
       "@nexcorecode/harness-package-manifest": ["./packages/util/package-manifest/src"],
       "@nexcorecode/harness-permission-presets": ["./packages/interaction/permission-presets/src"],
       "@nexcorecode/harness-persona": ["./packages/preset/persona/src"],
