@@ -67,6 +67,12 @@ const NEW_COMMAND = 'nexcore'
  */
 const SCOPED_NAME = /@deepseek-ai(\/|\\\/|\\\\\/|%2[fF]|\\\\|\\|['"`]\s*,\s*['"`])?(libreoffice-kit|dsh(?!\w))?/gu
 
+/**
+ * A quoted scope that a Python path joins to an external `libreoffice-kit` package, such as
+ * `"@deepseek-ai" / "libreoffice-kit-wasm"` or `"@deepseek-ai").glob("libreoffice-kit-*")`.
+ */
+const KEPT_EXTERNAL_PATH_TAIL = /^["'`]\s*(?:\)\.glob\(|\/)\s*\(?["'`]libreoffice-kit/u
+
 /** The dashed spelling: a heading slug or npm tarball name such as `deepseek-ai-dsh-core`. */
 const DASHED_NAME = /deepseek-ai-(dsh(?!\w))?/gu
 
@@ -629,8 +635,11 @@ export function renameText(file: string, text: string): RenameResult {
     placeholders.push(literal)
   }
   let replacements = 0
-  working = working.replace(SCOPED_NAME, (match: string, separator: string | undefined, name: string | undefined) => {
+  working = working.replace(SCOPED_NAME, (
+    match: string, separator: string | undefined, name: string | undefined, offset: number, whole: string,
+  ) => {
     if (name === KEPT_EXTERNAL_NAME) return match
+    if (name === undefined && KEPT_EXTERNAL_PATH_TAIL.test(whole.slice(offset + match.length))) return match
     replacements += 1
     const scope = NEW_SCOPE + (separator ?? '')
     return name === OLD_NAME_PREFIX ? scope + NEW_NAME_PREFIX : scope
