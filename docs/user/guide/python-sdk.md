@@ -26,7 +26,7 @@ git clone https://github.com/NexwestLedgerCoreCompanyLimited/nexcorecode-harness
 cd nexcorecode-harness
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install deepseek-harness-sdk
+python -m pip install nexcorecode-harness-sdk
 ```
 
 ```powershell [Windows PowerShell]
@@ -34,7 +34,7 @@ git clone https://github.com/NexwestLedgerCoreCompanyLimited/nexcorecode-harness
 Set-Location nexcorecode-harness
 py -3.10 -m venv .venv
 .venv\Scripts\Activate.ps1
-python -m pip install deepseek-harness-sdk
+python -m pip install nexcorecode-harness-sdk
 ```
 
 :::
@@ -98,7 +98,7 @@ The script prints the final assistant response or the command result supplied by
 ```python
 from pathlib import Path
 
-from deepseek_harness import DeepSeekHarness
+from nexcorecode_harness import DeepSeekHarness
 
 workspace = Path("/absolute/path/to/disposable-workspace").resolve()
 dsh_home = Path("/absolute/path/to/example-dsh-home").resolve()

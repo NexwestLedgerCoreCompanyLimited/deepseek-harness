@@ -11,11 +11,11 @@ import zipfile
 from pathlib import Path
 from types import SimpleNamespace
 
-import deepseek_harness_runtime as runtime
+import nexcorecode_harness_runtime as runtime
 import pytest
-from deepseek_harness_runtime._resources import validate_resources
+from nexcorecode_harness_runtime._resources import validate_resources
 
-from deepseek_harness_runtime import (
+from nexcorecode_harness_runtime import (
     RUNTIME_MODE_ENV_VAR,
     bundled_package_dir,
     main,
@@ -305,7 +305,7 @@ def test_windows_console_branch_preserves_real_child_io_and_completion(tmp_path:
         f"raise SystemExit({returncode})\n", encoding="utf-8",
     )
     driver = (
-        "import deepseek_harness_runtime as runtime; from types import SimpleNamespace; "
+        "import nexcorecode_harness_runtime as runtime; from types import SimpleNamespace; "
         f"runtime.sys = SimpleNamespace(platform='win32', argv=['dsh', 'argument with spaces', '中文']); "
         f"runtime.resolve_bundled_launch_args = lambda: ({sys.executable!r}, {str(child)!r}); runtime.main()"
     )
@@ -372,7 +372,7 @@ def test_download_decodes_utf8_in_an_ascii_locale(tmp_path: Path) -> None:
     script = tmp_path / "download.py"
     destination = tmp_path / "中文缓存"
     script.write_text("import sys\nsys.stdout.buffer.write(" + json.dumps(str(destination), ensure_ascii=False).encode('utf-8').__repr__() + ")\n", encoding="utf-8")
-    code = ("import sys,locale,deepseek_harness_runtime as r; "
+    code = ("import sys,locale,nexcorecode_harness_runtime as r; "
             "assert locale.getpreferredencoding(False).lower() not in ('utf-8','utf8'); "
             f"r.resolve_bundled_launch_args=lambda:(sys.executable,{str(script)!a}); "
             f"assert str(r.download_office())=={str(destination)!a}")
@@ -396,7 +396,7 @@ def test_primary_download_rejects_an_incomplete_payload(tmp_path: Path, monkeypa
 
 
 def test_office_resolution_requires_explicit_download(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    from deepseek_harness_runtime._resources import office_launch_args
+    from nexcorecode_harness_runtime._resources import office_launch_args
 
     executable = tmp_path / "deepseek-harness-sdk-runtime-linux-x64"
     _resource_sidecars(executable)
@@ -425,7 +425,7 @@ def test_office_resolution_requires_explicit_download(tmp_path: Path, monkeypatc
 
 @pytest.mark.parametrize("invalid", ["target", "identity", "office", "pnpm"])
 def test_download_manifest_rejects_invalid_wheel_resources(tmp_path: Path, invalid: str) -> None:
-    from deepseek_harness_runtime._resources import validate_downloads
+    from nexcorecode_harness_runtime._resources import validate_downloads
 
     _resource_sidecars(tmp_path / "deepseek-harness-sdk-runtime-linux-x64")
     root = tmp_path / "linux-x64"

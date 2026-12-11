@@ -23,9 +23,9 @@ from typing import Callable, Iterator, TypeVar
 import pytest
 from pydantic import BaseModel
 
-from deepseek_harness.models import CommandExecution
-from deepseek_harness import DeepSeekHarness, Notification, RunResult, Session
-from deepseek_harness.client import UserQuestionHandler
+from nexcorecode_harness.models import CommandExecution
+from nexcorecode_harness import DeepSeekHarness, Notification, RunResult, Session
+from nexcorecode_harness.client import UserQuestionHandler
 
 
 _WAIT_SECONDS = 30

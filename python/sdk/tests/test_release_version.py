@@ -31,10 +31,10 @@ def test_wheel_verification_uses_distribution_metadata_not_nested_libraries(tmp_
     with zipfile.ZipFile(wheel, "w") as archive:
         archive.writestr("nested/library.dist-info/WHEEL", "Tag: cp312-cp312-linux_x86_64\n")
         archive.writestr("nested/library.dist-info/METADATA", "Name: library\nVersion: 0.0.1\n")
-        archive.writestr("deepseek_harness_sdk-1.2.3.dist-info/WHEEL", "Tag: py3-none-any\n")
-        archive.writestr("deepseek_harness_sdk-1.2.3.dist-info/METADATA",
-                         "Name: deepseek-harness-sdk\nVersion: 1.2.3\nLicense-Expression: MIT\n"
-                         "License-File: LICENSE\nRequires-Dist: deepseek-harness-runtime-bin==1.2.3\n")
+        archive.writestr("nexcorecode_harness_sdk-1.2.3.dist-info/WHEEL", "Tag: py3-none-any\n")
+        archive.writestr("nexcorecode_harness_sdk-1.2.3.dist-info/METADATA",
+                         "Name: nexcorecode-harness-sdk\nVersion: 1.2.3\nLicense-Expression: MIT\n"
+                         "License-File: LICENSE\nRequires-Dist: nexcorecode-harness-runtime-bin==1.2.3\n")
     build_python_release.verify_wheel(wheel, "sdk", "1.2.3", None)
 
 
@@ -99,18 +99,18 @@ def test_stage_sdk_keeps_distribution_module_and_runtime_pin_distinct(tmp_path: 
     build_python_release.stage_sdk(destination, "1.2.3")
 
     pyproject = (destination / "pyproject.toml").read_text()
-    assert 'name = "deepseek-harness-sdk"' in pyproject
+    assert 'name = "nexcorecode-harness-sdk"' in pyproject
     assert 'version = "1.2.3"' in pyproject
     assert 'license = "MIT"' in pyproject
-    assert '"deepseek-harness-runtime-bin==1.2.3"' in pyproject
+    assert '"nexcorecode-harness-runtime-bin==1.2.3"' in pyproject
     assert 'license-files = ["LICENSE"]' in pyproject
     assert (destination / "LICENSE").read_bytes() == (ROOT / "LICENSE").read_bytes()
-    assert (destination / "src" / "deepseek_harness" / "__init__.py").is_file()
+    assert (destination / "src" / "nexcorecode_harness" / "__init__.py").is_file()
 
 
 def test_copy_package_omits_generated_carriers_before_staging_one_target(tmp_path: Path) -> None:
     source = tmp_path / "source"
-    module = source / "src/deepseek_harness_runtime"
+    module = source / "src/nexcorecode_harness_runtime"
     for path in ("runtime/macos-arm64/primary-runtime/runtime.json", "runtime/node/package.json",
                  "runtime/deepseek-harness-sdk-runtime-win-x64.exe", "__init__.py", "_resources.py"):
         file = module / path
@@ -118,7 +118,7 @@ def test_copy_package_omits_generated_carriers_before_staging_one_target(tmp_pat
         file.touch()
     destination = tmp_path / "staged"
     build_python_release.copy_package(source, destination)
-    assert sorted(path.name for path in (destination / "src/deepseek_harness_runtime").iterdir()) == ["__init__.py", "_resources.py"]
+    assert sorted(path.name for path in (destination / "src/nexcorecode_harness_runtime").iterdir()) == ["__init__.py", "_resources.py"]
 
 
 @pytest.mark.parametrize(
@@ -157,7 +157,7 @@ def test_stage_runtime_copies_platform_payload(
 
     build_python_release.stage_runtime(destination, "1.2.3", executable, executable.name)
 
-    runtime_dir = destination / "src" / "deepseek_harness_runtime" / "runtime"
+    runtime_dir = destination / "src" / "nexcorecode_harness_runtime" / "runtime"
     assert {
         path.name: path.read_bytes()
         for path in runtime_dir.glob("deepseek-harness-sdk-runtime-*")
@@ -168,7 +168,7 @@ def test_stage_runtime_copies_platform_payload(
     pyproject = (destination / "pyproject.toml").read_text()
     assert 'license = "MIT"' in pyproject
     assert 'license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]' in pyproject
-    assert 'dsh = "deepseek_harness_runtime:main"' in pyproject
+    assert 'dsh = "nexcorecode_harness_runtime:main"' in pyproject
     assert (destination / "platforms.json").read_bytes() == (
         ROOT / "python" / "sdk-runtime" / "platforms.json"
     ).read_bytes()

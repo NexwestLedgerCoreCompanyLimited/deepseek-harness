@@ -9,8 +9,8 @@ import os
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeoutError
 
-from deepseek_harness import DeepSeekHarness, Notification
-from deepseek_harness.api import final_response
+from nexcorecode_harness import DeepSeekHarness, Notification
+from nexcorecode_harness.api import final_response
 
 
 def display(notification: Notification) -> dict | None:

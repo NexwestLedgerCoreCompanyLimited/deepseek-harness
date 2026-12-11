@@ -1,4 +1,4 @@
-"""Locate and execute the bundled dsh CLI shipped with the Python SDK runtime.
+"""Locate and execute the bundled nexcore CLI (legacy name ``dsh``) shipped with the Python SDK runtime.
 
 Two runtime carriers coexist under ``runtime/``, both injected by the repo's
 ``scripts/build-exe-for-python-sdk.ts`` build (neither is checked into git):
@@ -14,9 +14,9 @@ Two runtime carriers coexist under ``runtime/``, both injected by the repo's
   system Node >= 24.9. It is the current checkout's source build, never
   selected automatically, and excluded from wheel/sdist distributions.
 
-Both carriers execute the same dsh command grammar. The Python SDK selects the
-``sdk`` profile and requires an explicit Harness home; the installed ``dsh``
-console command requires ``NEXCORE_HOME`` (or the legacy ``DSH_HOME``) for the same reason.
+Both carriers execute the same nexcore command grammar. The Python SDK selects the
+``sdk`` profile and requires an explicit Harness home; the installed ``nexcore``
+(or legacy ``dsh``) console command requires ``NEXCORE_HOME`` (or the legacy ``DSH_HOME``) for the same reason.
 """
 
 from __future__ import annotations
@@ -39,7 +39,7 @@ _ARCH_TAGS = {"x86_64": "x64", "amd64": "x64", "arm64": "arm64", "aarch64": "arm
 
 _EXE_ACQUISITION_HINT = (
     "Two ways to get the executable: run `scripts/build-exe-for-python-sdk.ts` (via tsx) in a "
-    "deepseek-harness checkout, or install the matching `deepseek-harness-runtime-bin` platform "
+    "deepseek-harness checkout, or install the matching `nexcorecode-harness-runtime-bin` platform "
     "wheel retained by the `build-exe-for-python-sdk` CI workflow. For local development "
     "against a repo source build, explicitly select the dev-only node carrier with "
     f"{RUNTIME_MODE_ENV_VAR}=node (or resolve_bundled_launch_args('node'))."
@@ -51,7 +51,7 @@ def bundled_package_dir() -> Path:
     root = Path(__file__).resolve().parent
     metadata = root / PACKAGE_METADATA_FILENAME
     if not metadata.is_file():
-        raise FileNotFoundError(f"deepseek-harness-runtime-bin is missing {metadata}")
+        raise FileNotFoundError(f"nexcorecode-harness-runtime-bin is missing {metadata}")
     return root
 
 
@@ -71,7 +71,7 @@ def bundled_runtime_path() -> Path:
     path = bundled_package_dir() / "runtime" / f"deepseek-harness-sdk-runtime-{tag}{extension}"
     if not path.is_file():
         raise FileNotFoundError(
-            f"deepseek-harness-runtime-bin is missing the runtime executable at {path}. "
+            f"nexcorecode-harness-runtime-bin is missing the runtime executable at {path}. "
             + _EXE_ACQUISITION_HINT
         )
     ripgrep = (
@@ -81,14 +81,14 @@ def bundled_runtime_path() -> Path:
     )
     if not ripgrep.is_file():
         raise FileNotFoundError(
-            f"deepseek-harness-runtime-bin is missing the ripgrep sidecar at {ripgrep}. "
+            f"nexcorecode-harness-runtime-bin is missing the ripgrep sidecar at {ripgrep}. "
             + _EXE_ACQUISITION_HINT
         )
     if tag.startswith("macos-"):
         helper = Path(f"{path}-spawn-helper")
         if not helper.is_file():
             raise FileNotFoundError(
-                f"deepseek-harness-runtime-bin is missing the node-pty spawn helper at {helper}. "
+                f"nexcorecode-harness-runtime-bin is missing the node-pty spawn helper at {helper}. "
                 + _EXE_ACQUISITION_HINT
             )
     validate_downloads(path.with_name(tag), tag)
@@ -197,7 +197,7 @@ def main() -> None:
     """Launch the CLI with an explicit home; wait on Windows, replace the process on POSIX."""
     if not (os.environ.get("NEXCORE_HOME", "").strip() or os.environ.get("DSH_HOME", "").strip()):
         print(
-            "dsh: the Python runtime command requires an explicit NEXCORE_HOME (or the legacy DSH_HOME); "
+            "nexcore: the Python runtime command requires an explicit NEXCORE_HOME (or the legacy DSH_HOME); "
             "it never uses ~/.nexcore or ~/.dsh implicitly",
             file=sys.stderr,
         )
