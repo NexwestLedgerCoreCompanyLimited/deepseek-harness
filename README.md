@@ -66,6 +66,6 @@ NexCoreCode Harness is built on DeepSeek Harness. To cite the upstream project:
 
 ## License
 
-NexCoreCode Harness holds code under more than one license. Files that came from DeepSeek Harness stay under the [MIT license](LICENSE), and new NexCoreCode code is licensed under the [Sustainable Use License 1.0](licenses/SUL-1.0.md). [LICENSING.md](LICENSING.md) says which license covers which file.
+NexCoreCode Harness holds code under more than one license. Files that came from DeepSeek Harness stay under the [MIT license](LICENSE), and new NexCoreCode code is licensed under the [NexCoreCode License 1.0](licenses/NexCoreCode-1.0.md), which allows use and modification in your own work but not selling it or launching a competing product. [LICENSING.md](LICENSING.md) says which license covers which file, and the [trademark policy](TRADEMARKS.md) covers the NexCoreCode name and logo.
 
 Third-party dependencies and their licenses are disclosed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
