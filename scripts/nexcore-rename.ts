@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: SUL-1.0
+// SPDX-License-Identifier: LicenseRef-NexCoreCode-1.0
 /**
  * Rename the DeepSeek Harness npm scope to the NexCoreCode scope in tracked text files, and the
  * `dsh` command to `nexcore` where Markdown code shows it.
@@ -85,6 +85,7 @@ const SKIPPED_PATHS: readonly RegExp[] = [
   /^LICENSE$/u,
   /^LICENSING\.md$/u,
   /^licenses\//u,
+  /^TRADEMARKS\.md$/u,
   /^plans\//u,
   /^\.agents\/notes\/archived\//u,
   /^docs\/persistence-changes\//u,

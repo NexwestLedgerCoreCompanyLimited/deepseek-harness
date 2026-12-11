@@ -32,7 +32,7 @@ Goals:
 - **G1 Parity where it matters.** Match the Claude app and Claude Code on the capabilities developers and small teams use daily (section 8).
 - **G2 One plugin unit.** The NexCore Pack bundles engine, skills, tools, hooks, MCP servers, agents, UI and artifact types, and runs with any supported model (section 9).
 - **G3 Artifacts.** Typed, versioned, sandboxed, shareable outputs built from Packs (section 10).
-- **G4 Open-core revenue.** A free core whose new NexCoreCode code is source-available under `SUL-1.0` while the code built on DeepSeek Harness stays MIT; paid Packs, hosted services and enterprise features (section 12).
+- **G4 Open-core revenue.** A free core whose new NexCoreCode code is source-available under the NexCoreCode License 1.0 while the code built on DeepSeek Harness stays MIT; paid Packs, hosted services and enterprise features (section 12).
 - **G5 Safe rebrand.** A full rename with no broken users and no Session format change; upstream merges stay possible through a repeatable codemod (section 13).
 
 Non-goals:
@@ -175,7 +175,7 @@ Gaps before it becomes a NexCoreCode artifact type:
 3. No exporters (HTML, React and Tailwind, PNG, PDF, PPTX).
 4. Its own HTTP adapters duplicate the harness provider layer; inside the harness the engine should call models through `llm-pi-ai`, keeping its adapters only for standalone MCP use.
 5. Evals depend on one gateway key; providers should be pluggable and results recorded per model.
-6. No license, which blocks both selling it and accepting contributions. The owner's licensing policy (section 12) applies: `SUL-1.0` for its code, or commercial terms if it ships only inside the paid Design Pack.
+6. No license, which blocks both selling it and accepting contributions. The owner's licensing policy (section 12) applies: the NexCoreCode License for its code, or commercial terms if it ships only inside the paid Design Pack.
 7. No harness bridge: a Cordis plugin that registers its tools, skill and renderer.
 
 Recommended role: the engine of the paid Design Pack and the reference implementation of the Artifact Type SDK. Add a type manifest, a renderer package and a harness bridge package; keep the MCP server for use from other agents.
@@ -184,7 +184,7 @@ Recommended role: the engine of the paid Design Pack and the reference implement
 
 Of the 50 capabilities, the harness has 15, has 23 in partial or experimental form, lacks 8, and needs 4 checked in Phase 0. Most of the gap is packaging, artifacts and hosted services, not agent mechanics.
 
-Legend. Today: ✓ present, ◐ partial or experimental, ✗ missing, ? verify in Phase 0. Tier: Core (free; MIT or `SUL-1.0`, see section 12), Pro (paid Pack), Cloud (hosted service), Ent (enterprise). Phase: section 14.
+Legend. Today: ✓ present, ◐ partial or experimental, ✗ missing, ? verify in Phase 0. Tier: Core (free; MIT or the NexCoreCode License, see section 12), Pro (paid Pack), Cloud (hosted service), Ent (enterprise). Phase: section 14.
 
 | # | Capability (Claude reference) | Today | NexCoreCode target | Tier | Phase |
 |---|---|---|---|---|---|
@@ -392,7 +392,7 @@ NexCoreCode offer (hypotheses to validate):
 
 | Layer | Contents | License | Price hypothesis |
 |---|---|---|---|
-| Core | Harness, CLI, Web, Desktop, SDKs, base Packs (files, shell, web, MCP, LSP, subagents, workflows, skills), Pack SDK, marketplace client, Doc and Page artifacts, any provider with the user's keys | MIT for code built on DeepSeek Harness and for the Pack SDK, schema and index; `SUL-1.0` for new NexCoreCode code | Free |
+| Core | Harness, CLI, Web, Desktop, SDKs, base Packs (files, shell, web, MCP, LSP, subagents, workflows, skills), Pack SDK, marketplace client, Doc and Page artifacts, any provider with the user's keys | MIT for code built on DeepSeek Harness; the NexCoreCode License for new NexCoreCode code, including the Pack SDK, schema and index | Free |
 | Pro Packs | Design studio (Engine-Artifacts), Slides and Docs studio, Data dashboards, Ship (review, CI fixes, approvals), Team orchestrator, and a Thai business Pack to validate (e-Tax invoice formats, PromptPay QR, Thai document templates, PDPA checks) | Commercial (see licensing) | $5–8 per Pack per month, or a bundle at $12–15 per month ($120–144 per year) |
 | Cloud | Sync (end-to-end encrypted), Publish (artifacts with custom domains), Rooms (realtime collaboration), Gateway (one key, many models), cloud runners | Service | Sync $4–5 per month; Publish $8–10 per site per month; Gateway at cost plus a fee; runners by usage |
 | Marketplace | Third-party paid Packs | Publisher's choice | 15% commission |
@@ -402,13 +402,13 @@ Illustrative path to $1M ARR: 4,000 Pro subscribers × $10 × 12 = $480k; 2,000 
 
 Licensing:
 
-- Owner policy: everything NexCoreCode builds, adds or redesigns may be used and modified, but not sold or offered as a competing commercial product. New NexCoreCode code uses the Sustainable Use License 1.0 (`SUL-1.0`), which allows use and modification for internal business purposes and for non-commercial or personal use, and allows free non-commercial redistribution. [LICENSING.md](../LICENSING.md) defines which files it covers: an SPDX header, a package license field, or a listed directory.
-- The code built on DeepSeek Harness stays MIT with DeepSeek's copyright notice, including NexCoreCode's later changes to those files. MIT cannot be withdrawn, so anyone can still build a competitor from that code here or upstream. The restriction protects only new NexCoreCode code, so new and redesigned features go into new `SUL-1.0` files or packages, which matches the repository rule that new behavior goes into plugins.
-- `SUL-1.0` limits commercial use, so it is not an OSI open source license; describe NexCoreCode code as source-available.
-- The Pack SDK, manifest schema and index format use MIT so third parties can build and sell Packs.
+- Owner policy: everything NexCoreCode builds, adds or redesigns may be used and modified, but not sold or offered as a competing commercial product. New NexCoreCode code uses the NexCoreCode License 1.0 (`LicenseRef-NexCoreCode-1.0`), the owner's own license: it allows use and modification for internal business purposes and for non-commercial or personal use, and selling what users make with it; it forbids selling the code, making money from it as a product or service, launching a competing product from it (free or paid, renamed or not), and giving modified copies outside the user's company. The [trademark policy](../TRADEMARKS.md) covers the NexCoreCode name and logo. [LICENSING.md](../LICENSING.md) defines which files it covers: an SPDX header, a package license field, or a listed directory.
+- The code built on DeepSeek Harness stays MIT with DeepSeek's copyright notice, including NexCoreCode's later changes to those files. MIT cannot be withdrawn, so anyone can still build a competitor from that code here or upstream. The restriction protects only new NexCoreCode code, so new and redesigned features go into new NexCoreCode-licensed files or packages, which matches the repository rule that new behavior goes into plugins.
+- The NexCoreCode License limits commercial use, so it is not an OSI open source license; describe NexCoreCode code as source-available.
+- The Pack SDK, manifest schema and index format are NexCoreCode code; the NexCoreCode License lets third parties write and sell their own Packs that follow those formats and include the published interface definitions they need.
 - Paid Packs and server code use commercial terms (a proprietary EULA).
-- Alternatives considered for the source-available code: FSL-1.1 (non-compete for two years, then MIT or Apache-2.0); PolyForm Shield 1.0.0 (permanent non-compete, but it allows selling products that do not compete); PolyForm Noncommercial 1.0.0 (forbids all commercial use, including use inside a business); Elastic License 2.0 (forbids only offering the software as a managed service); BSL 1.1 (a custom use grant with a change date). `SUL-1.0` is the closest match to the owner's policy, and the owner confirmed it.
-- Outside contributions to `SUL-1.0` files need a contributor license agreement. Get legal review of the license, the licensor's legal name and the agreement before launch.
+- Alternatives considered for the source-available code: FSL-1.1 (non-compete for two years, then MIT or Apache-2.0); PolyForm Shield 1.0.0 (permanent non-compete, but it allows selling products that do not compete); PolyForm Noncommercial 1.0.0 (forbids all commercial use, including use inside a business); Elastic License 2.0 (forbids only offering the software as a managed service); BSL 1.1 (a custom use grant with a change date). `SUL-1.0` was adopted first; on 2026-12-11 the owner replaced it with the NexCoreCode License 1.0 because `SUL-1.0` still allowed free competing redistribution and renamed forks.
+- Outside contributions to NexCoreCode files need a contributor license agreement, which is not yet written.
 - Entitlements: a signed license file verified offline and refreshed online, with a grace period; a missing entitlement fails loudly with an actionable message; core features are never gated.
 - Payments, **decision needed**: a merchant of record for global VAT and GST (Paddle, Lemon Squeezy or Stripe with tax handling); confirm support for a Thailand-registered seller and Thai VAT.
 
@@ -471,7 +471,7 @@ Metrics: GitHub stars and contributors; weekly active installs (opt-in); Pack ev
 | The full rename makes upstream merges expensive | Apply the rename codemod to each upstream release before merging; new code in new packages; small documented core patches; fixed merge cadence |
 | Trademark and copying claims | Original names and UI; no Anthropic or DeepSeek marks; clean-room implementation from public documentation only; trademark search before launch |
 | Malicious or vulnerable Packs | Signing, scanning, declared permissions, sandbox, revocation list, verified publishers |
-| Competitors fork the MIT code, or strip entitlement checks | `SUL-1.0` forbids selling NexCoreCode code, but the MIT code stays free to fork; put paid value in hosted services and continuously improved engines; fair prices; trust |
+| Competitors fork the MIT code, or strip entitlement checks | The NexCoreCode License forbids selling NexCoreCode code or competing with it, and the trademark policy keeps the name and logo; the MIT code stays free to fork; put paid value in hosted services and continuously improved engines; fair prices; trust |
 | Weaker models fail complex tool use | Phase harness, verifiers, evals and per-model compatibility badges |
 | Payments and tax for a Thai company selling worldwide | Merchant of record; accountant review |
 | Abuse of public publishing (phishing, malware) | Content rules, reporting, moderation, strict CSP, no credential forms |
@@ -482,7 +482,7 @@ Open questions for the owner:
 
 1. Rebrand scope: decided, a full rename (R1, R2 and R3).
 2. Product and command name: "NexCoreCode" with `nexcore`?
-3. License: decided, `SUL-1.0` for NexCoreCode code, which may be used and modified but not sold or offered as a competing product. Confirm the licensor's legal name.
+3. License: decided, the NexCoreCode License 1.0 for NexCoreCode code, which may be used and modified but not sold or offered as a competing product, plus the trademark policy. Confirm the licensor's legal name.
 4. First paid Pack: the Design studio from Engine-Artifacts (recommended)?
 5. First market: Thai developers and SMEs, global developers, or both?
 6. Merchant of record and the selling entity.
