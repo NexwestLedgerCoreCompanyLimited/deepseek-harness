@@ -7,29 +7,29 @@
  *
  * No API key needed — all servers are local/keyless.
  */
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
+import { executeToolFixture } from '@nexcorecode/harness-tool-testkit'
 
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
+import * as NativeToolExecutor from '@nexcorecode/harness-tool-executor-native'
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
 import { mkdtemp, rm, writeFile, readFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@nexcorecode/cordis'
 import { createMcpHandler, McpServer, type CallToolResult } from '@modelcontextprotocol/server'
 import { toNodeHandler, type NodeIncomingMessageLike } from '@modelcontextprotocol/node'
 import { z } from 'zod'
-import LocalAttachmentStore from '@deepseek-ai/dsh-attachment-local'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { type ToolCallId, LlmAdapter, LlmRuntime } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@deepseek-ai/dsh-llm'
-import { apply } from '@deepseek-ai/dsh-mcp-client/src/index.ts'
-import { probeServer } from '@deepseek-ai/dsh-mcp-client/src/probe.ts'
-import { publicToolName } from '@deepseek-ai/dsh-mcp-client/src/tools.ts'
-import { Config } from '@deepseek-ai/dsh-mcp-client'
+import LocalAttachmentStore from '@nexcorecode/harness-attachment-local'
+import SystemPrompt from '@nexcorecode/harness-system-prompt'
+import ToolRuntime from '@nexcorecode/harness-tools'
+import { brandString } from '@nexcorecode/harness-brand'
+import { type ToolCallId, LlmAdapter, LlmRuntime } from '@nexcorecode/harness-llm'
+import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk } from '@nexcorecode/harness-llm'
+import { apply } from '@nexcorecode/harness-mcp-client/src/index.ts'
+import { probeServer } from '@nexcorecode/harness-mcp-client/src/probe.ts'
+import { publicToolName } from '@nexcorecode/harness-mcp-client/src/tools.ts'
+import { Config } from '@nexcorecode/harness-mcp-client'
 
 const testToolSignal = new AbortController().signal
 

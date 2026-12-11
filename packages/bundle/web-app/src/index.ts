@@ -1,5 +1,5 @@
 /**
- * @deepseek-ai/dsh-web-app — the browser-surface bundle's runtime glue plugin
+ * @nexcorecode/harness-web-app — the browser-surface bundle's runtime glue plugin
  * plus the bundle patch (`cordis.patch.yml`, declared by the `dsh.bundle.patch`
  * manifest field). The plugin owns the browser-surface glue: it resolves
  * the built frontend dist (workspace knowledge of this bundle, never user
@@ -9,22 +9,22 @@
  * `publicUrl` replaces the published bind-address URL. Non-loopback
  * HTTP binds trigger an exposure warning. App command-line values arrive
  * through the `webStartup` service expressions in the bundle patch.
- * @module @deepseek-ai/dsh-web-app
+ * @module @nexcorecode/harness-web-app
  */
 
 import { spawn, type ChildProcess } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
-import { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { auditStartupEntries } from '@deepseek-ai/dsh-app-boot'
-import type {} from '@deepseek-ai/dsh-client-connection'
-import * as FrontendStatic from '@deepseek-ai/dsh-host-frontend-static'
-import { bindUrlHost, isLoopbackHost, type WebEntryUrl } from '@deepseek-ai/dsh-host-webserver'
-import { launchedThroughSsh, launchEnvironmentOf } from '@deepseek-ai/dsh-launch-environment'
-import { scrubbedParentEnv } from '@deepseek-ai/dsh-subprocess'
-import type {} from '@deepseek-ai/cordis-plugin-loader'
-import type {} from '@deepseek-ai/dsh-shell-env'
+import { Context } from '@nexcorecode/cordis'
+import z from '@nexcorecode/schemastery'
+import { auditStartupEntries } from '@nexcorecode/harness-app-boot'
+import type {} from '@nexcorecode/harness-client-connection'
+import * as FrontendStatic from '@nexcorecode/harness-host-frontend-static'
+import { bindUrlHost, isLoopbackHost, type WebEntryUrl } from '@nexcorecode/harness-host-webserver'
+import { launchedThroughSsh, launchEnvironmentOf } from '@nexcorecode/harness-launch-environment'
+import { scrubbedParentEnv } from '@nexcorecode/harness-subprocess'
+import type {} from '@nexcorecode/cordis-plugin-loader'
+import type {} from '@nexcorecode/harness-shell-env'
 import { parsePublicUrl } from './public-url.ts'
 
 /** The Web GUI this process serves, provided by the `web-runtime` row. */
@@ -36,7 +36,7 @@ export interface WebApp {
   getAdvertisedUrl(): string
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@nexcorecode/cordis' {
   interface Context {
     /** The Web GUI this process serves; absent when no Web runtime is mounted. */
     webApp: WebApp
@@ -123,10 +123,10 @@ try {
 function resolveDistIndex(): string {
   const require = createRequire(import.meta.url)
   try {
-    return join(dirname(require.resolve('@deepseek-ai/dsh-web-frontend/package.json')), 'dist', 'index.html')
+    return join(dirname(require.resolve('@nexcorecode/harness-web-frontend/package.json')), 'dist', 'index.html')
   } catch {
     /* v8 ignore next 2 -- reachable only when the frontend package is absent from the checkout */
-    throw new Error('web-app: @deepseek-ai/dsh-web-frontend is not resolvable from this composition')
+    throw new Error('web-app: @nexcorecode/harness-web-frontend is not resolvable from this composition')
   }
 }
 
@@ -205,7 +205,7 @@ export function apply(ctx: Context, config: Config): void {
     )
   }
   if (ctx.webServer.protocol === 'http:' && !isLoopbackHost(boundHost)) {
-    console.warn(`dsh web: listening on ${boundHost} over plain HTTP; restrict this port to a trusted proxy or network`)
+    console.warn(`nexcore web: listening on ${boundHost} over plain HTTP; restrict this port to a trusted proxy or network`)
   }
   // The bind URL belongs to this host. Under SSH, the operator reaches it
   // through a local forwarding address that this process cannot derive.
@@ -242,11 +242,11 @@ export function apply(ctx: Context, config: Config): void {
       }
       const entry = entries.find(entry => entry.open)
       if (handoffBrowser && entry !== undefined) {
-        console.log('dsh web: opening the default browser; pass --no-open to disable')
+        console.log('nexcore web: opening the default browser; pass --no-open to disable')
         opening = internals.openBrowser(entry.url, lifetime.signal).catch((error: unknown) => {
           if (lifetime.signal.aborted) return
           const reason = (error instanceof Error ? error.message : String(error)).replaceAll(entry.url, '[login URL]')
-          console.error(`web-app: could not open the default browser because ${reason}; use the dsh web URL printed at startup`)
+          console.error(`web-app: could not open the default browser because ${reason}; use the nexcore web URL printed at startup`)
         })
       }
     }
@@ -255,7 +255,7 @@ export function apply(ctx: Context, config: Config): void {
     else {
       void settled.then(async () => {
         if (lifetime.signal.aborted) return
-        await auditStartupEntries(ctx[Context.root], 'dsh web', () => {})
+        await auditStartupEntries(ctx[Context.root], 'nexcore web', () => {})
         announceReady()
       }).catch(() => {
         // The Loader/startup audit owns failure diagnostics; failed startup remains unpublished.

@@ -1,9 +1,9 @@
 /**
  * Lossless-JSON snapshots shared by the host and the source bootstrap closure.
- * @module @deepseek-ai/dsh-ptc-runtime-node/json-wire
+ * @module @nexcorecode/harness-ptc-runtime-node/json-wire
  */
 
-import type { PtcJsonValue } from '@deepseek-ai/dsh-ptc-runtime'
+import type { PtcJsonValue } from '@nexcorecode/harness-ptc-runtime'
 
 /* jscpd:ignore-start -- the source bootstrap mirrors session JSON helpers without workspace runtime imports */
 type IntrinsicCallable = (this: unknown, ...args: unknown[]) => unknown

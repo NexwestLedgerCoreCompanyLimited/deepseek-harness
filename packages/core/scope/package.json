@@ -1,6 +1,6 @@
 {
-  "name": "@deepseek-ai/dsh-scope",
-  "description": "Scoped-context registration primitive (scope tags, scope-filtered event dispatch) for the DeepSeek Harness",
+  "name": "@nexcorecode/harness-scope",
+  "description": "Scoped-context registration primitive (scope tags, scope-filtered event dispatch) for the NexCoreCode Harness",
   "version": "0.2.2-rc.5",
   "publishConfig": {
     "access": "public"
@@ -30,9 +30,9 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/cordis": "workspace:~"
   }
 }

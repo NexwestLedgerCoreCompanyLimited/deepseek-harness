@@ -2,11 +2,11 @@
  * The page's one subscription to the registered accounts, and what only this browser knows about them: the operations
  * it started, whose authorization pages open here, and the notice to show.
  */
-import type { Context } from '@deepseek-ai/cordis'
-import type { RemoteStream } from '@deepseek-ai/dsh-api-gateway/client'
-import type { ClientRemote } from '@deepseek-ai/dsh-api-remotes/client'
-import { createSnapshotStore, type SnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { LocalizedText } from '@deepseek-ai/dsh-package-manifest'
+import type { Context } from '@nexcorecode/cordis'
+import type { RemoteStream } from '@nexcorecode/harness-api-gateway/client'
+import type { ClientRemote } from '@nexcorecode/harness-api-remotes/client'
+import { createSnapshotStore, type SnapshotStore } from '@nexcorecode/harness-client-store'
+import type { LocalizedText } from '@nexcorecode/harness-package-manifest'
 import type { ConnectorAccountEntry, ConnectorAccountsView, ConnectorOperationId } from '../types.ts'
 import type { ConnectorAccountNotice, ConnectorAccountsState } from './types.ts'
 

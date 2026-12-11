@@ -3,7 +3,7 @@ description: "Shared Host service of optional action cards: cards read from acti
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-action-cards
+# @nexcorecode/harness-action-cards
 
 English | [中文](README.zh.md)
 

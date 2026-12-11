@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import SessionStore, { type SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session, SessionSeq as SessionSeqType } from '@deepseek-ai/dsh-session'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import SessionTitleService from '@deepseek-ai/dsh-session-title'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@nexcorecode/cordis'
+import { createUserMessage } from '@nexcorecode/harness-llm'
+import SessionStore, { type SessionId, SessionLogOffset, SessionSeq } from '@nexcorecode/harness-session'
+import type { Session, SessionSeq as SessionSeqType } from '@nexcorecode/harness-session'
+import AgentRegistry from '@nexcorecode/harness-agent'
+import SessionProjectionRegistry from '@nexcorecode/harness-session-projection'
+import SessionTitleService from '@nexcorecode/harness-session-title'
+import { brandString } from '@nexcorecode/harness-brand'
 
 const CONFIG = { fallbackMaxWords: 8, fallbackMaxBytes: 64, maxTitleBytes: 256 }
 

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-computer-use",
+  "name": "@nexcorecode/harness-computer-use",
   "description": "Exclusive named computer-use provider registration",
   "version": "0.2.2-rc.5",
   "publishConfig": {
@@ -37,10 +37,10 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*"
+    "@nexcorecode/cordis": "workspace:~",
+    "@nexcorecode/harness-brand": "workspace:*"
   }
 }

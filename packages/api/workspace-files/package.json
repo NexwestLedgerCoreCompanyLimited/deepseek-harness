@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-api-workspace-files",
+  "name": "@nexcorecode/harness-api-workspace-files",
   "description": "Workspace file service and Client resource provider: bounded reads, directory listing, and live metadata over the workspaceFiles Remote namespace",
   "version": "0.2.2-rc.5",
   "publishConfig": {
@@ -41,8 +41,8 @@
   "dsh": {
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-api-gateway",
-        "@deepseek-ai/dsh-client-resources"
+        "@nexcorecode/harness-api-gateway",
+        "@nexcorecode/harness-client-resources"
       ],
       "platform": "web"
     }
@@ -53,33 +53,33 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@deepseek-ai/dsh-deque": "workspace:*",
-    "@deepseek-ai/dsh-typert-protocol": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@nexcorecode/harness-deque": "workspace:*",
+    "@nexcorecode/harness-typert-protocol": "workspace:*",
+    "@nexcorecode/schemastery": "workspace:~",
     "zod": "4.6.6",
-    "@deepseek-ai/dsh-util-ripgrep": "workspace:*"
+    "@nexcorecode/harness-util-ripgrep": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-api-gateway": "workspace:*",
-    "@deepseek-ai/dsh-api-remote-access": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-client-resources": "workspace:*",
-    "@deepseek-ai/dsh-client-ui-slots": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-remote-mock": "workspace:*",
-    "@deepseek-ai/dsh-sandbox-policy": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-persistence": "workspace:*",
-    "@deepseek-ai/dsh-session-projection-cache": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*",
-    "@deepseek-ai/dsh-subprocess-local": "workspace:*",
-    "@deepseek-ai/dsh-util-workspace-path": "workspace:*",
-    "@deepseek-ai/dsh-working-directory": "workspace:*"
+    "@nexcorecode/harness-brand": "workspace:*",
+    "@nexcorecode/cordis": "workspace:~",
+    "@nexcorecode/harness-api-gateway": "workspace:*",
+    "@nexcorecode/harness-api-remote-access": "workspace:*",
+    "@nexcorecode/harness-client-connection": "workspace:*",
+    "@nexcorecode/harness-client-resources": "workspace:*",
+    "@nexcorecode/harness-client-ui-slots": "workspace:*",
+    "@nexcorecode/harness-fs": "workspace:*",
+    "@nexcorecode/harness-remote-mock": "workspace:*",
+    "@nexcorecode/harness-sandbox-policy": "workspace:*",
+    "@nexcorecode/harness-session": "workspace:*",
+    "@nexcorecode/harness-session-persistence": "workspace:*",
+    "@nexcorecode/harness-session-projection-cache": "workspace:*",
+    "@nexcorecode/harness-subprocess": "workspace:*",
+    "@nexcorecode/harness-subprocess-local": "workspace:*",
+    "@nexcorecode/harness-util-workspace-path": "workspace:*",
+    "@nexcorecode/harness-working-directory": "workspace:*"
   },
   "files": [
     "locale/*.json",

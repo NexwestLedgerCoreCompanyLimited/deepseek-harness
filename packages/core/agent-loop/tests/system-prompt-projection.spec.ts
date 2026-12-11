@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createSystemMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
-import SessionStore, { type SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session, SurfaceIntent } from '@deepseek-ai/dsh-session'
+import { Context } from '@nexcorecode/cordis'
+import { createSystemMessage, createUserMessage } from '@nexcorecode/harness-llm'
+import SessionStore, { type SessionId, SessionSeq } from '@nexcorecode/harness-session'
+import type { Session, SurfaceIntent } from '@nexcorecode/harness-session'
 import { SystemPromptProjection } from '../src/runtime-context.ts'
 import type { SystemPromptCommit, SystemPromptDecisionInput } from '../src/runtime-context.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@nexcorecode/harness-brand'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@nexcorecode/harness-llm' {
   interface MessageSourceMap {
-    'test-compaction': { kind: 'test-compaction' } & import('@deepseek-ai/dsh-llm').ContextFormed
+    'test-compaction': { kind: 'test-compaction' } & import('@nexcorecode/harness-llm').ContextFormed
   }
 }
 

@@ -1,20 +1,20 @@
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
+import * as NativeToolExecutor from '@nexcorecode/harness-tool-executor-native'
+import { createUserMessage } from '@nexcorecode/harness-llm'
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry, { type Agent } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import type { MessageSource } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import SessionStore, { type SessionId } from '@deepseek-ai/dsh-session'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
+import { Context } from '@nexcorecode/cordis'
+import AgentRegistry, { type Agent } from '@nexcorecode/harness-agent'
+import AgentLoop from '@nexcorecode/harness-agent-loop'
+import SessionProjectionRegistry from '@nexcorecode/harness-session-projection'
+import LlmRuntime from '@nexcorecode/harness-llm'
+import type { MessageSource } from '@nexcorecode/harness-llm'
+import type { ContextFormed } from '@nexcorecode/harness-llm'
+import SessionStore, { type SessionId } from '@nexcorecode/harness-session'
+import SystemPrompt from '@nexcorecode/harness-system-prompt'
+import ToolRuntime from '@nexcorecode/harness-tools'
 import { MockAdapter, textResponse } from './mock-adapter.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@nexcorecode/harness-brand'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@nexcorecode/harness-llm' {
   interface MessageSourceMap {
     'p': { kind: 'p' } & ContextFormed
     'test': { kind: 'test' } & ContextFormed

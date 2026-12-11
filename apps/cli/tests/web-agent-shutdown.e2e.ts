@@ -6,7 +6,7 @@ import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
 import { execa } from 'execa'
 import { expect, it } from 'vitest'
-import { resolveExampleLaunch } from '@deepseek-ai/dsh-loader-smoke'
+import { resolveExampleLaunch } from '@nexcorecode/harness-loader-smoke'
 
 it.each([
   { state: 'idle', cancelFirst: false },
@@ -59,7 +59,7 @@ it.each([
       expect(result.timedOut, result.stderr).toBe(false)
       expect(result.signal, result.stderr).toBeUndefined()
       expect(result.exitCode, result.stderr).toBe(0)
-      expect(result.stderr).not.toMatch(/dsh: fatal|projection registration is not active/u)
+      expect(result.stderr).not.toMatch(/nexcore: fatal|projection registration is not active/u)
       const evidence: unknown = JSON.parse(await readFile(resultPath, 'utf8'))
       expect(evidence).toMatchObject({
         abortHandled: 1,

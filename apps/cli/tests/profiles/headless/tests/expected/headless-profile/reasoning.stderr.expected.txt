@@ -1,2 +1,2 @@
-dsh: reasoning:
+nexcore: reasoning:
 Inspecting the task before the tool call.

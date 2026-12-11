@@ -1,11 +1,11 @@
 /** Browser-session authentication for the Host Connection carrier. */
 
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
-import type { PeerId } from '@deepseek-ai/dsh-typert-protocol'
-import { CONNECT_PATH } from '@deepseek-ai/dsh-client-connection'
+import type { PeerId } from '@nexcorecode/harness-typert-protocol'
+import { CONNECT_PATH } from '@nexcorecode/harness-client-connection'
 import type { ConnectionInteractions } from './types.ts'
-import { credentialKey } from '@deepseek-ai/dsh-credentials'
-import type { CredentialProvider, CredentialRecord } from '@deepseek-ai/dsh-credentials'
+import { credentialKey } from '@nexcorecode/harness-credentials'
+import type { CredentialProvider, CredentialRecord } from '@nexcorecode/harness-credentials'
 import type {
   ConnectionIndexRequest,
   ConnectionIndexResponse,
@@ -390,6 +390,6 @@ export class BrowserAuth {
     })
     res.end(req.method === 'HEAD'
       ? undefined
-      : 'dsh web authentication required; reopen the URL printed by dsh web.\n')
+      : 'nexcore web authentication required; reopen the URL printed by nexcore web.\n')
   }
 }

@@ -1,14 +1,14 @@
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { unsupportedModel, unsupportedInbox } from '@deepseek-ai/dsh-agent-loop-testkit'
-import SessionStore, { type SessionId } from '@deepseek-ai/dsh-session'
-import type { Session } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-workspace'
+import SessionProjectionRegistry from '@nexcorecode/harness-session-projection'
+import { Context } from '@nexcorecode/cordis'
+import AgentRegistry from '@nexcorecode/harness-agent'
+import type { Agent } from '@nexcorecode/harness-agent'
+import { unsupportedModel, unsupportedInbox } from '@nexcorecode/harness-agent-loop-testkit'
+import SessionStore, { type SessionId } from '@nexcorecode/harness-session'
+import type { Session } from '@nexcorecode/harness-session'
+import type {} from '@nexcorecode/harness-workspace'
 import { describe, expect, it } from 'vitest'
 import { ArchivedSessionGate } from '../src/archived-session-gate.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@nexcorecode/harness-brand'
 
 interface Harness {
   ctx: Context

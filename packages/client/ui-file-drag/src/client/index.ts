@@ -1,11 +1,11 @@
 /** Cordis-owned file transfers and localized feedback shared across independent entries. */
-import type { Context } from '@deepseek-ai/cordis'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import type { DesktopFileDrag } from '@deepseek-ai/dsh-util-file-drag'
-import type { FileDragActions } from '@deepseek-ai/dsh-client-ui-primitives'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
+import type { Context } from '@nexcorecode/cordis'
+import { createSnapshotStore } from '@nexcorecode/harness-client-store'
+import type { DesktopFileDrag } from '@nexcorecode/harness-util-file-drag'
+import type { FileDragActions } from '@nexcorecode/harness-client-ui-primitives'
+import type {} from '@nexcorecode/harness-client-ui-renderer/client'
+import type {} from '@nexcorecode/harness-client-ui-layout/client'
+import type {} from '@nexcorecode/harness-client-locale/client'
 import { FileDragFeedback, type FileDragFailure, type FileDragFeedbackInjected } from './feedback.tsx'
 import { FileTransfers } from './transfers.ts'
 import { en, ja, es, fr, de, ru, pt, zh } from './locales.ts'
@@ -17,7 +17,7 @@ export interface FileDragService {
   readonly read: (transfer: DataTransfer) => File | undefined
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@nexcorecode/cordis' {
   interface Context {
     /** File transfer ownership scoped to this plugin's lifetime. */
     fileDrag: FileDragService

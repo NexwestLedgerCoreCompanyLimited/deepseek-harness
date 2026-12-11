@@ -1,15 +1,15 @@
 ---
-description: "把 CLI 应用插件的入口技能注册到 Host Service `ctx.upstreamSkills`：它从厂商 GitHub 仓库固定提交的一个目录下载入口索引的上游文件，校验后发布到 DSH 缓存，再在这些文件之上列出入口技能。"
+description: "把 CLI 应用插件的入口技能注册到 Host Service `ctx.upstreamSkills`：它从厂商 GitHub 仓库固定提交的一个目录下载入口索引的上游文件，校验后发布到 NexCoreCode 缓存，再在这些文件之上列出入口技能。"
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-upstream-skills
+# @nexcorecode/harness-upstream-skills
 
 [English](README.md) | 中文
 
 ## 概述
 
-企业微信、腾讯会议等 CLI 应用插件向 `ctx.upstreamSkills` 注册，以获取厂商只在自己 GitHub 仓库里发布的子指南。插件保留自己的入口 `SKILL.md`，并按提交、总大小和摘要固定该仓库的一个目录。插件加载时，Service 下载这个提交的归档，校验保留的文件，把它们发布到 DSH 缓存，并列出入口技能，把发布目录作为它的基础目录。仓库和插件的 npm 包里都没有这些文件的副本。Service 由基础组合包加载，在有插件注册之前不下载任何内容。
+企业微信、腾讯会议等 CLI 应用插件向 `ctx.upstreamSkills` 注册，以获取厂商只在自己 GitHub 仓库里发布的子指南。插件保留自己的入口 `SKILL.md`，并按提交、总大小和摘要固定该仓库的一个目录。插件加载时，Service 下载这个提交的归档，校验保留的文件，把它们发布到 NexCoreCode 缓存，并列出入口技能，把发布目录作为它的基础目录。仓库和插件的 npm 包里都没有这些文件的副本。Service 由基础组合包加载，在有插件注册之前不下载任何内容。
 
 ## 目录
 
@@ -37,7 +37,7 @@ CLI 应用插件的 Host 行注入 `upstreamSkills` 并调用一次 `register`�
 
 ```yaml
 - id: upstream-skills
-  name: '@deepseek-ai/dsh-upstream-skills'
+  name: '@nexcorecode/harness-upstream-skills'
 ```
 
 | 字段 | 默认值 | 含义 |
@@ -45,7 +45,7 @@ CLI 应用插件的 Host 行注入 `upstreamSkills` 并调用一次 `register`�
 | `skillsUrls` | `['https://codeload.github.com']` | 按顺序尝试的 HTTPS 归档下载前缀，不含查询串、片段或凭据；对每个已注册的插件生效 |
 | `skillsTimeoutMs` | `120000` | 一个前缀送达完整归档的时限（整数毫秒），超时后尝试下一个；对每个已注册的插件生效 |
 
-生成的[配置目录](../../../docs/config-catalog.zh.md#deepseek-aidsh-upstream-skills)是每个可接受字段的完整来源。`skillsUrls` 为空、某个前缀无法解析为这样的 URL，或 `skillsTimeoutMs` 小于 1 或大于 2147483647，都在加载时失败。
+生成的[配置目录](../../../docs/config-catalog.zh.md#nexcorecodeharness-upstream-skills)是每个可接受字段的完整来源。`skillsUrls` 为空、某个前缀无法解析为这样的 URL，或 `skillsTimeoutMs` 小于 1 或大于 2147483647，都在加载时失败。
 
 ### 注册入口技能
 
@@ -53,8 +53,8 @@ CLI 应用插件的 Host 行注入 `upstreamSkills` 并调用一次 `register`�
 
 ```ts
 import { fileURLToPath } from 'node:url'
-import type { Context } from '@deepseek-ai/cordis'
-import type { UpstreamSkillSet } from '@deepseek-ai/dsh-upstream-skills'
+import type { Context } from '@nexcorecode/cordis'
+import type { UpstreamSkillSet } from '@nexcorecode/harness-upstream-skills'
 
 const VENDOR_SKILLS: UpstreamSkillSet = {
   repository: 'vendor/vendor-cli',

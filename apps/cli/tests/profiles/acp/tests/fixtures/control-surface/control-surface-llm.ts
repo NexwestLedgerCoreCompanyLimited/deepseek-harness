@@ -1,7 +1,7 @@
 /** Keyless two-model adapter for the generic ACP control-surface conformance test. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import type { Context } from '@nexcorecode/cordis'
+import { brandString } from '@nexcorecode/harness-brand'
 import {
   type ToolCallId,
   LlmAdapter,
@@ -9,7 +9,7 @@ import {
   type GenerateOptions,
   type LlmResolvedModelInfo,
   type StreamChunk,
-} from '@deepseek-ai/dsh-llm'
+} from '@nexcorecode/harness-llm'
 
 /** Adapter whose deterministic tool turn proves model selection and MCP attachment. */
 class ControlSurfaceAdapter extends LlmAdapter {

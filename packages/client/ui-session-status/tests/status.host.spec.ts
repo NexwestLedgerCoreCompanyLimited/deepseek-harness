@@ -1,16 +1,16 @@
-import { Context } from '@deepseek-ai/cordis'
-import SessionStore, { Session, SessionId, type SessionEvent } from '@deepseek-ai/dsh-session'
-import Projections from '@deepseek-ai/dsh-session-projection'
-import RemoteAccess from '@deepseek-ai/dsh-api-remote-access'
-import Typert from '@deepseek-ai/dsh-typert-registry'
-import { Peer } from '@deepseek-ai/dsh-client-connection'
+import { Context } from '@nexcorecode/cordis'
+import SessionStore, { Session, SessionId, type SessionEvent } from '@nexcorecode/harness-session'
+import Projections from '@nexcorecode/harness-session-projection'
+import RemoteAccess from '@nexcorecode/harness-api-remote-access'
+import Typert from '@nexcorecode/harness-typert-registry'
+import { Peer } from '@nexcorecode/harness-client-connection'
 import { afterEach, expect, it, vi } from 'vitest'
-import { remoteMethods, type RemoteInvocation } from '@deepseek-ai/dsh-typert-protocol'
+import { remoteMethods, type RemoteInvocation } from '@nexcorecode/harness-typert-protocol'
 import SessionStatusService from '../src/index.ts'
 import { SessionReadFollower } from '../src/feed.ts'
 import type { SessionReadState, SessionReadFrame } from '../src/types.ts'
 
-declare module '@deepseek-ai/dsh-typert-protocol' {
+declare module '@nexcorecode/harness-typert-protocol' {
   interface PrincipalMap {
     'reading-test': { readonly kind: 'reading-test' }
   }

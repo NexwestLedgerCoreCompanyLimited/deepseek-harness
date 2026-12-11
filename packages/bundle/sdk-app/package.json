@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-sdk-app",
+  "name": "@nexcorecode/harness-sdk-app",
   "description": "The dsh SDK profile bundle: stdio JSON-RPC serving and process lifecycle over dsh-base",
   "version": "0.2.2-rc.5",
   "publishConfig": {
@@ -39,30 +39,30 @@
     }
   },
   "dependencies": {
-    "@deepseek-ai/dsh-cmdline": "workspace:*",
-    "@deepseek-ai/dsh-office-kit": "workspace:*",
-    "@deepseek-ai/dsh-sdk-jsonrpc-server": "workspace:*",
-    "@deepseek-ai/dsh-tool-office": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@nexcorecode/harness-cmdline": "workspace:*",
+    "@nexcorecode/harness-office-kit": "workspace:*",
+    "@nexcorecode/harness-sdk-jsonrpc-server": "workspace:*",
+    "@nexcorecode/harness-tool-office": "workspace:*",
+    "@nexcorecode/schemastery": "workspace:~",
     "commander": "^15.0.0",
-    "@deepseek-ai/dsh-skill-office": "workspace:*",
-    "@deepseek-ai/dsh-tool-workspace-dependencies": "workspace:*",
-    "@deepseek-ai/dsh-client-connection": "workspace:*",
-    "@deepseek-ai/dsh-client-file-upload": "workspace:*",
-    "@deepseek-ai/dsh-workspace": "workspace:*",
-    "@deepseek-ai/dsh-schedule": "workspace:*",
-    "@deepseek-ai/dsh-time-context": "workspace:*",
-    "@deepseek-ai/dsh-tool-schedule": "workspace:*",
-    "@deepseek-ai/dsh-tool-ask-user": "workspace:*",
-    "@deepseek-ai/dsh-tool-present": "workspace:*",
-    "@deepseek-ai/dsh-file-reference-local": "workspace:*",
-    "@deepseek-ai/dsh-deliverable-file-references": "workspace:*"
+    "@nexcorecode/harness-skill-office": "workspace:*",
+    "@nexcorecode/harness-tool-workspace-dependencies": "workspace:*",
+    "@nexcorecode/harness-client-connection": "workspace:*",
+    "@nexcorecode/harness-client-file-upload": "workspace:*",
+    "@nexcorecode/harness-workspace": "workspace:*",
+    "@nexcorecode/harness-schedule": "workspace:*",
+    "@nexcorecode/harness-time-context": "workspace:*",
+    "@nexcorecode/harness-tool-schedule": "workspace:*",
+    "@nexcorecode/harness-tool-ask-user": "workspace:*",
+    "@nexcorecode/harness-tool-present": "workspace:*",
+    "@nexcorecode/harness-file-reference-local": "workspace:*",
+    "@nexcorecode/harness-deliverable-file-references": "workspace:*"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/cordis-plugin-include": "workspace:~",
+    "@nexcorecode/cordis": "workspace:~"
   }
 }

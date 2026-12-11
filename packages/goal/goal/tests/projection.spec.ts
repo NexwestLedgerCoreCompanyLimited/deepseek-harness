@@ -9,21 +9,21 @@
  */
 
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry, { agentEvents } from '@deepseek-ai/dsh-agent'
-import type { Agent, AgentStatus } from '@deepseek-ai/dsh-agent'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-import SessionStore from '@deepseek-ai/dsh-session'
-import type { Session } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { GoalId } from '@deepseek-ai/dsh-goal/types'
-import GoalService, { applyGoalProjection, foldGoal, goalProjectionDefinition } from '@deepseek-ai/dsh-goal'
-import type { GoalProjection, GoalProjectionState, GoalRef } from '@deepseek-ai/dsh-goal'
-import { unsupportedModel, unsupportedInbox } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { Context } from '@nexcorecode/cordis'
+import AgentRegistry, { agentEvents } from '@nexcorecode/harness-agent'
+import type { Agent, AgentStatus } from '@nexcorecode/harness-agent'
+import { createUserMessage } from '@nexcorecode/harness-llm'
+import type { ContextFormed } from '@nexcorecode/harness-llm'
+import SessionStore from '@nexcorecode/harness-session'
+import type { Session } from '@nexcorecode/harness-session'
+import SessionProjectionRegistry from '@nexcorecode/harness-session-projection'
+import { brandString } from '@nexcorecode/harness-brand'
+import type { GoalId } from '@nexcorecode/harness-goal/types'
+import GoalService, { applyGoalProjection, foldGoal, goalProjectionDefinition } from '@nexcorecode/harness-goal'
+import type { GoalProjection, GoalProjectionState, GoalRef } from '@nexcorecode/harness-goal'
+import { unsupportedModel, unsupportedInbox } from '@nexcorecode/harness-agent-loop-testkit'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@nexcorecode/harness-llm' {
   interface MessageSourceMap {
     'test': { kind: 'test' } & ContextFormed
   }

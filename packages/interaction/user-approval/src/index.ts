@@ -1,34 +1,34 @@
 /**
  * Service Definition for the approval capability seam, covering requests, cancellation, audit, and per-session policy. Missing
  * answerers fail closed; grants apply only to the requested action.
- * @module @deepseek-ai/dsh-user-approval
+ * @module @nexcorecode/harness-user-approval
  */
 
 import { randomUUID } from 'node:crypto'
-import { Context, Service } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
+import { Context, Service } from '@nexcorecode/cordis'
+import z from '@nexcorecode/schemastery'
 import { z as zod } from 'zod'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { createUserMessage, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-declare module '@deepseek-ai/dsh-llm' {
+import type { Agent } from '@nexcorecode/harness-agent'
+import { createUserMessage, type ToolCallId } from '@nexcorecode/harness-llm'
+import type { ContextFormed } from '@nexcorecode/harness-llm'
+declare module '@nexcorecode/harness-llm' {
   interface MessageSourceMap {
     'user-approval': { kind: 'user-approval' } & ContextFormed
   }
 }
 
-import { scopeTarget } from '@deepseek-ai/dsh-scope'
-import type { Session, SessionEvent } from '@deepseek-ai/dsh-session'
-import type { ProjectionDefinition, ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import type {} from '@deepseek-ai/dsh-system-prompt'
+import { scopeTarget } from '@nexcorecode/harness-scope'
+import type { Session, SessionEvent } from '@nexcorecode/harness-session'
+import type { ProjectionDefinition, ProjectionHandle } from '@nexcorecode/harness-session-projection'
+import type {} from '@nexcorecode/harness-system-prompt'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@nexcorecode/cordis' {
   interface Context {
     approval: ApprovalService
   }
 }
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@nexcorecode/harness-session/types' {
   interface SessionEventMap {
     /**
      * The session's approval policy was switched — log-only, durable,
@@ -46,7 +46,7 @@ declare module '@deepseek-ai/dsh-session/types' {
   }
 }
 
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@nexcorecode/harness-brand'
 import type { ApprovalRequestId } from './types.ts'
 import type { ApprovalOutcome, ApprovalRequestEvent } from './types.ts'
 

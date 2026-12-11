@@ -1,6 +1,6 @@
 {
-  "name": "@deepseek-ai/dsh-session-title-first-prompt-llm",
-  "description": "First-message LLM provider plugin for DeepSeek Harness session titles",
+  "name": "@nexcorecode/harness-session-title-first-prompt-llm",
+  "description": "First-message LLM provider plugin for NexCoreCode Harness session titles",
   "version": "0.2.2-rc.5",
   "publishConfig": {
     "access": "public"
@@ -31,30 +31,30 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-title": "workspace:*",
-    "@deepseek-ai/dsh-session-title-llm": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/harness-llm": "workspace:*",
+    "@nexcorecode/harness-session": "workspace:*",
+    "@nexcorecode/harness-session-title": "workspace:*",
+    "@nexcorecode/harness-session-title-llm": "workspace:*",
+    "@nexcorecode/cordis": "workspace:~"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@nexcorecode/harness-brand": "workspace:*",
+    "@nexcorecode/harness-util-values": "workspace:*",
+    "@nexcorecode/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis-plugin-include": "workspace:~",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:~",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-llm-deepseek": "workspace:*",
-    "@deepseek-ai/dsh-llm-deepseek-api-key": "workspace:*",
-    "@deepseek-ai/dsh-llm-pi-ai": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/dsh-session-title": "workspace:*",
-    "@deepseek-ai/dsh-session-title-llm": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-session-projection": "workspace:*",
-    "@deepseek-ai/dsh-agent-loop": "workspace:*",
-    "@deepseek-ai/dsh-deepseek-auth": "workspace:*"
+    "@nexcorecode/cordis-plugin-include": "workspace:~",
+    "@nexcorecode/cordis-plugin-loader": "workspace:~",
+    "@nexcorecode/harness-llm": "workspace:*",
+    "@nexcorecode/harness-llm-deepseek": "workspace:*",
+    "@nexcorecode/harness-llm-deepseek-api-key": "workspace:*",
+    "@nexcorecode/harness-llm-pi-ai": "workspace:*",
+    "@nexcorecode/harness-session": "workspace:*",
+    "@nexcorecode/harness-session-title": "workspace:*",
+    "@nexcorecode/harness-session-title-llm": "workspace:*",
+    "@nexcorecode/cordis": "workspace:~",
+    "@nexcorecode/harness-session-projection": "workspace:*",
+    "@nexcorecode/harness-agent-loop": "workspace:*",
+    "@nexcorecode/harness-deepseek-auth": "workspace:*"
   }
 }

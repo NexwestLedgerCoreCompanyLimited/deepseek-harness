@@ -1,6 +1,6 @@
 {
-  "name": "@deepseek-ai/dsh-compaction",
-  "description": "Abstract compaction service seam (ctx.compaction) for the DeepSeek Harness",
+  "name": "@nexcorecode/harness-compaction",
+  "description": "Abstract compaction service seam (ctx.compaction) for the NexCoreCode Harness",
   "version": "0.2.2-rc.5",
   "publishConfig": {
     "access": "public"
@@ -39,16 +39,16 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-commands": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/harness-commands": "workspace:*",
+    "@nexcorecode/harness-llm": "workspace:*",
+    "@nexcorecode/harness-session": "workspace:*",
+    "@nexcorecode/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-commands": "workspace:*",
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-session": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/harness-brand": "workspace:*",
+    "@nexcorecode/harness-commands": "workspace:*",
+    "@nexcorecode/harness-llm": "workspace:*",
+    "@nexcorecode/harness-session": "workspace:*",
+    "@nexcorecode/cordis": "workspace:~"
   }
 }

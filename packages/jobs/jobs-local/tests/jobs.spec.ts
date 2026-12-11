@@ -1,21 +1,21 @@
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import SessionProjectionRegistry from '@nexcorecode/harness-session-projection'
 import { randomUUID } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, expectTypeOf, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { Session, type SessionId } from '@deepseek-ai/dsh-session'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm/types'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { bindScopeParent, createScope, scopeOf } from '@deepseek-ai/dsh-scope'
-import type { ScopeKey } from '@deepseek-ai/dsh-scope'
-import type { JobId } from '@deepseek-ai/dsh-jobs'
+import { Context } from '@nexcorecode/cordis'
+import { Session, type SessionId } from '@nexcorecode/harness-session'
+import type { ToolCallId } from '@nexcorecode/harness-llm/types'
+import { createUserMessage } from '@nexcorecode/harness-llm'
+import AgentRegistry from '@nexcorecode/harness-agent'
+import type { Agent } from '@nexcorecode/harness-agent'
+import { bindScopeParent, createScope, scopeOf } from '@nexcorecode/harness-scope'
+import type { ScopeKey } from '@nexcorecode/harness-scope'
+import type { JobId } from '@nexcorecode/harness-jobs'
 import type {
   JobErrorCode, JobEvent, JobEventFilter, JobHandle, JobHooks, JobKind, JobOutcome, JobOutputSource, JobSpec, JobView,
-} from '@deepseek-ai/dsh-jobs'
-import LocalJobRegistry, { type Config as JobsConfig } from '@deepseek-ai/dsh-jobs-local'
-import { unsupportedModel, unsupportedInbox } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { brandString } from '@deepseek-ai/dsh-brand'
+} from '@nexcorecode/harness-jobs'
+import LocalJobRegistry, { type Config as JobsConfig } from '@nexcorecode/harness-jobs-local'
+import { unsupportedModel, unsupportedInbox } from '@nexcorecode/harness-agent-loop-testkit'
+import { brandString } from '@nexcorecode/harness-brand'
 
 vi.mock('node:crypto', async (importOriginal) => {
   const actual = await importOriginal<typeof import('node:crypto')>()
@@ -24,7 +24,7 @@ vi.mock('node:crypto', async (importOriginal) => {
 
 const randomUuid = vi.mocked(randomUUID)
 
-declare module '@deepseek-ai/dsh-jobs' {
+declare module '@nexcorecode/harness-jobs' {
   interface JobKindMap {
     'test-task': 'test-task'
     workflow: 'workflow'
@@ -185,7 +185,7 @@ describe('LocalJobRegistry.start', () => {
     const ctx = new Context()
     await ctx.plugin(LocalJobRegistry)
     expect(() => ctx.jobs.start(producer().spec))
-      .toThrow('background jobs unavailable: no job controller serves this agent (load @deepseek-ai/dsh-tool-jobs in its composition)')
+      .toThrow('background jobs unavailable: no job controller serves this agent (load @nexcorecode/harness-tool-jobs in its composition)')
     expect(() => ctx.jobs.start(producer().spec)).toThrow(expect.objectContaining(jobError('JOB_CONTROLLER_UNAVAILABLE')))
   })
 

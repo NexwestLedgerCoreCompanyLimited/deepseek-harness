@@ -6,11 +6,11 @@
   en: ee3515adb22d4af6
   zh: 5dfd687255f64e95
 /agent-note-plugin-market-index-format/problem:
-  en: ce5e4a362f558af6
-  zh: 29d93e0655b99217
+  en: b989681aac18509f
+  zh: b734da1a3680919a
 /agent-note-plugin-market-index-format/decision:
-  en: 906ac925fc53dd87
-  zh: affcc405e186b0d7
+  en: b0aa31d934a15ae9
+  zh: 2f654fb19e618039
 /agent-note-plugin-market-index-format/decision/example:
   en: 1b1c960c966cf912
   zh: 97be87cb14893c26
@@ -21,26 +21,26 @@
   en: d083215d5f5f94b8
   zh: e0175c8869be6ff4
 /agent-note-plugin-market-index-format/decision/version-fields:
-  en: d6c0fa99e1cbb068
-  zh: 3d2a7b85299c679a
+  en: 65762308b43f4be5
+  zh: 5dd6573bebd0290f
 /agent-note-plugin-market-index-format/decision/install-arguments:
-  en: c748cdc4d8ce349a
-  zh: 5740fa0d6106e637
-/agent-note-plugin-market-index-format/decision/dsh-compatibility:
-  en: 00fe507b9b5dfea7
-  zh: 55de6aaeb3865e84
+  en: 04a09a82ca338554
+  zh: 1f07b88174e12387
+/agent-note-plugin-market-index-format/decision/nexcorecode-compatibility:
+  en: 2f1c4a4543cb5e13
+  zh: 3b02875ef5b0cc90
 /agent-note-plugin-market-index-format/decision/generator-obligations:
   en: 923849223cb1e70e
   zh: f3daf398bc06c81a
 /agent-note-plugin-market-index-format/decision/reader-rules:
-  en: d41a2bd38b0e3830
-  zh: 5cdf73d5bda7d596
+  en: 3eae76ec8d8364f0
+  zh: 040a33379ddb95fc
 /agent-note-plugin-market-index-format/alternatives-considered:
   en: 908407ed974101d2
   zh: b4b7391c513bda60
 /agent-note-plugin-market-index-format/consequences:
-  en: 4aee5ff31901049a
-  zh: 8187b6216bb8b06b
+  en: 364ad08388346654
+  zh: 0d96f1804dad89fd
 /agent-note-plugin-market-index-format/risks:
-  en: 41170d483b17df80
-  zh: 1bfd8f44e0f09036
+  en: f77ff840233957fb
+  zh: 749125df4af0c796

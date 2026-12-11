@@ -1,7 +1,7 @@
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@nexcorecode/cordis'
 import type {
   ConversationNodeDefinition, ConversationPreviousContext,
-} from '@deepseek-ai/dsh-client-ui-conversation/client'
+} from '@nexcorecode/harness-client-ui-conversation/client'
 
 interface InboxIdentity {
   readonly id: string

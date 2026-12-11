@@ -4,26 +4,26 @@ import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import SessionStore, { SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, SessionSeq } from '@deepseek-ai/dsh-session'
-import type { SessionHeader } from '@deepseek-ai/dsh-session'
-import type { SessionPersistenceSnapshot } from '@deepseek-ai/dsh-session-persistence'
-import * as JsonlSessionPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import { Context } from '@nexcorecode/cordis'
+import AgentRegistry from '@nexcorecode/harness-agent'
+import SessionStore, { SESSION_FORMAT_VERSION, type SessionId, SessionLogOffset, SessionSeq } from '@nexcorecode/harness-session'
+import type { SessionHeader } from '@nexcorecode/harness-session'
+import type { SessionPersistenceSnapshot } from '@nexcorecode/harness-session-persistence'
+import * as JsonlSessionPersistence from '@nexcorecode/harness-session-persistence-jsonl'
+import SessionProjectionRegistry from '@nexcorecode/harness-session-projection'
 import SessionProjectionCache, {
   checkpointRecord,
   projectionCacheDomainSpec,
   type CheckpointRecord,
-} from '@deepseek-ai/dsh-session-projection-cache'
-import { titleProjectionDefinition } from '@deepseek-ai/dsh-session-title'
-import Storage from '@deepseek-ai/dsh-storage'
-import * as StorageDomain from '@deepseek-ai/dsh-storage-domain'
-import * as StorageJson from '@deepseek-ai/dsh-storage-json'
-import { subagentCatalogProjectionDefinition } from '@deepseek-ai/dsh-subagent/src/catalog.ts'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
+} from '@nexcorecode/harness-session-projection-cache'
+import { titleProjectionDefinition } from '@nexcorecode/harness-session-title'
+import Storage from '@nexcorecode/harness-storage'
+import * as StorageDomain from '@nexcorecode/harness-storage-domain'
+import * as StorageJson from '@nexcorecode/harness-storage-json'
+import { subagentCatalogProjectionDefinition } from '@nexcorecode/harness-subagent/src/catalog.ts'
+import { RemoteError } from '@nexcorecode/harness-typert-protocol'
 import { createSessionTestController } from './test-remote.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@nexcorecode/harness-brand'
 
 const contexts: Context[] = []
 const roots: string[] = []

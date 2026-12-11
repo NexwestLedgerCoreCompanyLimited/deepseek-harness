@@ -1,9 +1,9 @@
 /** Chat-owned event-to-view projection. */
 
 import { describe, expect, it } from 'vitest'
-import type { AttachmentId } from '@deepseek-ai/dsh-attachment/types'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ContentBlock } from '@deepseek-ai/dsh-api-remotes/client'
+import type { AttachmentId } from '@nexcorecode/harness-attachment/types'
+import { brandString } from '@nexcorecode/harness-brand'
+import type { ContentBlock } from '@nexcorecode/harness-api-remotes/client'
 import {
   displayFailure, emptyAssistantBlock, toAssistantBlock, toAssistantBlocks,
   isTokenDelta,

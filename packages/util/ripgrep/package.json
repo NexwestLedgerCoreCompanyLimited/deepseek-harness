@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-util-ripgrep",
+  "name": "@nexcorecode/harness-util-ripgrep",
   "description": "Packaged ripgrep resolution and subprocess streaming helpers",
   "version": "0.2.2-rc.5",
   "publishConfig": {
@@ -33,11 +33,11 @@
     "@vscode/ripgrep": "^1.18.0"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-subprocess": "workspace:*"
+    "@nexcorecode/cordis": "workspace:~",
+    "@nexcorecode/harness-subprocess": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-subprocess": "workspace:*"
+    "@nexcorecode/cordis": "workspace:~",
+    "@nexcorecode/harness-subprocess": "workspace:*"
   }
 }

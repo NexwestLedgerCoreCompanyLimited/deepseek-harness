@@ -1,6 +1,6 @@
 {
-  "name": "@deepseek-ai/dsh-system-prompt",
-  "description": "System prompt assembly registry for the DeepSeek Harness",
+  "name": "@nexcorecode/harness-system-prompt",
+  "description": "System prompt assembly registry for the NexCoreCode Harness",
   "version": "0.2.2-rc.5",
   "publishConfig": {
     "access": "public"
@@ -32,16 +32,16 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/harness-llm": "workspace:*",
+    "@nexcorecode/harness-scope": "workspace:*",
+    "@nexcorecode/cordis": "workspace:~"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "workspace:~"
+    "@nexcorecode/schemastery": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-llm": "workspace:*",
-    "@deepseek-ai/dsh-scope": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/harness-llm": "workspace:*",
+    "@nexcorecode/harness-scope": "workspace:*",
+    "@nexcorecode/cordis": "workspace:~"
   }
 }

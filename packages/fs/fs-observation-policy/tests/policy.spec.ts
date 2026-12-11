@@ -1,12 +1,12 @@
 /** Event-level policy tests; no filesystem provider is needed because the plugin performs no I/O. */
 
 import { describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { FsTargetKey, FsVersion } from '@deepseek-ai/dsh-fs'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { FsObservation, FsTarget, FsWriteIntent } from '@deepseek-ai/dsh-fs'
-import * as FsPolicy from '@deepseek-ai/dsh-fs-observation-policy'
-import type { FsObservationActor } from '@deepseek-ai/dsh-fs-observation-policy'
+import { Context } from '@nexcorecode/cordis'
+import type { FsTargetKey, FsVersion } from '@nexcorecode/harness-fs'
+import { brandString } from '@nexcorecode/harness-brand'
+import type { FsObservation, FsTarget, FsWriteIntent } from '@nexcorecode/harness-fs'
+import * as FsPolicy from '@nexcorecode/harness-fs-observation-policy'
+import type { FsObservationActor } from '@nexcorecode/harness-fs-observation-policy'
 
 function target(path: string): FsTarget {
   return { targetKey: brandString<FsTargetKey>(path), displayPath: path }

@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/cordis-plugin-timer",
+  "name": "@nexcorecode/cordis-plugin-timer",
   "description": "Timer service for cordis",
   "version": "1.2.0",
   "publishConfig": {
@@ -32,9 +32,9 @@
   "author": "Shigma <shigma10826@gmail.com>",
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/cordis": "workspace:~"
   },
   "dependencies": {
-    "@deepseek-ai/cosmokit": "workspace:~"
+    "@nexcorecode/cosmokit": "workspace:~"
   }
 }

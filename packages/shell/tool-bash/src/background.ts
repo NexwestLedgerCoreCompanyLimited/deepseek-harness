@@ -3,13 +3,13 @@
  * registry records, the pull sources it pumps, and the ring read a foreground
  * call renders when it stops waiting.
  *
- * @module @deepseek-ai/dsh-tool-bash/background
+ * @module @nexcorecode/harness-tool-bash/background
  */
 
-import type { SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import { escalationHintMarker, sandboxDenialMarker } from '@deepseek-ai/dsh-sandbox'
-import type { ShellProcess, ShellSandboxInfo } from '@deepseek-ai/dsh-shell'
-import type { JobChunk, JobHooks, JobOutcome, JobOutputSource } from '@deepseek-ai/dsh-jobs'
+import type { SandboxMode } from '@nexcorecode/harness-sandbox'
+import { escalationHintMarker, sandboxDenialMarker } from '@nexcorecode/harness-sandbox'
+import type { ShellProcess, ShellSandboxInfo } from '@nexcorecode/harness-shell'
+import type { JobChunk, JobHooks, JobOutcome, JobOutputSource } from '@nexcorecode/harness-jobs'
 
 /** Job hooks plus the original error of a job that failed before its process produced an outcome. */
 export interface ProcessJobHooks extends JobHooks {

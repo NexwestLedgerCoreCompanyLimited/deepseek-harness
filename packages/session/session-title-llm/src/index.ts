@@ -3,20 +3,20 @@
  * preparation, input/token/time bounds, cancellation, exact auxiliary request
  * logging, and stream assembly. Title wording, length targets, reasoning
  * selection, and output interpretation belong to each provider.
- * @module @deepseek-ai/dsh-session-title-llm
+ * @module @nexcorecode/harness-session-title-llm
  */
 
-declare module '@deepseek-ai/dsh-llm/types' {
+declare module '@nexcorecode/harness-llm/types' {
   interface LlmRequestPurposeMap {
     'session-title': true
   }
 }
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { createUserMessage, BlockAssembler } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed } from '@deepseek-ai/dsh-llm'
-declare module '@deepseek-ai/dsh-llm' {
+import type { Context } from '@nexcorecode/cordis'
+import z from '@nexcorecode/schemastery'
+import { createUserMessage, BlockAssembler } from '@nexcorecode/harness-llm'
+import type { ContextFormed } from '@nexcorecode/harness-llm'
+declare module '@nexcorecode/harness-llm' {
   interface MessageSourceMap {
     'dsh-session-title-llm': { kind: 'dsh-session-title-llm' } & ContextFormed
   }
@@ -29,15 +29,15 @@ import type {
   LlmResolvedModelInfo,
   Message,
   ReasoningEffortId,
-} from '@deepseek-ai/dsh-llm'
-import { deadline, MAX_TIMER_DELAY_MS } from '@deepseek-ai/dsh-timeout'
-import { assertNever, deepFreeze } from '@deepseek-ai/dsh-util-values'
-import type { SessionSeq } from '@deepseek-ai/dsh-session'
-import type { SessionTitleProviderId } from '@deepseek-ai/dsh-session-title/types'
+} from '@nexcorecode/harness-llm'
+import { deadline, MAX_TIMER_DELAY_MS } from '@nexcorecode/harness-timeout'
+import { assertNever, deepFreeze } from '@nexcorecode/harness-util-values'
+import type { SessionSeq } from '@nexcorecode/harness-session'
+import type { SessionTitleProviderId } from '@nexcorecode/harness-session-title/types'
 import type {
   SessionTitleModelIdentity,
   SessionTitleProviderRequest,
-} from '@deepseek-ai/dsh-session-title'
+} from '@nexcorecode/harness-session-title'
 
 /** Exact model-visible request recorded before one auxiliary title dispatch. */
 export interface SessionTitleLlmRequestEventData {
@@ -57,7 +57,7 @@ export interface SessionTitleLlmRequestEventData {
   readonly reasoningEffort?: ReasoningEffortId
 }
 
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@nexcorecode/harness-session/types' {
   interface SessionEventMap {
     /** Log-only pre-dispatch record of one session-title model request. */
     'session/title-llm-request': SessionTitleLlmRequestEventData

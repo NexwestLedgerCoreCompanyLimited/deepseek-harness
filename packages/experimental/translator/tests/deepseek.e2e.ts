@@ -1,17 +1,17 @@
 /** Explicitly enabled billed Flash smoke through the actual native official provider. */
-import type { ModuleLoaderV2 } from '@deepseek-ai/cordis-plugin-loader'
-import { boot } from '@deepseek-ai/dsh-app-boot'
-import LlmRuntime from '@deepseek-ai/dsh-llm'
-import SessionStore, { type SessionId } from '@deepseek-ai/dsh-session'
-import * as JsonlPersistence from '@deepseek-ai/dsh-session-persistence-jsonl'
-import * as Official from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
+import type { ModuleLoaderV2 } from '@nexcorecode/cordis-plugin-loader'
+import { boot } from '@nexcorecode/harness-app-boot'
+import LlmRuntime from '@nexcorecode/harness-llm'
+import SessionStore, { type SessionId } from '@nexcorecode/harness-session'
+import * as JsonlPersistence from '@nexcorecode/harness-session-persistence-jsonl'
+import * as Official from '@nexcorecode/harness-llm-deepseek-api-key'
+import DeepSeekAuth from '@nexcorecode/harness-deepseek-auth'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
 import Translator from '../src/index.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@nexcorecode/harness-brand'
 
 const enabled = process.env.DSH_TRANSLATION_DEEPSEEK_LIVE === '1' && (process.env.DEEPSEEK_API_KEY?.length ?? 0) > 0
 
@@ -23,18 +23,18 @@ it.skipIf(!enabled)('translates a small independent billed query with exact Flas
   try {
     const configPath = join(root, 'cordis.yml')
     await writeFile(configPath, JSON.stringify([
-      { id: 'llm', name: '@deepseek-ai/dsh-llm' },
-      { id: 'sessions', name: '@deepseek-ai/dsh-session' },
-      { id: 'storage', name: '@deepseek-ai/dsh-session-persistence-jsonl', config: { root: join(root, 'sessions'), compression: 'none' } },
-      { id: 'deepseek-auth', name: '@deepseek-ai/dsh-deepseek-auth' },
-      { id: 'official-live-owner', name: '@deepseek-ai/dsh-llm-deepseek-api-key' },
-      { id: 'translator', name: '@deepseek-ai/dsh-experimental-translator', config: { deepseekMaxOutputTokens: 128 } },
+      { id: 'llm', name: '@nexcorecode/harness-llm' },
+      { id: 'sessions', name: '@nexcorecode/harness-session' },
+      { id: 'storage', name: '@nexcorecode/harness-session-persistence-jsonl', config: { root: join(root, 'sessions'), compression: 'none' } },
+      { id: 'deepseek-auth', name: '@nexcorecode/harness-deepseek-auth' },
+      { id: 'official-live-owner', name: '@nexcorecode/harness-llm-deepseek-api-key' },
+      { id: 'translator', name: '@nexcorecode/harness-experimental-translator', config: { deepseekMaxOutputTokens: 128 } },
     ]))
     const modules = new Map<string, unknown>([
-      ['@deepseek-ai/dsh-llm', LlmRuntime], ['@deepseek-ai/dsh-session', SessionStore],
-      ['@deepseek-ai/dsh-session-persistence-jsonl', JsonlPersistence],
-      ['@deepseek-ai/dsh-deepseek-auth', DeepSeekAuth],
-      ['@deepseek-ai/dsh-llm-deepseek-api-key', Official], ['@deepseek-ai/dsh-experimental-translator', Translator],
+      ['@nexcorecode/harness-llm', LlmRuntime], ['@nexcorecode/harness-session', SessionStore],
+      ['@nexcorecode/harness-session-persistence-jsonl', JsonlPersistence],
+      ['@nexcorecode/harness-deepseek-auth', DeepSeekAuth],
+      ['@nexcorecode/harness-llm-deepseek-api-key', Official], ['@nexcorecode/harness-experimental-translator', Translator],
     ])
     const ctx = await boot('paid-translation-live', configPath, [], (host) => {
       const source: ModuleLoaderV2 = {

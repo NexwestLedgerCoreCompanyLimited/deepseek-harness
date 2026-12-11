@@ -1,7 +1,7 @@
-import { Context } from '@deepseek-ai/cordis'
-import { PtcImage, PtcInspectableValue, type PtcBindingNamespace, type PtcJsonValue } from '@deepseek-ai/dsh-ptc-runtime'
-import type { AttachmentId } from '@deepseek-ai/dsh-attachment'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@nexcorecode/cordis'
+import { PtcImage, PtcInspectableValue, type PtcBindingNamespace, type PtcJsonValue } from '@nexcorecode/harness-ptc-runtime'
+import type { AttachmentId } from '@nexcorecode/harness-attachment'
+import { brandString } from '@nexcorecode/harness-brand'
 import { describe, expect, it } from 'vitest'
 import { mountRuntime } from './setup.ts'
 

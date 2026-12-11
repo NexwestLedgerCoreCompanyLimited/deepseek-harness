@@ -1,22 +1,22 @@
 import { access } from 'node:fs/promises'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { AgentCancelCause } from '@deepseek-ai/dsh-agent'
-import { CREATED_RECORD } from '@deepseek-ai/dsh-experimental-worktree'
-import type {} from '@deepseek-ai/dsh-experimental-forge-session'
-import SessionStore, { appendPluginRecord, type SessionId } from '@deepseek-ai/dsh-session'
-import type { Session } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { ProjectionHandle } from '@deepseek-ai/dsh-session-projection'
-import type {} from '@deepseek-ai/dsh-working-directory'
+import { Context } from '@nexcorecode/cordis'
+import type { AgentCancelCause } from '@nexcorecode/harness-agent'
+import { CREATED_RECORD } from '@nexcorecode/harness-experimental-worktree'
+import type {} from '@nexcorecode/harness-experimental-forge-session'
+import SessionStore, { appendPluginRecord, type SessionId } from '@nexcorecode/harness-session'
+import type { Session } from '@nexcorecode/harness-session'
+import SessionProjectionRegistry from '@nexcorecode/harness-session-projection'
+import type { ProjectionHandle } from '@nexcorecode/harness-session-projection'
+import type {} from '@nexcorecode/harness-working-directory'
 import type { ForgeSessionWorktree, ForgeWorktreeCreation, ForgeWorktreeState } from '../src/index.ts'
 import { CreationFailure, forgeWorktreeProjection, WORKTREE_RECORD, WorktreeCreations } from '../src/worktree.ts'
 import {
   branches, commitAt, git, hold, notice, plainSession, prompt, proposeStep, rejectionOf, repository, runtime, scratch, startStep, startTurn,
 } from './harness.ts'
 import type { Runtime } from './harness.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@nexcorecode/harness-brand'
 
 const cleanups: (() => Promise<void>)[] = []
 

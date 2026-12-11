@@ -1,6 +1,6 @@
 {
-  "name": "@deepseek-ai/dsh-skill-filesystem",
-  "description": "Local filesystem skill provider for the DeepSeek Harness",
+  "name": "@nexcorecode/harness-skill-filesystem",
+  "description": "Local filesystem skill provider for the NexCoreCode Harness",
   "version": "0.2.2-rc.5",
   "publishConfig": {
     "access": "public"
@@ -32,21 +32,21 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-home-paths": "workspace:*",
-    "@deepseek-ai/dsh-skill": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/harness-fs": "workspace:*",
+    "@nexcorecode/harness-home-paths": "workspace:*",
+    "@nexcorecode/harness-skill": "workspace:*",
+    "@nexcorecode/cordis": "workspace:~"
   },
   "dependencies": {
     "chokidar": "5.0.0",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@nexcorecode/schemastery": "workspace:~",
     "yaml": "^2.4.2"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-fs": "workspace:*",
-    "@deepseek-ai/dsh-home-paths": "workspace:*",
-    "@deepseek-ai/dsh-skill": "workspace:*",
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/harness-brand": "workspace:*",
+    "@nexcorecode/harness-fs": "workspace:*",
+    "@nexcorecode/harness-home-paths": "workspace:*",
+    "@nexcorecode/harness-skill": "workspace:*",
+    "@nexcorecode/cordis": "workspace:~"
   }
 }

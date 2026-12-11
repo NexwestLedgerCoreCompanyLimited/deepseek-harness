@@ -1,17 +1,17 @@
 /** Shortcut reference plugin; commands and entry points share one declared store. */
-import type { Context } from '@deepseek-ai/cordis'
-import type { ShortcutCommandId } from '@deepseek-ai/dsh-client-shortcuts/client'
-import { closeTopModal } from '@deepseek-ai/dsh-client-ui-primitives'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
-import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
+import type { Context } from '@nexcorecode/cordis'
+import type { ShortcutCommandId } from '@nexcorecode/harness-client-shortcuts/client'
+import { closeTopModal } from '@nexcorecode/harness-client-ui-primitives'
+import type {} from '@nexcorecode/harness-client-locale/client'
+import type {} from '@nexcorecode/harness-client-ui-renderer/client'
+import type {} from '@nexcorecode/harness-client-ui-layout/client'
+import type {} from '@nexcorecode/harness-client-ui-settings/client'
 import { createShortcutsStore } from './store.ts'
 import { ShortcutReference, ShortcutsRow } from './Reference.tsx'
 import { en, ja, es, fr, de, ru, pt, zh } from './locales.ts'
 import { fixedCommands } from './fixed.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@nexcorecode/harness-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Shortcut reference and settings entry copy. */
     shortcuts: keyof typeof zh

@@ -3,13 +3,13 @@ description: "Recommend built-in official plugins for explicit user needs and en
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-plugin-recommendations
+# @nexcorecode/harness-plugin-recommendations
 
 English | [中文](README.zh.md)
 
 ## Summary
 
-Users can discover a relevant built-in plugin while discussing a concrete need or asking how to do something in DSH. The Agent answers first, then offers one card at the completed Turn’s end; the user can open its plugin details, choose Enable, or choose Not now. Enabling changes the whole profile and persists across restarts. The Agent learns the result with the next request; clicking starts no model turn. Users can later disable or remove the plugin from its details page.
+Users can discover a relevant built-in plugin while discussing a concrete need or asking how to do something in NexCoreCode. The Agent answers first, then offers one card at the completed Turn’s end; the user can open its plugin details, choose Enable, or choose Not now. Enabling changes the whole profile and persists across restarts. The Agent learns the result with the next request; clicking starts no model turn. Users can later disable or remove the plugin from its details page.
 
 ## Table of Contents
 
@@ -69,7 +69,7 @@ Concurrent actions on one card share one operation, and disposal stops local fol
 
 #### What the model sees
 
-The existing `skill` tool loads `official-plugins` when the user asks how to do or use something in DSH, asks whether DSH can do something, or says a capability is missing or should change, such as tools, input, displayed thinking or titles, session search, terminals, worktrees, agent teams, desktop control, automation, access, approval prompts, output badges or signatures, and plugins or plugin sources. The catalog entry tells the Agent that such a question is not a request to develop DSH and to load the skill before reading files or source. Loading returns matching policy, the submission rule and the current catalog with names, localized titles, descriptions and enabled state. An enabled match gets usage guidance without a card; a partial match states its limit. Ordinary tasks, quoted wishes, discussion-only and declined requests get no card. The proposal is one [`action-card` block](../action-cards/README.md#model-experience) that ends the final answer, holding `action: "enable_official_plugin"`, the plugin's catalog `title`, a one-sentence `brief` in the user's language and `details` holding the catalog `name`; the block itself is the submission, the user does not see it, and nothing changes until the user clicks Enable. Because the card shows only the plugin’s catalog title and description, the answer before the block says in one sentence, in the user’s language, how the plugin meets the need; `brief` is that same sentence. At most one short invitation to click Enable below comes right before the block and never says the plugin is already on. The next request after a click carries the shared status notice with this kind's guidance: a fact, not a request for more work, and enabling authorizes nothing beyond that plugin.
+The existing `skill` tool loads `official-plugins` when the user asks how to do or use something in NexCoreCode, asks whether NexCoreCode can do something, or says a capability is missing or should change, such as tools, input, displayed thinking or titles, session search, terminals, worktrees, agent teams, desktop control, automation, access, approval prompts, output badges or signatures, and plugins or plugin sources. The catalog entry tells the Agent that such a question is not a request to develop NexCoreCode and to load the skill before reading files or source. Loading returns matching policy, the submission rule and the current catalog with names, localized titles, descriptions and enabled state. An enabled match gets usage guidance without a card; a partial match states its limit. Ordinary tasks, quoted wishes, discussion-only and declined requests get no card. The proposal is one [`action-card` block](../action-cards/README.md#model-experience) that ends the final answer, holding `action: "enable_official_plugin"`, the plugin's catalog `title`, a one-sentence `brief` in the user's language and `details` holding the catalog `name`; the block itself is the submission, the user does not see it, and nothing changes until the user clicks Enable. Because the card shows only the plugin’s catalog title and description, the answer before the block says in one sentence, in the user’s language, how the plugin meets the need; `brief` is that same sentence. At most one short invitation to click Enable below comes right before the block and never says the plugin is already on. The next request after a click carries the shared status notice with this kind's guidance: a fact, not a request for more work, and enabling authorizes nothing beyond that plugin.
 
 #### Token effect
 

@@ -4,7 +4,7 @@
  * stdout tee, SDK client, update collection, permission fallback, and process
  * shutdown so e2e and snapshot suites do not each reconstruct that boundary.
  *
- * @module @deepseek-ai/dsh-session-snapshot/launcher
+ * @module @nexcorecode/harness-session-snapshot/launcher
  */
 
 import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process'
@@ -36,8 +36,8 @@ import {
   type SetSessionConfigOptionResponse,
   type SessionNotification,
 } from '@agentclientprotocol/sdk'
-import { parseEntryYaml, stringifyEntryYaml, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
-import { resolveExampleLaunch } from '@deepseek-ai/dsh-loader-smoke'
+import { parseEntryYaml, stringifyEntryYaml, type PatchOptions } from '@nexcorecode/cordis-plugin-include'
+import { resolveExampleLaunch } from '@nexcorecode/harness-loader-smoke'
 
 const EXIT_MARKER_GRACE_MS = 250
 
@@ -385,7 +385,7 @@ function packageDirFromPatch(source: string, packageName: string): string | unde
 
 /**
  * Install an authored patch's resolvable bare package into the temporary
- * profile. This mirrors `dsh plugin` while retaining the bare entry
+ * profile. This mirrors `nexcore plugin` while retaining the bare entry
  * name and package identity used by request metadata.
  */
 function linkProfilePackage(source: string, cwd: string, profile: string, packageName: string): void {

@@ -1,13 +1,13 @@
-import { Context } from '@deepseek-ai/cordis'
-import WorkingDirectory from '@deepseek-ai/dsh-working-directory'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import * as FsPolicy from '@deepseek-ai/dsh-fs-observation-policy'
-import * as ToolFs from '@deepseek-ai/dsh-tool-fs'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
+import { Context } from '@nexcorecode/cordis'
+import WorkingDirectory from '@nexcorecode/harness-working-directory'
+import type { Agent } from '@nexcorecode/harness-agent'
+import AgentLoop from '@nexcorecode/harness-agent-loop'
+import { mountAgentLoopTestDependencies } from '@nexcorecode/harness-agent-loop-testkit'
+import LocalFileSystem from '@nexcorecode/harness-fs-local'
+import * as FsPolicy from '@nexcorecode/harness-fs-observation-policy'
+import * as ToolFs from '@nexcorecode/harness-tool-fs'
+import * as LlmDeepSeek from '@nexcorecode/harness-llm-deepseek-api-key'
+import DeepSeekAuth from '@nexcorecode/harness-deepseek-auth'
 
 /**
  * Build the real fs-tool stack for with-key e2e tests. Agents have no session

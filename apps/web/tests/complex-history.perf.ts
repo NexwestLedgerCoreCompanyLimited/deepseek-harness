@@ -9,8 +9,8 @@ import { performance } from 'node:perf_hooks'
 import type { Browser, CDPSession, Locator, Page } from 'playwright'
 import { chromium } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import type { StreamChunk } from '@deepseek-ai/dsh-llm'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import type { StreamChunk } from '@nexcorecode/harness-llm'
+import { brandString } from '@nexcorecode/harness-brand'
 import {
   type ToolCallId,
   createAssistantMessage,
@@ -18,16 +18,16 @@ import {
   createToolResultMessage,
   createUserMessage,
   expandAssistantStream,
-} from '@deepseek-ai/dsh-llm'
-import type { ReplayEntry, ReplayOverrideDoc } from '@deepseek-ai/dsh-llm-replay'
-import type { SessionEvent, SessionSeq } from '@deepseek-ai/dsh-session'
+} from '@nexcorecode/harness-llm'
+import type { ReplayEntry, ReplayOverrideDoc } from '@nexcorecode/harness-llm-replay'
+import type { SessionEvent, SessionSeq } from '@nexcorecode/harness-session'
 import {
   SESSION_FORMAT_VERSION,
   Session,
   type SessionId,
-} from '@deepseek-ai/dsh-session'
+} from '@nexcorecode/harness-session'
 // Carries the session/title event declaration into the fixture builder.
-import type {} from '@deepseek-ai/dsh-session-title'
+import type {} from '@nexcorecode/harness-session-title'
 import {
   launchWebScaffold,
   seedSession,

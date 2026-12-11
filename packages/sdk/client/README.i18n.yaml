@@ -3,59 +3,59 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/sdk/client/README.md
 /:
-  en: 09cb25e4bcf56851
-  zh: a0a5913941d23eff
-/deepseek-ai-dsh-sdk-client:
-  en: b786affe03adf63c
-  zh: aacb5d4af10ca477
-/deepseek-ai-dsh-sdk-client/summary:
-  en: 4c382739fc421ff5
-  zh: 5af8ac55e7cbf37a
-/deepseek-ai-dsh-sdk-client/table-of-contents:
+  en: 39713b614d1a0ebb
+  zh: a14e0c16659d8337
+/nexcorecode-harness-sdk-client:
+  en: 6f0fefb1748e3651
+  zh: 4cde0dbc28e85499
+/nexcorecode-harness-sdk-client/summary:
+  en: 7f4035b50b1ac9f2
+  zh: 3abc9750e7717d7b
+/nexcorecode-harness-sdk-client/table-of-contents:
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
-/deepseek-ai-dsh-sdk-client/use-this-package:
+/nexcorecode-harness-sdk-client/use-this-package:
   en: 5a3d56e0605581d5
   zh: 364e1562532f0039
-/deepseek-ai-dsh-sdk-client/use-this-package/running-agent-turns-with-deepseekharness:
-  en: 8b9aa1663ab3f16e
-  zh: acbe794051b4af2f
-/deepseek-ai-dsh-sdk-client/use-this-package/run-text-and-native-commands:
+/nexcorecode-harness-sdk-client/use-this-package/running-agent-turns-with-deepseekharness:
+  en: 3794cc61479afc8d
+  zh: c9597493d1c1043f
+/nexcorecode-harness-sdk-client/use-this-package/run-text-and-native-commands:
   en: 0a0c9f44ccf17841
   zh: 1f881e22a10dbe49
-/deepseek-ai-dsh-sdk-client/use-this-package/lower-level-control-with-harnessclient:
+/nexcorecode-harness-sdk-client/use-this-package/lower-level-control-with-harnessclient:
   en: 93f5f28fa70aa1d8
   zh: 224b850b2f801bf2
-/deepseek-ai-dsh-sdk-client/use-this-package/native-user-questions:
+/nexcorecode-harness-sdk-client/use-this-package/native-user-questions:
   en: f5b9d6a7363bd9e5
   zh: f53b3786d22a729d
-/deepseek-ai-dsh-sdk-client/understand-the-implementation:
+/nexcorecode-harness-sdk-client/understand-the-implementation:
   en: 8773f50c51da85f0
   zh: 4649ebc69357deb0
-/deepseek-ai-dsh-sdk-client/understand-the-implementation/design-concept:
+/nexcorecode-harness-sdk-client/understand-the-implementation/design-concept:
   en: ac3c6eae3f8248fc
   zh: b929079016396c8e
-/deepseek-ai-dsh-sdk-client/understand-the-implementation/source-map:
+/nexcorecode-harness-sdk-client/understand-the-implementation/source-map:
   en: ee896439a5c07ca3
   zh: 1b18751fe2db250e
-/deepseek-ai-dsh-sdk-client/understand-the-implementation/owned-activity-flow:
+/nexcorecode-harness-sdk-client/understand-the-implementation/owned-activity-flow:
   en: 94a42babac5f1c7d
   zh: df9e42ed02f7d002
-/deepseek-ai-dsh-sdk-client/understand-the-implementation/errors-and-teardown:
+/nexcorecode-harness-sdk-client/understand-the-implementation/errors-and-teardown:
   en: 165364de2cee0a9f
   zh: c4dc37b44e1e621e
-/deepseek-ai-dsh-sdk-client/further-exploration:
-  en: 1048b6b2c0954717
-  zh: 7ce29dd1ca545e06
-/deepseek-ai-dsh-sdk-client/model-experience:
+/nexcorecode-harness-sdk-client/further-exploration:
+  en: 17969bf4d05cbe33
+  zh: 84b412dd0d305a78
+/nexcorecode-harness-sdk-client/model-experience:
   en: e82a55513d3cd30e
   zh: ecd8c0875ff2fb87
-/deepseek-ai-dsh-sdk-client/model-experience/kv-cache-effect:
+/nexcorecode-harness-sdk-client/model-experience/kv-cache-effect:
   en: 7abe0be104a791e7
   zh: 445311f78b1069ca
-/deepseek-ai-dsh-sdk-client/known-limitations-and-deferred-work:
-  en: 8a9471513b53821e
-  zh: 898eb17f3c55ad69
-/deepseek-ai-dsh-sdk-client/known-limitations-and-deferred-work/dev-note:
+/nexcorecode-harness-sdk-client/known-limitations-and-deferred-work:
+  en: 95d80ef9791e0410
+  zh: 08d9f44f41bcb361
+/nexcorecode-harness-sdk-client/known-limitations-and-deferred-work/dev-note:
   en: 6177a56f053936a4
   zh: 0f4b20228c2d15da

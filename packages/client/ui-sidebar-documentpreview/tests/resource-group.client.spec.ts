@@ -1,8 +1,8 @@
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { RemoteError } from '@deepseek-ai/dsh-client-test-runtime'
-import type { Resources, ResourceSnapshot } from '@deepseek-ai/dsh-client-resources/client'
-import type { WorkspaceFileStat } from '@deepseek-ai/dsh-api-workspace-files/types'
+import { createSnapshotStore } from '@nexcorecode/harness-client-store'
+import { RemoteError } from '@nexcorecode/harness-client-test-runtime'
+import type { Resources, ResourceSnapshot } from '@nexcorecode/harness-client-resources/client'
+import type { WorkspaceFileStat } from '@nexcorecode/harness-api-workspace-files/types'
 import { ResourceGroup } from '../src/client/document/resource-group.ts'
 
 function harness() {

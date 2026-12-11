@@ -1,30 +1,30 @@
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
+import { executeToolFixture } from '@nexcorecode/harness-tool-testkit'
+import * as NativeToolExecutor from '@nexcorecode/harness-tool-executor-native'
+import AgentRegistry from '@nexcorecode/harness-agent'
 import { mountWorkingDirectoryFixture } from '../../subagent/tests/working-directory-fixture.ts'
 import { describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
+import { Context } from '@nexcorecode/cordis'
 import { type ToolCallId,
   LlmAdapter, type ReasoningEffortId,
-} from '@deepseek-ai/dsh-llm'
+} from '@nexcorecode/harness-llm'
 import type {
   GenerateOptions,
   LlmModelInfo,
   LlmResolvedModelInfo,
   StreamChunk,
-} from '@deepseek-ai/dsh-llm'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import SubagentRuntime from '@deepseek-ai/dsh-subagent'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+} from '@nexcorecode/harness-llm'
+import ToolRuntime from '@nexcorecode/harness-tools'
+import SystemPrompt from '@nexcorecode/harness-system-prompt'
+import SubagentRuntime from '@nexcorecode/harness-subagent'
+import SessionProjectionRegistry from '@nexcorecode/harness-session-projection'
+import type { SessionId } from '@nexcorecode/harness-session'
 import * as tool from '../src/index.ts'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
+import AgentLoop from '@nexcorecode/harness-agent-loop'
+import type { Agent } from '@nexcorecode/harness-agent'
+import { mountAgentLoopTestDependencies } from '@nexcorecode/harness-agent-loop-testkit'
 import SubagentModelSelectionConfig from '../src/model-selection-settings.ts'
 import { modelSelectionSetupAgent, ownContext, setup, testToolSignal, text } from './harness.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@nexcorecode/harness-brand'
 
 class CatalogAdapter extends LlmAdapter {
   constructor(private readonly empty = false) {

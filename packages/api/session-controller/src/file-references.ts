@@ -1,12 +1,12 @@
 /** Session Controller adapter for Agent-scoped file-reference discovery. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-file-reference'
-import type { FileReferenceCandidate } from '@deepseek-ai/dsh-file-reference/types'
-import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
+import type { Context } from '@nexcorecode/cordis'
+import type { Agent } from '@nexcorecode/harness-agent'
+import type {} from '@nexcorecode/harness-file-reference'
+import type { FileReferenceCandidate } from '@nexcorecode/harness-file-reference/types'
+import { Remote, TypertRemoteService } from '@nexcorecode/harness-typert-protocol'
 
-declare module '@deepseek-ai/cordis' {
+declare module '@nexcorecode/cordis' {
   interface Context {
     /** Host owner of the `fileReferences` Remote namespace. */
     sessionFileReferences: SessionFileReferences

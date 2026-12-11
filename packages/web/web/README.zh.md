@@ -3,7 +3,7 @@ description: "web 访问服务（ctx.web）：部署方与插件作者如何通�
 kind: "package-reference"
 ---
 
-# @deepseek-ai/dsh-web
+# @nexcorecode/harness-web
 
 [English](README.md) | 中文
 
@@ -36,12 +36,12 @@ kind: "package-reference"
 加载服务并让唯一挂载的后端自动选择，或用 `searchProvider`／`fetchProvider` 固定提供方 id。环境变量 `$DSH_WEB_SEARCH_PROVIDER` 与 `$DSH_WEB_FETCH_PROVIDER` 提供相同字段，不是另一条优先级链。下面两个后端都注册了抓取提供方，因此示例固定 `fetchProvider: http`。其中的 DeepSeek 后端要求挂载 [`dsh-deepseek-auth`](../../account/deepseek-auth/README.zh.md) 以取得凭据。
 
 ```yaml
-- name: '@deepseek-ai/dsh-web'
+- name: '@nexcorecode/harness-web'
   config:
     fetchProvider: http
-- name: '@deepseek-ai/dsh-deepseek-auth'
-- name: '@deepseek-ai/dsh-web-deepseek-api'
-- name: '@deepseek-ai/dsh-web-fetch-http'
+- name: '@nexcorecode/harness-deepseek-auth'
+- name: '@nexcorecode/harness-web-deepseek-api'
+- name: '@nexcorecode/harness-web-fetch-http'
 ```
 
 | 字段 | 默认值 | 含义 |
@@ -49,7 +49,7 @@ kind: "package-reference"
 | `searchProvider` | （未设置） | 固定的搜索提供方 id；未设置时优先使用[请求的模型路由](#provider-selection)对应的可用 DeepSeek 提供方，否则仅在恰好一个可用时自动选择 |
 | `fetchProvider` | （未设置） | 固定的抓取提供方 id；未设置时仅在恰好一个可用时自动选择 |
 
-生成的[配置目录](../../../docs/config-catalog.zh.md#deepseek-aidsh-web)是每个受支持字段及其 JSDoc 的穷尽式真源。
+生成的[配置目录](../../../docs/config-catalog.zh.md#nexcorecodeharness-web)是每个受支持字段及其 JSDoc 的穷尽式真源。
 
 ### 搜索与抓取
 
@@ -101,7 +101,7 @@ ctx.remote.$on('web/providers-changed', () => { /* re-read the lists */ })
 <a id="adding-a-provider"></a>
 #### 添加其他提供方
 
-内置组合之外的搜索或抓取后端是一个插件包，它以唯一的 `id` 和可选的 `title` 调用 `ctx.web.registerSearchProvider()` 或 `ctx.web.registerFetchProvider()`。要在某个 profile 中启用它，先用 `dsh plugin --profile <name> add <package>` 安装该包（[安装规则](../../../docs/user/develop/basic/publish.zh.md)），再把它的行加入该 profile 的用户 patch 层 `$DSH_HOME/profiles/<name>/cordis.patch.yml`，然后重启 DSH。该文件是由 patch 条目组成的顶层 YAML 数组；请追加下面的 `insert` 条目，或用它替换单独的 `[]`。示例挂载一个假想的 `@example/dsh-web-search-acme`；请换成提供方真实的包名，并添加其 README 说明的 `config`。
+内置组合之外的搜索或抓取后端是一个插件包，它以唯一的 `id` 和可选的 `title` 调用 `ctx.web.registerSearchProvider()` 或 `ctx.web.registerFetchProvider()`。要在某个 profile 中启用它，先用 `nexcore plugin --profile <name> add <package>` 安装该包（[安装规则](../../../docs/user/develop/basic/publish.zh.md)），再把它的行加入该 profile 的用户 patch 层 `$DSH_HOME/profiles/<name>/cordis.patch.yml`，然后重启 NexCoreCode。该文件是由 patch 条目组成的顶层 YAML 数组；请追加下面的 `insert` 条目，或用它替换单独的 `[]`。示例挂载一个假想的 `@example/dsh-web-search-acme`；请换成提供方真实的包名，并添加其 README 说明的 `config`。
 
 ```yaml
 - insert:
@@ -109,7 +109,7 @@ ctx.remote.$on('web/providers-changed', () => { /* re-read the lists */ })
       name: '@example/dsh-web-search-acme'
 ```
 
-`dsh --profile <name> --dump-config` 会在该 patch 文件的层下打印这一行。重启后，该提供方以其 `title`（没有 `title` 时以其 `id`）出现在[设置页](../../client/ui-settings-web-search/README.zh.md)的**网页搜索提供方**或**网页获取提供方**下拉框中，设置页无需任何修改。选中它会把 `searchProvider` 或 `fetchProvider` 固定为它的 `id`。如果之后在该提供方被选中时删除了这一行，下拉框会把已保存的 id 显示为 **（未加载）**，每次调用都会以 `WEB_PROVIDER_CONFIGURED_MISSING` 失败，直到选择其他提供方。
+`nexcore --profile <name> --dump-config` 会在该 patch 文件的层下打印这一行。重启后，该提供方以其 `title`（没有 `title` 时以其 `id`）出现在[设置页](../../client/ui-settings-web-search/README.zh.md)的**网页搜索提供方**或**网页获取提供方**下拉框中，设置页无需任何修改。选中它会把 `searchProvider` 或 `fetchProvider` 固定为它的 `id`。如果之后在该提供方被选中时删除了这一行，下拉框会把已保存的 id 显示为 **（未加载）**，每次调用都会以 `WEB_PROVIDER_CONFIGURED_MISSING` 失败，直到选择其他提供方。
 
 <a id="search-readiness"></a>
 ### 搜索与抓取就绪
@@ -172,7 +172,7 @@ const fetchOffered = await ctx.web.fetchReady('deepseek-official')
 - [web 包映射](../README.zh.md)——五包家族与各角色。
 - [dsh-tool-web](../tool-web/README.zh.md)——构建于本服务之上的面向模型 `web_search` 与 `web_fetch` 工具。
 - [dsh-web-fetch-http](../web-fetch-http/README.zh.md)——已交付的匿名 HTTP(S) 抓取后端。
-- [生成配置目录](../../../docs/config-catalog.zh.md#deepseek-aidsh-web)——每个受支持配置字段及其源声明。
+- [生成配置目录](../../../docs/config-catalog.zh.md#nexcorecodeharness-web)——每个受支持配置字段及其源声明。
 - [web 能力 seam 决策](../../../.agents/notes/implemented/architecture/2026-06-24-web-capability-seam.zh.md)——搜索与抓取为何共用一项提供方选择服务。
 - [搜索就绪决策](../../../.agents/notes/implemented/architecture/2026-09-27-web-search-offered-by-provider-readiness.zh.md)——seam 为何为 `dsh-tool-web` 按路由回答搜索与抓取就绪。
 

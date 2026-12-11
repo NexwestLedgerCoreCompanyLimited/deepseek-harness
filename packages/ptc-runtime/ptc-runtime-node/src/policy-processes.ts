@@ -1,8 +1,8 @@
 /** Node PTC process invalidation after a committed Session file-policy change. */
-import type { Context } from '@deepseek-ai/cordis'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { SandboxExecutionPolicy, SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
+import type { Context } from '@nexcorecode/cordis'
+import type { SessionId } from '@nexcorecode/harness-session'
+import type { SandboxExecutionPolicy, SandboxMode } from '@nexcorecode/harness-sandbox'
+import type {} from '@nexcorecode/harness-sandbox-policy'
 
 interface Process {
   sessionId: SessionId

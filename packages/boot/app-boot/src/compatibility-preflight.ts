@@ -3,9 +3,9 @@ import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, extname, isAbsolute, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import type { Context } from '@deepseek-ai/cordis'
-import type { EntryOptions } from '@deepseek-ai/cordis-plugin-loader'
-import { applyEntryPatches, parseEntryYaml, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
+import type { Context } from '@nexcorecode/cordis'
+import type { EntryOptions } from '@nexcorecode/cordis-plugin-loader'
+import { applyEntryPatches, parseEntryYaml, type PatchOptions } from '@nexcorecode/cordis-plugin-include'
 import { resolvePluginResource } from './package-meta.ts'
 import { barePackageName } from './profile-resolution/resolver.ts'
 import type {} from './profile-resolution/service.ts'
@@ -67,12 +67,12 @@ function manifestOf(ctx: Context, name: string, parentURL: string): object | und
  * @param ctx Context carrying launcher-owned profile facts; non-profile contexts retain their rows.
  * @param entries Complete effective entry list, after patch composition.
  * @param parentURL Resolution base of the tree that will import these rows.
- * @param binName Diagnostic prefix for a denied row; defaults to `dsh`.
+ * @param binName Diagnostic prefix for a denied row; defaults to `nexcore`.
  * @returns Detached rows with incompatible entries denied; reads the profile compatibility file once.
  * @throws For malformed compatibility permissions or a profile composition without a resolution base.
  */
 export function prepareProfileEntries(
-  ctx: Context, entries: readonly EntryOptions[], parentURL: string | undefined, binName = 'dsh',
+  ctx: Context, entries: readonly EntryOptions[], parentURL: string | undefined, binName = 'nexcore',
 ): EntryOptions[] {
   // Admission runs before the composed tree mounts, so no plugin-owned logger exporter exists yet;
   // composition-stage diagnostics go to stderr like the profile launcher's skipped-bundle report.
@@ -127,9 +127,9 @@ function preflight(
         continue
       }
       // The `group` marker, not the module name, is what makes a row another tree carrier.
-      if ((row.group === true || row.name === 'cordis:group' || row.name === '@deepseek-ai/cordis-plugin-group')
+      if ((row.group === true || row.name === 'cordis:group' || row.name === '@nexcorecode/cordis-plugin-group')
         && Array.isArray(row.config) && check(row.config as EntryOptions[], base)) blocked = true
-      if (row.name !== 'cordis:include' && row.name !== '@deepseek-ai/cordis-plugin-include') continue
+      if (row.name !== 'cordis:include' && row.name !== '@nexcorecode/cordis-plugin-include') continue
       const reached = includedConflicts(row, base)
       if (reached !== undefined) {
         deny(row, reached)
@@ -174,11 +174,11 @@ function preflight(
  * @param ctx Profile context prepared by the launcher.
  * @param patches Original ordered profile patches; these remain unchanged.
  * @param parentURL Root Include's resolution base.
- * @param binName Diagnostic prefix for a denied row; defaults to `dsh`.
+ * @param binName Diagnostic prefix for a denied row; defaults to `nexcore`.
  * @returns One prepared insertion patch for profiles, or the original patches for non-profile callers.
  */
 export function prepareProfilePatches(
-  ctx: Context, patches: PatchOptions[], parentURL: string, binName = 'dsh',
+  ctx: Context, patches: PatchOptions[], parentURL: string, binName = 'nexcore',
 ): PatchOptions[] {
   if (ctx.get('profileContext') === undefined) return patches
   const entries = applyEntryPatches([], structuredClone(patches), patchWarning(ctx)).data

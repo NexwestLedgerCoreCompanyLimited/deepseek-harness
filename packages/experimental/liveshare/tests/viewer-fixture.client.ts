@@ -5,7 +5,7 @@
  * A spec names the situation it needs on the served address and the owner reads those switches
  * ({@link fixtureOptionsFromLocation}), so the query stays the one place a spec states its world.
  *
- * @module @deepseek-ai/dsh-experimental-liveshare/tests/viewer-fixture
+ * @module @nexcorecode/harness-experimental-liveshare/tests/viewer-fixture
  */
 
 import {
@@ -13,10 +13,10 @@ import {
   createSystemMessage,
   createToolResultMessage,
   createUserMessage,
-} from '@deepseek-ai/dsh-llm/message'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { RemoteAccessFrame, RemoteAccessGrant } from '@deepseek-ai/dsh-api-remote-access/client'
-import type { MessageId, ReasoningEffortId, ToolCallId } from '@deepseek-ai/dsh-llm/types'
+} from '@nexcorecode/harness-llm/message'
+import { brandString } from '@nexcorecode/harness-brand'
+import type { RemoteAccessFrame, RemoteAccessGrant } from '@nexcorecode/harness-api-remote-access/client'
+import type { MessageId, ReasoningEffortId, ToolCallId } from '@nexcorecode/harness-llm/types'
 import type {
   AssistantMessage,
   ContentBlock,
@@ -25,18 +25,18 @@ import type {
   TokenUsage,
   ToolResultMessage,
   UserMessage,
-} from '@deepseek-ai/dsh-llm'
-import type { LlmAttemptId } from '@deepseek-ai/dsh-llm/types'
+} from '@nexcorecode/harness-llm'
+import type { LlmAttemptId } from '@nexcorecode/harness-llm/types'
 import {
   AssistantStreamAccumulator,
   expandAssistantStream,
   type AssistantStreamRecord,
-} from '@deepseek-ai/dsh-llm/assistant-stream'
-import type { AttachmentIdType, ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
-import type { RetryId } from '@deepseek-ai/dsh-llm-retry/types'
-import type { SessionTitleEventData, SessionTitleProviderId } from '@deepseek-ai/dsh-session-title/types'
-import type {} from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-tool-present/types'
+} from '@nexcorecode/harness-llm/assistant-stream'
+import type { AttachmentIdType, ImageAttachmentRef } from '@nexcorecode/harness-attachment'
+import type { RetryId } from '@nexcorecode/harness-llm-retry/types'
+import type { SessionTitleEventData, SessionTitleProviderId } from '@nexcorecode/harness-session-title/types'
+import type {} from '@nexcorecode/harness-agent'
+import type {} from '@nexcorecode/harness-tool-present/types'
 import type {
   SessionEvent,
   SessionEventMap,
@@ -45,20 +45,20 @@ import type {
   SessionSeqCursor,
   SurfaceEventType,
   SurfaceOp,
-} from '@deepseek-ai/dsh-session/types'
-import { SESSION_FORMAT_VERSION, SessionSeq } from '@deepseek-ai/dsh-session/types'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
-import type { TodoItem } from '@deepseek-ai/dsh-tool-todo/client'
-import type { CommandDefinitionId, CommandId, CommandDescriptor, CommandExecution, CommandResult } from '@deepseek-ai/dsh-commands/types'
-import type { CredentialInfo } from '@deepseek-ai/dsh-credentials/types'
-import type { DirectoryListing as FixtureDirectoryListing } from '@deepseek-ai/dsh-host-directory-picker/types'
-import type { SettingsDescribeValue, SettingsNamespaceView } from '@deepseek-ai/dsh-settings/types'
-import { deriveEventMessage, foldSurface } from '@deepseek-ai/dsh-session/surface'
+} from '@nexcorecode/harness-session/types'
+import { SESSION_FORMAT_VERSION, SessionSeq } from '@nexcorecode/harness-session/types'
+import type { JsonValue } from '@nexcorecode/harness-util-values'
+import type { TodoItem } from '@nexcorecode/harness-tool-todo/client'
+import type { CommandDefinitionId, CommandId, CommandDescriptor, CommandExecution, CommandResult } from '@nexcorecode/harness-commands/types'
+import type { CredentialInfo } from '@nexcorecode/harness-credentials/types'
+import type { DirectoryListing as FixtureDirectoryListing } from '@nexcorecode/harness-host-directory-picker/types'
+import type { SettingsDescribeValue, SettingsNamespaceView } from '@nexcorecode/harness-settings/types'
+import { deriveEventMessage, foldSurface } from '@nexcorecode/harness-session/surface'
 import type {
   ClientConnectionRpc, ConnectionRpcFailure, ConnectionRpcResult, RpcResult,
-} from '@deepseek-ai/dsh-client-connection/client'
+} from '@nexcorecode/harness-client-connection/client'
 
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@nexcorecode/harness-llm' {
   interface MessageSourceMap {
     /** Fixture-authored context injection, namespaced as the v3-to-v4 migration names external producers. */
     'plugin:fixture': { kind: 'plugin:fixture' }
@@ -72,19 +72,19 @@ declare module '@deepseek-ai/dsh-llm' {
  * message source above) and its fabricated log stays a real discriminated
  * {@link SessionEvent} union.
  */
-declare module '@deepseek-ai/dsh-session/types' {
+declare module '@nexcorecode/harness-session/types' {
   interface SessionEventMap {
     /** Host-only title event uses the title domain's client-safe payload. */
     'session/title': SessionTitleEventData
     /** Host-only approval override, matching the current user-approval declaration. */
     'approval/policy': { policy: 'ask' | 'never'; source?: 'delegation' }
-    /** Mirrors `@deepseek-ai/dsh-permission-presets`'s durable preset intent. */
+    /** Mirrors `@nexcorecode/harness-permission-presets`'s durable preset intent. */
     'permission/preset': { preset: string }
-    /** Mirrors `@deepseek-ai/dsh-sandbox-policy`'s durable sandbox-mode switch. */
+    /** Mirrors `@nexcorecode/harness-sandbox-policy`'s durable sandbox-mode switch. */
     'sandbox/mode': { mode: string }
-    /** Mirrors `@deepseek-ai/dsh-plan-mode`'s log-only plan-mode switch. */
+    /** Mirrors `@nexcorecode/harness-plan-mode`'s log-only plan-mode switch. */
     'plan/mode': { active: boolean }
-    /** Mirrors `@deepseek-ai/dsh-goal`'s durable goal mutation. */
+    /** Mirrors `@nexcorecode/harness-goal`'s durable goal mutation. */
     'goal/change': FxGoalChange
   }
 }
@@ -2170,9 +2170,9 @@ function createFixtureWorld(options: FixtureOptions): FixtureWorld {
    * roster a GUI journey sees after writing is the text it wrote.
    */
   const fixturePresets = new Map<string, { trust: 'system' | 'user'; content: string }>([
-    ['standard', { trust: 'system', content: "- id: tool-bash\n  name: '@deepseek-ai/dsh-tool-bash'\n" }],
-    ['minimal', { trust: 'system', content: "- id: tool-web-search\n  name: '@deepseek-ai/dsh-tool-web-search'\n" }],
-    ['my-agent', { trust: 'user', content: "- id: tool-read\n  name: '@deepseek-ai/dsh-tool-read'\n" }],
+    ['standard', { trust: 'system', content: "- id: tool-bash\n  name: '@nexcorecode/harness-tool-bash'\n" }],
+    ['minimal', { trust: 'system', content: "- id: tool-web-search\n  name: '@nexcorecode/harness-tool-web-search'\n" }],
+    ['my-agent', { trust: 'user', content: "- id: tool-read\n  name: '@nexcorecode/harness-tool-read'\n" }],
   ])
   let fixtureDefaultPreset = 'standard'
   const nextTurn = new Map<SessionId, number>([[sid('fx-alpha'), 75]])
@@ -2535,9 +2535,9 @@ function createFixtureWorld(options: FixtureOptions): FixtureWorld {
         value: [
           { name: 'compact', description: 'fixture：压缩当前会话上下文' },
           { name: 'echo', description: 'fixture：回显参数', input: { hint: 'text to echo' } },
-          { definitionId: brandString<CommandDefinitionId>('@deepseek-ai/dsh-command-goal'), name: 'goal', description: 'Set or view the goal for a long-running task', input: { hint: '<objective>', attachments: true } },
-          { definitionId: brandString<CommandDefinitionId>('@deepseek-ai/dsh-permission-presets'), name: 'permission', description: 'Switch the permission preset (sandbox mode + approval policy)', input: { hint: '<preset>' } },
-          { definitionId: brandString<CommandDefinitionId>('@deepseek-ai/dsh-plan-mode'), name: 'plan', description: 'Enter or leave plan mode', input: { hint: '[off|message]', attachments: true } },
+          { definitionId: brandString<CommandDefinitionId>('@nexcorecode/harness-command-goal'), name: 'goal', description: 'Set or view the goal for a long-running task', input: { hint: '<objective>', attachments: true } },
+          { definitionId: brandString<CommandDefinitionId>('@nexcorecode/harness-permission-presets'), name: 'permission', description: 'Switch the permission preset (sandbox mode + approval policy)', input: { hint: '<preset>' } },
+          { definitionId: brandString<CommandDefinitionId>('@nexcorecode/harness-plan-mode'), name: 'plan', description: 'Enter or leave plan mode', input: { hint: '[off|message]', attachments: true } },
         ],
       }
     },

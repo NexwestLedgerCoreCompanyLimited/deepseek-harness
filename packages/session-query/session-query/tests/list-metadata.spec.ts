@@ -1,10 +1,10 @@
 /** Session-list metadata is registered and read through the query service lifecycle. */
 
-import { Context } from '@deepseek-ai/cordis'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import SessionStore from '@deepseek-ai/dsh-session'
-import type { Session } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
+import { Context } from '@nexcorecode/cordis'
+import { createUserMessage } from '@nexcorecode/harness-llm'
+import SessionStore from '@nexcorecode/harness-session'
+import type { Session } from '@nexcorecode/harness-session'
+import SessionProjectionRegistry from '@nexcorecode/harness-session-projection'
 import { describe, expect, it, onTestFinished } from 'vitest'
 import { TestSessionQueryEngine } from './test-service.ts'
 

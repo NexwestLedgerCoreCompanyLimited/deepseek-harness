@@ -2,11 +2,11 @@
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import SessionStore, { appendPluginRecord, type SessionId, type SessionEvent } from '@deepseek-ai/dsh-session'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import { type ReasoningEffortId, createUserMessage } from '@deepseek-ai/dsh-llm'
-import type {} from '@deepseek-ai/dsh-experimental-translator/types'
+import { Context } from '@nexcorecode/cordis'
+import SessionStore, { appendPluginRecord, type SessionId, type SessionEvent } from '@nexcorecode/harness-session'
+import { brandString } from '@nexcorecode/harness-brand'
+import { type ReasoningEffortId, createUserMessage } from '@nexcorecode/harness-llm'
+import type {} from '@nexcorecode/harness-experimental-translator/types'
 import { createProcessDeepSeekHarness } from '../src/api.ts'
 
 const expectedPath = fileURLToPath(new URL('./expected/cot-translation-projection.json', import.meta.url))

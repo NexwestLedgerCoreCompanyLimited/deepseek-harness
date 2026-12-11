@@ -3,18 +3,18 @@
  * Post-execute policies settle before retention; canonical program values
  * remain intact. Missing recovery storage or image pricing keeps the original
  * content and reports the reason through the logger.
- * @module @deepseek-ai/dsh-spill-policy
+ * @module @nexcorecode/harness-spill-policy
  */
-import type {} from '@deepseek-ai/dsh-tool-executor-ptc'
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { createUserMessage, resolveImageAttachmentAccess } from '@deepseek-ai/dsh-llm'
-import type { ContentBlock, ImageBlock, LlmImageRequestPrice, ToolCallId } from '@deepseek-ai/dsh-llm'
-import { estimateContent } from '@deepseek-ai/dsh-token-meter/estimate'
-import type { SpillRef } from '@deepseek-ai/dsh-spill'
-import type { PostToolDecision, ToolExecution } from '@deepseek-ai/dsh-tools'
-import type {} from '@deepseek-ai/dsh-attachment'
-import type {} from '@deepseek-ai/dsh-fs'
+import type {} from '@nexcorecode/harness-tool-executor-ptc'
+import type { Context } from '@nexcorecode/cordis'
+import z from '@nexcorecode/schemastery'
+import { createUserMessage, resolveImageAttachmentAccess } from '@nexcorecode/harness-llm'
+import type { ContentBlock, ImageBlock, LlmImageRequestPrice, ToolCallId } from '@nexcorecode/harness-llm'
+import { estimateContent } from '@nexcorecode/harness-token-meter/estimate'
+import type { SpillRef } from '@nexcorecode/harness-spill'
+import type { PostToolDecision, ToolExecution } from '@nexcorecode/harness-tools'
+import type {} from '@nexcorecode/harness-attachment'
+import type {} from '@nexcorecode/harness-fs'
 import type { SpillPolicyExec } from './types.ts'
 import { formatSpillNotice } from './notice.ts'
 import { retainContent } from './retention.ts'

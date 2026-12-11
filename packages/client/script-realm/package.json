@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-client-script-realm",
+  "name": "@nexcorecode/harness-client-script-realm",
   "description": "Direct-reference script environments and Cordis-owned provider registration",
   "version": "0.2.2-rc.5",
   "publishConfig": {
@@ -28,11 +28,11 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~"
+    "@nexcorecode/cordis": "workspace:~"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*"
+    "@nexcorecode/cordis": "workspace:~",
+    "@nexcorecode/harness-brand": "workspace:*"
   },
   "files": [
     "locale/*.json",

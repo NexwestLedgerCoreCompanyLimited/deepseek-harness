@@ -1,12 +1,12 @@
 /** Cancellable commands under the calling Session's existing file policy, whose stdout is collected within a bound or streamed. */
 
 import type { Readable } from 'node:stream'
-import type { Context } from '@deepseek-ai/cordis'
-import type { SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
+import type { Context } from '@nexcorecode/cordis'
+import type { SandboxExecutionPolicy } from '@nexcorecode/harness-sandbox'
 import type {
   SubprocessCollect, SubprocessCollectedOutputs, SubprocessHandle, SubprocessOutcome, SubprocessOutputReader,
-} from '@deepseek-ai/dsh-subprocess'
-import { deadline, timeoutOf } from '@deepseek-ai/dsh-timeout'
+} from '@nexcorecode/harness-subprocess'
+import { deadline, timeoutOf } from '@nexcorecode/harness-timeout'
 import { WorktreeError } from './error.ts'
 
 /** Resolved process resource limits owned by the worktree service. */

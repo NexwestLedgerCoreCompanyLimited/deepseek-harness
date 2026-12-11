@@ -3,17 +3,17 @@
 import {
   isAppendSurfaceEvent,
   SessionLogOffset,
-} from '@deepseek-ai/dsh-session'
+} from '@nexcorecode/harness-session'
 import type {
   SessionEvent,
   SessionHeader,
   SessionId,
   SessionLogOffset as SessionLogOffsetType,
   SessionSeqCursor,
-} from '@deepseek-ai/dsh-session'
-import type { SessionObservation } from '@deepseek-ai/dsh-session-query'
-import type {} from '@deepseek-ai/dsh-subagent'
-import { RemoteError } from '@deepseek-ai/dsh-typert-protocol'
+} from '@nexcorecode/harness-session'
+import type { SessionObservation } from '@nexcorecode/harness-session-query'
+import type {} from '@nexcorecode/harness-subagent'
+import { RemoteError } from '@nexcorecode/harness-typert-protocol'
 import type {
   SessionAddress,
   SessionEventEntry,

@@ -1,17 +1,17 @@
 /** Headless exit status after parent summaries fail outside a durable terminal. */
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import AgentDefaultModelConfig from '@deepseek-ai/dsh-agent-default-model'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
-import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import type { SessionId, SessionEvent } from '@deepseek-ai/dsh-session'
+import { Context } from '@nexcorecode/cordis'
+import type { Agent } from '@nexcorecode/harness-agent'
+import AgentDefaultModelConfig from '@nexcorecode/harness-agent-default-model'
+import AgentLoop from '@nexcorecode/harness-agent-loop'
+import { mountAgentLoopTestDependencies } from '@nexcorecode/harness-agent-loop-testkit'
+import { createUserMessage } from '@nexcorecode/harness-llm'
+import type { SessionId, SessionEvent } from '@nexcorecode/harness-session'
 import { MockAdapter, textResponse } from '../../../core/agent-loop/tests/mock-adapter.ts'
 import { apply } from '../src/index.ts'
 import { internals } from '../src/runner-internals.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@nexcorecode/harness-brand'
 
 const originalInternals = { ...internals }
 let ctx: Context | undefined
@@ -75,7 +75,7 @@ describe('headless terminal failures', () => {
     const result = await test.run(json)
     expect(failures).toHaveLength(1)
     expect(result.code).toBe(1)
-    expect(result.err).toBe(`dsh: summary ${failedEvent} unavailable\n`)
+    expect(result.err).toBe(`nexcore: summary ${failedEvent} unavailable\n`)
     if (json) {
       const events = result.out.trim().split('\n').map(line => JSON.parse(line) as { type: string; message?: string })
       expect(events.at(-1)).toEqual({ type: 'error', message: `summary ${failedEvent} unavailable` })
@@ -102,7 +102,7 @@ describe('headless terminal failures', () => {
 
     await expect(test.run()).resolves.toEqual(recover
       ? { code: 0, out: 'summary\n', err: '' }
-      : { code: 1, out: 'waiting\n', err: 'dsh: UNKNOWN: summary hook failed\n' })
+      : { code: 1, out: 'waiting\n', err: 'nexcore: UNKNOWN: summary hook failed\n' })
   })
 
   it.each(['turn/start', 'turn/end'] as const)('accepts a recovered summary after a missing %s', async (failedEvent) => {

@@ -1,10 +1,10 @@
 /** Session-scoped durable image URL cache shared by Conversation targets. */
-import type { Context } from '@deepseek-ai/cordis'
-import type { ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
-import type { ISessions, SessionBinding } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { bytesToBase64 } from '@deepseek-ai/dsh-util-crypto'
-import { WeakMapWithValues } from '@deepseek-ai/dsh-util-values'
+import type { Context } from '@nexcorecode/cordis'
+import type { ImageAttachmentRef } from '@nexcorecode/harness-attachment'
+import type { ISessions, SessionBinding } from '@nexcorecode/harness-api-session-controller/client'
+import type { SessionId } from '@nexcorecode/harness-session/types'
+import { bytesToBase64 } from '@nexcorecode/harness-util-crypto'
+import { WeakMapWithValues } from '@nexcorecode/harness-util-values'
 
 interface ImageUrlEntry {
   readonly binding: SessionBinding

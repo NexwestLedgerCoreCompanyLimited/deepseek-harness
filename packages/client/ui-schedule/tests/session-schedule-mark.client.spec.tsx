@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { makeTranslate, RemoteError } from '@deepseek-ai/dsh-client-test-runtime'
-import type { RemoteResult } from '@deepseek-ai/dsh-api-remotes/client'
+import { makeTranslate, RemoteError } from '@nexcorecode/harness-client-test-runtime'
+import type { RemoteResult } from '@nexcorecode/harness-api-remotes/client'
 import type {
   ScheduleDeleteResult, ScheduleId, ScheduleCatalogEntry as ScheduleCatalogEntry,
-} from '@deepseek-ai/dsh-schedule/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { bindSnapshotSelector } from '@deepseek-ai/dsh-client-ui-renderer/src/client/bind.ts'
+} from '@nexcorecode/harness-schedule/client'
+import type { SessionId } from '@nexcorecode/harness-session/types'
+import { bindSnapshotSelector } from '@nexcorecode/harness-client-ui-renderer/src/client/bind.ts'
 import { createCatalogSource, type CatalogInjected } from '../src/client/catalog-source.ts'
 import { SessionScheduleMark, type SessionScheduleMarkProps } from '../src/client/SessionScheduleMark.tsx'
 import { en } from '../src/client/locales.ts'

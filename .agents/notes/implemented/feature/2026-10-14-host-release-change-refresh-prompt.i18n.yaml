@@ -6,8 +6,8 @@
   en: 559df9281e9994e0
   zh: c51f2b1f9973127f
 /agent-note-prompt-to-reload-when-the-host-release-changes-instead-of-hot-replacing-across-releases/problem:
-  en: d98f5657dd30d9da
-  zh: 19d1210e57eb663b
+  en: a36e09daec18eab4
+  zh: 097b44fbe9022329
 /agent-note-prompt-to-reload-when-the-host-release-changes-instead-of-hot-replacing-across-releases/decision:
   en: d39be9788fe2a0c9
   zh: 1a68a3ae4d73930d
@@ -27,8 +27,8 @@
   en: 41b5a3346a7edffa
   zh: a05ed84017556760
 /agent-note-prompt-to-reload-when-the-host-release-changes-instead-of-hot-replacing-across-releases/alternatives-considered:
-  en: abb9d7ab9ef1df15
-  zh: 1704732daf5f2886
+  en: 7e248d184d323316
+  zh: 696b17ebc9b3e8f5
 /agent-note-prompt-to-reload-when-the-host-release-changes-instead-of-hot-replacing-across-releases/consequences:
   en: a21bf34ac3983fbb
   zh: c6278ef441587a48

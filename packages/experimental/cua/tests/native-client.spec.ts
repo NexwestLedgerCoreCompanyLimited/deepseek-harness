@@ -1,16 +1,16 @@
 /** Controlled connection streams exercise the platform-independent native protocol client. */
 import { PassThrough, Writable } from 'node:stream'
-import { HarnessError } from '@deepseek-ai/dsh-error'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import { Context } from '@deepseek-ai/cordis'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import { NativeToolExecutor } from '@deepseek-ai/dsh-tool-executor-native'
-import Tools, { defineTool } from '@deepseek-ai/dsh-tools'
+import { HarnessError } from '@nexcorecode/harness-error'
+import type { ToolCallId } from '@nexcorecode/harness-llm'
+import { Context } from '@nexcorecode/cordis'
+import SystemPrompt from '@nexcorecode/harness-system-prompt'
+import { NativeToolExecutor } from '@nexcorecode/harness-tool-executor-native'
+import Tools, { defineTool } from '@nexcorecode/harness-tools'
 import type { NativeChannel } from '../src/native-client.ts'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 import { z } from 'zod'
 import { NativeClient, NativeError } from '../src/native-client.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@nexcorecode/harness-brand'
 
 const shared = vi.hoisted(() => ({ create: vi.fn() }))
 

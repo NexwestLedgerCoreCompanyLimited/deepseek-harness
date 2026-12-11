@@ -5,40 +5,40 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import Include from '@deepseek-ai/cordis-plugin-include'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import LocalBashExecutor from '@deepseek-ai/dsh-bash-local'
-import ForgeService from '@deepseek-ai/dsh-experimental-forge'
-import * as ForgeGitHub from '@deepseek-ai/dsh-experimental-forge-github'
-import * as ForgeGitLab from '@deepseek-ai/dsh-forge-gitlab'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import LlmRuntime, { createUserMessage, LlmAdapter, type ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk, ToolCallBlock } from '@deepseek-ai/dsh-llm'
-import NodeRuntime from '@deepseek-ai/dsh-ptc-runtime-node'
-import LocalSandbox from '@deepseek-ai/dsh-sandbox-local'
-import SandboxPolicy from '@deepseek-ai/dsh-sandbox-policy'
-import SessionStore, { pluginRecordOf, type SessionId } from '@deepseek-ai/dsh-session'
-import type { Session } from '@deepseek-ai/dsh-session'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import * as ShellEnv from '@deepseek-ai/dsh-shell-env'
-import LocalSubprocessRuntime from '@deepseek-ai/dsh-subprocess-local'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as ToolBash from '@deepseek-ai/dsh-tool-bash'
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
-import * as PtcToolExecutor from '@deepseek-ai/dsh-tool-executor-ptc'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import WorkingDirectoryService from '@deepseek-ai/dsh-working-directory'
-import { GH_COMMANDS } from '@deepseek-ai/dsh-experimental-forge-github/src/commands.ts'
-import { GLAB_COMMANDS } from '@deepseek-ai/dsh-forge-gitlab/src/commands.ts'
+import { Context } from '@nexcorecode/cordis'
+import Loader from '@nexcorecode/cordis-plugin-loader'
+import Include from '@nexcorecode/cordis-plugin-include'
+import AgentRegistry from '@nexcorecode/harness-agent'
+import AgentLoop from '@nexcorecode/harness-agent-loop'
+import LocalBashExecutor from '@nexcorecode/harness-bash-local'
+import ForgeService from '@nexcorecode/harness-experimental-forge'
+import * as ForgeGitHub from '@nexcorecode/harness-experimental-forge-github'
+import * as ForgeGitLab from '@nexcorecode/harness-forge-gitlab'
+import LocalFileSystem from '@nexcorecode/harness-fs-local'
+import LlmRuntime, { createUserMessage, LlmAdapter, type ToolCallId } from '@nexcorecode/harness-llm'
+import type { GenerateOptions, LlmResolvedModelInfo, StreamChunk, ToolCallBlock } from '@nexcorecode/harness-llm'
+import NodeRuntime from '@nexcorecode/harness-ptc-runtime-node'
+import LocalSandbox from '@nexcorecode/harness-sandbox-local'
+import SandboxPolicy from '@nexcorecode/harness-sandbox-policy'
+import SessionStore, { pluginRecordOf, type SessionId } from '@nexcorecode/harness-session'
+import type { Session } from '@nexcorecode/harness-session'
+import SessionProjectionRegistry from '@nexcorecode/harness-session-projection'
+import * as ShellEnv from '@nexcorecode/harness-shell-env'
+import LocalSubprocessRuntime from '@nexcorecode/harness-subprocess-local'
+import SystemPrompt from '@nexcorecode/harness-system-prompt'
+import * as ToolBash from '@nexcorecode/harness-tool-bash'
+import * as NativeToolExecutor from '@nexcorecode/harness-tool-executor-native'
+import * as PtcToolExecutor from '@nexcorecode/harness-tool-executor-ptc'
+import ToolRuntime from '@nexcorecode/harness-tools'
+import WorkingDirectoryService from '@nexcorecode/harness-working-directory'
+import { GH_COMMANDS } from '@nexcorecode/harness-experimental-forge-github/src/commands.ts'
+import { GLAB_COMMANDS } from '@nexcorecode/harness-forge-gitlab/src/commands.ts'
 import { compileRules } from '../src/commands.ts'
 import ForgeSessionService from '../src/index.ts'
 import type { SessionChangeRequest, SessionChangeRequestsListener } from '../src/index.ts'
-import type { ShellExecution } from '@deepseek-ai/dsh-shell'
-import type { ToolExecution, ToolExecutionResult, ToolExecutionToken } from '@deepseek-ai/dsh-tools'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import type { ShellExecution } from '@nexcorecode/harness-shell'
+import type { ToolExecution, ToolExecutionResult, ToolExecutionToken } from '@nexcorecode/harness-tools'
+import { brandString } from '@nexcorecode/harness-brand'
 
 /**
  * GitHub CLI fixture: `pr create` prints PR 8; `pr view` prints PR 9, whose description links PR 6;
@@ -222,10 +222,10 @@ const suite = process.platform === 'win32' ? describe.skip : describe
 
 /** Plugins that replace the native executor in PTC mode, in load order. */
 const PTC_MODULES = [
-  ['@deepseek-ai/dsh-sandbox-local', LocalSandbox],
-  ['@deepseek-ai/dsh-sandbox-policy', SandboxPolicy],
-  ['@deepseek-ai/dsh-ptc-runtime-node', NodeRuntime],
-  ['@deepseek-ai/dsh-tool-executor-ptc', PtcToolExecutor],
+  ['@nexcorecode/harness-sandbox-local', LocalSandbox],
+  ['@nexcorecode/harness-sandbox-policy', SandboxPolicy],
+  ['@nexcorecode/harness-ptc-runtime-node', NodeRuntime],
+  ['@nexcorecode/harness-tool-executor-ptc', PtcToolExecutor],
 ] as const
 
 /**
@@ -246,34 +246,34 @@ async function load(mode: 'native' | 'ptc' = 'native') {
   await chmod(join(bin, 'git'), 0o755)
 
   const modules = new Map<string, unknown>([
-    ['@deepseek-ai/dsh-llm', LlmRuntime],
-    ['@deepseek-ai/dsh-session', SessionStore],
-    ['@deepseek-ai/dsh-session-projection', SessionProjectionRegistry],
-    ['@deepseek-ai/dsh-system-prompt', SystemPrompt],
-    ['@deepseek-ai/dsh-fs-local', LocalFileSystem],
-    ['@deepseek-ai/dsh-working-directory', WorkingDirectoryService],
-    ['@deepseek-ai/dsh-tools', ToolRuntime],
-    ...mode === 'native' ? [['@deepseek-ai/dsh-tool-executor-native', NativeToolExecutor] as const] : PTC_MODULES,
-    ['@deepseek-ai/dsh-agent', AgentRegistry],
-    ['@deepseek-ai/dsh-agent-loop', AgentLoop],
-    ['@deepseek-ai/dsh-subprocess-local', LocalSubprocessRuntime],
-    ['@deepseek-ai/dsh-shell-env', ShellEnv],
-    ['@deepseek-ai/dsh-bash-local', LocalBashExecutor],
-    ['@deepseek-ai/dsh-tool-bash', ToolBash],
-    ['@deepseek-ai/dsh-experimental-forge', ForgeService],
-    ['@deepseek-ai/dsh-experimental-forge-github', ForgeGitHub],
-    ['@deepseek-ai/dsh-forge-gitlab', ForgeGitLab],
-    ['@deepseek-ai/dsh-experimental-forge-session', ForgeSessionService],
+    ['@nexcorecode/harness-llm', LlmRuntime],
+    ['@nexcorecode/harness-session', SessionStore],
+    ['@nexcorecode/harness-session-projection', SessionProjectionRegistry],
+    ['@nexcorecode/harness-system-prompt', SystemPrompt],
+    ['@nexcorecode/harness-fs-local', LocalFileSystem],
+    ['@nexcorecode/harness-working-directory', WorkingDirectoryService],
+    ['@nexcorecode/harness-tools', ToolRuntime],
+    ...mode === 'native' ? [['@nexcorecode/harness-tool-executor-native', NativeToolExecutor] as const] : PTC_MODULES,
+    ['@nexcorecode/harness-agent', AgentRegistry],
+    ['@nexcorecode/harness-agent-loop', AgentLoop],
+    ['@nexcorecode/harness-subprocess-local', LocalSubprocessRuntime],
+    ['@nexcorecode/harness-shell-env', ShellEnv],
+    ['@nexcorecode/harness-bash-local', LocalBashExecutor],
+    ['@nexcorecode/harness-tool-bash', ToolBash],
+    ['@nexcorecode/harness-experimental-forge', ForgeService],
+    ['@nexcorecode/harness-experimental-forge-github', ForgeGitHub],
+    ['@nexcorecode/harness-forge-gitlab', ForgeGitLab],
+    ['@nexcorecode/harness-experimental-forge-session', ForgeSessionService],
   ])
   const configs: Record<string, readonly string[]> = {
-    '@deepseek-ai/dsh-agent-loop': ['agents: []'],
-    '@deepseek-ai/dsh-shell-env': [`dshHome: ${JSON.stringify(join(root, 'dsh-home'))}`],
-    '@deepseek-ai/dsh-sandbox-policy': ['mode: danger-full-access'],
-    '@deepseek-ai/dsh-bash-local': ['timeoutMs: 20000'],
-    '@deepseek-ai/dsh-experimental-forge': ['activeIntervalMs: 600000', 'idleIntervalMs: 600000'],
-    '@deepseek-ai/dsh-experimental-forge-github': [`ghCommand: ${JSON.stringify(join(bin, 'gh'))}`],
-    '@deepseek-ai/dsh-forge-gitlab': [`glabCommand: ${JSON.stringify(join(bin, 'glab'))}`, 'hosts: [gitlab.example.test]'],
-    '@deepseek-ai/dsh-experimental-forge-session': ['discoveryTimeoutMs: 20000'],
+    '@nexcorecode/harness-agent-loop': ['agents: []'],
+    '@nexcorecode/harness-shell-env': [`dshHome: ${JSON.stringify(join(root, 'dsh-home'))}`],
+    '@nexcorecode/harness-sandbox-policy': ['mode: danger-full-access'],
+    '@nexcorecode/harness-bash-local': ['timeoutMs: 20000'],
+    '@nexcorecode/harness-experimental-forge': ['activeIntervalMs: 600000', 'idleIntervalMs: 600000'],
+    '@nexcorecode/harness-experimental-forge-github': [`ghCommand: ${JSON.stringify(join(bin, 'gh'))}`],
+    '@nexcorecode/harness-forge-gitlab': [`glabCommand: ${JSON.stringify(join(bin, 'glab'))}`, 'hosts: [gitlab.example.test]'],
+    '@nexcorecode/harness-experimental-forge-session': ['discoveryTimeoutMs: 20000'],
   }
   const configPath = join(root, 'cordis.yml')
   await writeFile(configPath, [...modules.keys()].flatMap(name => [
@@ -307,7 +307,7 @@ async function observerFixture() {
     isError: false, content: [{ type: 'text', text: '{"number":9}' }],
     value: { kind: 'foreground', cwd: root, exitCode: 0, signal: null, timedOut: false, aborted: false },
   }
-  const entry = [...ctx.loader.entries()].find(candidate => candidate.options.name === 'cordis:@deepseek-ai/dsh-experimental-forge-session')!
+  const entry = [...ctx.loader.entries()].find(candidate => candidate.options.name === 'cordis:@nexcorecode/harness-experimental-forge-session')!
   const records = () => handle.agent.session.snapshotEvents().flatMap((event) => {
     const record = pluginRecordOf(event)
     return record?.type === 'plugin:forge-session/binding' ? [record.data] : []
@@ -484,7 +484,7 @@ suite('forge-session through a real cordis.yml Loader composition', () => {
       ? [entry.update.snapshot.title, entry.update.snapshot.checksRollup]
       : null)).toEqual([['Change 7', 'pending'], ['Change 8', 'success'], ['Change 9', 'success']]) })
 
-    const entry = [...ctx.loader.entries()].find(candidate => candidate.options.name === 'cordis:@deepseek-ai/dsh-experimental-forge-session')
+    const entry = [...ctx.loader.entries()].find(candidate => candidate.options.name === 'cordis:@nexcorecode/harness-experimental-forge-session')
     const row = ctx.sessionProjections.checkpoint(agent.session).forgeChangeRequests
     await entry?.fiber?.dispose()
     expect(ctx.sessionProjections.checkpoint(agent.session)).toHaveProperty('forgeChangeRequests', row)

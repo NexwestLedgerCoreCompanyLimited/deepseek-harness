@@ -1,18 +1,18 @@
 /** Session-owned MCP browser processes and provider catalog activation. @module */
 
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import Schema from '@deepseek-ai/schemastery'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { BrowserUseProviderName } from '@deepseek-ai/dsh-browser-use/types'
-import * as McpClient from '@deepseek-ai/dsh-mcp-client'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import type { Scope } from '@deepseek-ai/dsh-scope'
+import type { Context } from '@nexcorecode/cordis'
+import type { Agent } from '@nexcorecode/harness-agent'
+import Schema from '@nexcorecode/schemastery'
+import { brandString } from '@nexcorecode/harness-brand'
+import type { BrowserUseProviderName } from '@nexcorecode/harness-browser-use/types'
+import * as McpClient from '@nexcorecode/harness-mcp-client'
+import { createScope } from '@nexcorecode/harness-scope'
+import type { Scope } from '@nexcorecode/harness-scope'
 import { BrowserSessionError, SessionResources } from './index.ts'
-import type {} from '@deepseek-ai/dsh-browser-use'
-import { ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
-import type {} from '@deepseek-ai/dsh-system-prompt'
-import type {} from '@deepseek-ai/dsh-working-directory'
+import type {} from '@nexcorecode/harness-browser-use'
+import { ToolContextUnavailableError } from '@nexcorecode/harness-tools'
+import type {} from '@nexcorecode/harness-system-prompt'
+import type {} from '@nexcorecode/harness-working-directory'
 
 /** Browser launch settings shared by the MCP integrations. */
 export interface BrowserMcpLaunchConfig {

@@ -8,38 +8,38 @@
  * factory. It must be imported only after {@link prepareViewerRemoteFaces} answered the generated
  * `/remote` faces these plugins import.
  *
- * @module @deepseek-ai/dsh-experimental-liveshare/tests/viewer-page-roster
+ * @module @nexcorecode/harness-experimental-liveshare/tests/viewer-page-roster
  */
 
-import * as apiGateway from '@deepseek-ai/dsh-api-gateway/client'
-import * as apiRemoteAccess from '@deepseek-ai/dsh-api-remote-access/client'
-import * as apiRemotes from '@deepseek-ai/dsh-api-remotes/client'
-import * as apiSessionController from '@deepseek-ai/dsh-api-session-controller/client'
-import * as apiWorkspaceController from '@deepseek-ai/dsh-api-workspace-controller/client'
-import * as clientConnection from '@deepseek-ai/dsh-client-connection/client'
-import * as clientFileUpload from '@deepseek-ai/dsh-client-file-upload/client'
-import * as clientLocale from '@deepseek-ai/dsh-client-locale/client'
-import * as clientModules from '@deepseek-ai/dsh-client-modules/client'
-import * as clientResources from '@deepseek-ai/dsh-client-resources/client'
-import * as clientShortcuts from '@deepseek-ai/dsh-client-shortcuts/client'
-import * as uiAttachment from '@deepseek-ai/dsh-client-ui-attachment/client'
-import * as uiChat from '@deepseek-ai/dsh-client-ui-chat/client'
-import * as uiContextMenu from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import * as uiConversation from '@deepseek-ai/dsh-client-ui-conversation/client'
-import * as uiDeliverables from '@deepseek-ai/dsh-client-ui-deliverables/client'
-import * as uiFileDrag from '@deepseek-ai/dsh-client-ui-file-drag/client'
-import * as uiLayout from '@deepseek-ai/dsh-client-ui-layout/client'
-import * as uiRenderer from '@deepseek-ai/dsh-client-ui-renderer/client'
-import * as uiSession from '@deepseek-ai/dsh-client-ui-session/client'
-import * as uiSessionStatus from '@deepseek-ai/dsh-client-ui-session-status/client'
-import * as uiSettings from '@deepseek-ai/dsh-client-ui-settings/client'
-import * as uiSidebar from '@deepseek-ai/dsh-client-ui-sidebar/client'
-import * as uiSidebarRight from '@deepseek-ai/dsh-client-ui-sidebar-right/client'
-import * as uiTheme from '@deepseek-ai/dsh-client-ui-theme/client'
-import * as uiTool from '@deepseek-ai/dsh-client-ui-tool/client'
-import * as uiTrajectory from '@deepseek-ai/dsh-client-ui-trajectory/client'
-import * as uiWorkspace from '@deepseek-ai/dsh-client-ui-workspace/client'
-import * as typertRegistry from '@deepseek-ai/dsh-typert-registry/client'
+import * as apiGateway from '@nexcorecode/harness-api-gateway/client'
+import * as apiRemoteAccess from '@nexcorecode/harness-api-remote-access/client'
+import * as apiRemotes from '@nexcorecode/harness-api-remotes/client'
+import * as apiSessionController from '@nexcorecode/harness-api-session-controller/client'
+import * as apiWorkspaceController from '@nexcorecode/harness-api-workspace-controller/client'
+import * as clientConnection from '@nexcorecode/harness-client-connection/client'
+import * as clientFileUpload from '@nexcorecode/harness-client-file-upload/client'
+import * as clientLocale from '@nexcorecode/harness-client-locale/client'
+import * as clientModules from '@nexcorecode/harness-client-modules/client'
+import * as clientResources from '@nexcorecode/harness-client-resources/client'
+import * as clientShortcuts from '@nexcorecode/harness-client-shortcuts/client'
+import * as uiAttachment from '@nexcorecode/harness-client-ui-attachment/client'
+import * as uiChat from '@nexcorecode/harness-client-ui-chat/client'
+import * as uiContextMenu from '@nexcorecode/harness-client-ui-context-menu/client'
+import * as uiConversation from '@nexcorecode/harness-client-ui-conversation/client'
+import * as uiDeliverables from '@nexcorecode/harness-client-ui-deliverables/client'
+import * as uiFileDrag from '@nexcorecode/harness-client-ui-file-drag/client'
+import * as uiLayout from '@nexcorecode/harness-client-ui-layout/client'
+import * as uiRenderer from '@nexcorecode/harness-client-ui-renderer/client'
+import * as uiSession from '@nexcorecode/harness-client-ui-session/client'
+import * as uiSessionStatus from '@nexcorecode/harness-client-ui-session-status/client'
+import * as uiSettings from '@nexcorecode/harness-client-ui-settings/client'
+import * as uiSidebar from '@nexcorecode/harness-client-ui-sidebar/client'
+import * as uiSidebarRight from '@nexcorecode/harness-client-ui-sidebar-right/client'
+import * as uiTheme from '@nexcorecode/harness-client-ui-theme/client'
+import * as uiTool from '@nexcorecode/harness-client-ui-tool/client'
+import * as uiTrajectory from '@nexcorecode/harness-client-ui-trajectory/client'
+import * as uiWorkspace from '@nexcorecode/harness-client-ui-workspace/client'
+import * as typertRegistry from '@nexcorecode/harness-typert-registry/client'
 import * as liveshare from '../src/client/index.ts'
 
 /** One module-table row: the entry id the Loader creates, and that plugin's client exports. */
@@ -49,38 +49,38 @@ export interface ViewerPageRosterRow {
 }
 
 /** Entry id of the module-system bootstrap whose exports the facade hands to the module system. */
-export const VIEWER_PAGE_BOOTSTRAP_ID = '@deepseek-ai/dsh-client-modules'
+export const VIEWER_PAGE_BOOTSTRAP_ID = '@nexcorecode/harness-client-modules'
 
 /** The viewer page roster; Cordis composes these entries by service injection, so order is irrelevant. */
 export const VIEWER_PAGE_ROSTER: readonly ViewerPageRosterRow[] = [
-  { id: '@deepseek-ai/dsh-typert-registry', exports: typertRegistry },
-  { id: '@deepseek-ai/dsh-experimental-liveshare', exports: liveshare },
+  { id: '@nexcorecode/harness-typert-registry', exports: typertRegistry },
+  { id: '@nexcorecode/harness-experimental-liveshare', exports: liveshare },
   { id: VIEWER_PAGE_BOOTSTRAP_ID, exports: clientModules },
-  { id: '@deepseek-ai/dsh-client-connection', exports: clientConnection },
-  { id: '@deepseek-ai/dsh-api-gateway', exports: apiGateway },
-  { id: '@deepseek-ai/dsh-api-remote-access', exports: apiRemoteAccess },
-  { id: '@deepseek-ai/dsh-api-remotes', exports: apiRemotes },
-  { id: '@deepseek-ai/dsh-api-session-controller', exports: apiSessionController },
-  { id: '@deepseek-ai/dsh-api-workspace-controller', exports: apiWorkspaceController },
-  { id: '@deepseek-ai/dsh-client-file-upload', exports: clientFileUpload },
-  { id: '@deepseek-ai/dsh-client-locale', exports: clientLocale },
-  { id: '@deepseek-ai/dsh-client-resources', exports: clientResources },
-  { id: '@deepseek-ai/dsh-client-shortcuts', exports: clientShortcuts },
-  { id: '@deepseek-ai/dsh-client-ui-renderer', exports: uiRenderer },
-  { id: '@deepseek-ai/dsh-client-ui-theme', exports: uiTheme },
-  { id: '@deepseek-ai/dsh-client-ui-settings', exports: uiSettings },
-  { id: '@deepseek-ai/dsh-client-ui-layout', exports: uiLayout },
-  { id: '@deepseek-ai/dsh-client-ui-session', exports: uiSession },
-  { id: '@deepseek-ai/dsh-client-ui-session-status', exports: uiSessionStatus },
-  { id: '@deepseek-ai/dsh-client-ui-sidebar', exports: uiSidebar },
-  { id: '@deepseek-ai/dsh-client-ui-conversation', exports: uiConversation },
-  { id: '@deepseek-ai/dsh-client-ui-chat', exports: uiChat },
-  { id: '@deepseek-ai/dsh-client-ui-context-menu', exports: uiContextMenu },
-  { id: '@deepseek-ai/dsh-client-ui-tool', exports: uiTool },
-  { id: '@deepseek-ai/dsh-client-ui-attachment', exports: uiAttachment },
-  { id: '@deepseek-ai/dsh-client-ui-file-drag', exports: uiFileDrag },
-  { id: '@deepseek-ai/dsh-client-ui-sidebar-right', exports: uiSidebarRight },
-  { id: '@deepseek-ai/dsh-client-ui-trajectory', exports: uiTrajectory },
-  { id: '@deepseek-ai/dsh-client-ui-deliverables', exports: uiDeliverables },
-  { id: '@deepseek-ai/dsh-client-ui-workspace', exports: uiWorkspace },
+  { id: '@nexcorecode/harness-client-connection', exports: clientConnection },
+  { id: '@nexcorecode/harness-api-gateway', exports: apiGateway },
+  { id: '@nexcorecode/harness-api-remote-access', exports: apiRemoteAccess },
+  { id: '@nexcorecode/harness-api-remotes', exports: apiRemotes },
+  { id: '@nexcorecode/harness-api-session-controller', exports: apiSessionController },
+  { id: '@nexcorecode/harness-api-workspace-controller', exports: apiWorkspaceController },
+  { id: '@nexcorecode/harness-client-file-upload', exports: clientFileUpload },
+  { id: '@nexcorecode/harness-client-locale', exports: clientLocale },
+  { id: '@nexcorecode/harness-client-resources', exports: clientResources },
+  { id: '@nexcorecode/harness-client-shortcuts', exports: clientShortcuts },
+  { id: '@nexcorecode/harness-client-ui-renderer', exports: uiRenderer },
+  { id: '@nexcorecode/harness-client-ui-theme', exports: uiTheme },
+  { id: '@nexcorecode/harness-client-ui-settings', exports: uiSettings },
+  { id: '@nexcorecode/harness-client-ui-layout', exports: uiLayout },
+  { id: '@nexcorecode/harness-client-ui-session', exports: uiSession },
+  { id: '@nexcorecode/harness-client-ui-session-status', exports: uiSessionStatus },
+  { id: '@nexcorecode/harness-client-ui-sidebar', exports: uiSidebar },
+  { id: '@nexcorecode/harness-client-ui-conversation', exports: uiConversation },
+  { id: '@nexcorecode/harness-client-ui-chat', exports: uiChat },
+  { id: '@nexcorecode/harness-client-ui-context-menu', exports: uiContextMenu },
+  { id: '@nexcorecode/harness-client-ui-tool', exports: uiTool },
+  { id: '@nexcorecode/harness-client-ui-attachment', exports: uiAttachment },
+  { id: '@nexcorecode/harness-client-ui-file-drag', exports: uiFileDrag },
+  { id: '@nexcorecode/harness-client-ui-sidebar-right', exports: uiSidebarRight },
+  { id: '@nexcorecode/harness-client-ui-trajectory', exports: uiTrajectory },
+  { id: '@nexcorecode/harness-client-ui-deliverables', exports: uiDeliverables },
+  { id: '@nexcorecode/harness-client-ui-workspace', exports: uiWorkspace },
 ]

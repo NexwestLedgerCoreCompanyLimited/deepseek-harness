@@ -4,32 +4,32 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { Context } from '@deepseek-ai/cordis'
-import Loader from '@deepseek-ai/cordis-plugin-loader'
-import AgentRegistry from '@deepseek-ai/dsh-agent'
-import { loadOverlayPatches } from '@deepseek-ai/dsh-app-boot'
-import { provideWorkingDirectoryFixture } from '@deepseek-ai/dsh-agent-loop-testkit'
-import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
-import { dshHomePath } from '@deepseek-ai/dsh-home-paths'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import OfficeKit from '@deepseek-ai/dsh-office-kit'
-import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
-import { SESSION_FORMAT_VERSION, Session, type SessionId } from '@deepseek-ai/dsh-session'
-import { resolveKitModule } from '@deepseek-ai/dsh-office-kit/src/locate.ts'
-import SkillRegistry from '@deepseek-ai/dsh-skill'
-import * as SkillOffice from '@deepseek-ai/dsh-skill-office'
-import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
-import * as ToolOffice from '@deepseek-ai/dsh-tool-office'
-import { executeToolFixture } from '@deepseek-ai/dsh-tool-testkit'
-import ToolRuntime from '@deepseek-ai/dsh-tools'
-import * as WorkspaceDependencies from '@deepseek-ai/dsh-tool-workspace-dependencies'
+import { Context } from '@nexcorecode/cordis'
+import Loader from '@nexcorecode/cordis-plugin-loader'
+import AgentRegistry from '@nexcorecode/harness-agent'
+import { loadOverlayPatches } from '@nexcorecode/harness-app-boot'
+import { provideWorkingDirectoryFixture } from '@nexcorecode/harness-agent-loop-testkit'
+import LocalFileSystem from '@nexcorecode/harness-fs-local'
+import { dshHomePath } from '@nexcorecode/harness-home-paths'
+import { brandString } from '@nexcorecode/harness-brand'
+import type { ToolCallId } from '@nexcorecode/harness-llm'
+import OfficeKit from '@nexcorecode/harness-office-kit'
+import SessionProjectionRegistry from '@nexcorecode/harness-session-projection'
+import { SESSION_FORMAT_VERSION, Session, type SessionId } from '@nexcorecode/harness-session'
+import { resolveKitModule } from '@nexcorecode/harness-office-kit/src/locate.ts'
+import SkillRegistry from '@nexcorecode/harness-skill'
+import * as SkillOffice from '@nexcorecode/harness-skill-office'
+import SystemPrompt from '@nexcorecode/harness-system-prompt'
+import * as NativeToolExecutor from '@nexcorecode/harness-tool-executor-native'
+import * as ToolOffice from '@nexcorecode/harness-tool-office'
+import { executeToolFixture } from '@nexcorecode/harness-tool-testkit'
+import ToolRuntime from '@nexcorecode/harness-tools'
+import * as WorkspaceDependencies from '@nexcorecode/harness-tool-workspace-dependencies'
 import { afterEach, expect, it, onTestFinished, vi } from 'vitest'
 
 // Kit presence is the deployment fact under test; every other row runs unmodified.
-vi.mock('@deepseek-ai/dsh-office-kit/src/locate.ts', async (original) => {
-  const actual = await original<typeof import('@deepseek-ai/dsh-office-kit/src/locate.ts')>()
+vi.mock('@nexcorecode/harness-office-kit/src/locate.ts', async (original) => {
+  const actual = await original<typeof import('@nexcorecode/harness-office-kit/src/locate.ts')>()
   return { ...actual, resolveKitModule: vi.fn(() => ({ kind: 'missing', error: new Error('Cannot find package') })) }
 })
 
@@ -49,8 +49,8 @@ function presetPlugins(preset: string): { id: string; name: string }[] {
 
 it('mounts the Office tools in the standard and PTC presets and omits it from the minimal preset', () => {
   const office = (preset: string) => presetPlugins(preset).filter(row => row.id === 'tool-office').map(row => row.name)
-  expect(office('standard')).toEqual(['@deepseek-ai/dsh-tool-office'])
-  expect(office('ptc')).toEqual(['@deepseek-ai/dsh-tool-office'])
+  expect(office('standard')).toEqual(['@nexcorecode/harness-tool-office'])
+  expect(office('ptc')).toEqual(['@nexcorecode/harness-tool-office'])
   expect(office('minimal')).toEqual([])
   const host = loadOverlayPatches('desktop-office', fileURLToPath(new URL('../cordis.patch.yml', import.meta.url)))
     .flatMap(patch => patch.insert ?? []).map(row => row.id)

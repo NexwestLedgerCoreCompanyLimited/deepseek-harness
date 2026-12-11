@@ -2,30 +2,30 @@
  * JSON-RPC methods and notifications for out-of-process harness SDKs.
  * The surrounding context owns plugins, persistence, and configured adapters.
  *
- * @module @deepseek-ai/dsh-sdk-jsonrpc-server/server
+ * @module @nexcorecode/harness-sdk-jsonrpc-server/server
  */
 
-import type {} from '@deepseek-ai/dsh-fs'
-import type { Context } from '@deepseek-ai/cordis'
+import type {} from '@nexcorecode/harness-fs'
+import type { Context } from '@nexcorecode/cordis'
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { resolve } from 'node:path'
 import { QueryActivity } from './query-activity.ts'
 import { SdkUserQuestionBridge } from './user-questions.ts'
 import { queryCommand } from './query-input.ts'
 import { queryCommandImages, queryContent } from './query-content.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { Agent, AgentHandle } from '@deepseek-ai/dsh-agent'
-import { admitEncodedImages, type EncodedImageAttachment, type ImageAttachmentRef } from '@deepseek-ai/dsh-attachment'
-import { createUserMessage, type ReasoningEffortId, type ContentBlock, type LlmRuntime } from '@deepseek-ai/dsh-llm'
-import type { SessionId, SessionLogOffset } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import type {} from '@deepseek-ai/dsh-user-approval'
-import type {} from '@deepseek-ai/dsh-permission-presets'
+import { brandString } from '@nexcorecode/harness-brand'
+import type { Agent, AgentHandle } from '@nexcorecode/harness-agent'
+import { admitEncodedImages, type EncodedImageAttachment, type ImageAttachmentRef } from '@nexcorecode/harness-attachment'
+import { createUserMessage, type ReasoningEffortId, type ContentBlock, type LlmRuntime } from '@nexcorecode/harness-llm'
+import type { SessionId, SessionLogOffset } from '@nexcorecode/harness-session'
+import type {} from '@nexcorecode/harness-working-directory'
+import type {} from '@nexcorecode/harness-user-approval'
+import type {} from '@nexcorecode/harness-permission-presets'
 
-import type {} from '@deepseek-ai/dsh-schedule'
-import type { SubagentRunEndInfo } from '@deepseek-ai/dsh-subagent'
-import DeepSeekAuth from '@deepseek-ai/dsh-deepseek-auth'
-import * as LlmDeepSeek from '@deepseek-ai/dsh-llm-deepseek-api-key'
+import type {} from '@nexcorecode/harness-schedule'
+import type { SubagentRunEndInfo } from '@nexcorecode/harness-subagent'
+import DeepSeekAuth from '@nexcorecode/harness-deepseek-auth'
+import * as LlmDeepSeek from '@nexcorecode/harness-llm-deepseek-api-key'
 import type {
   ApprovalRequestParams,
   CommandExecution,
@@ -45,7 +45,7 @@ import type {
   SdkEncodedImageBlock,
   SubagentFinishedNotification,
   SubagentStartedNotification,
-} from '@deepseek-ai/dsh-sdk-protocol'
+} from '@nexcorecode/harness-sdk-protocol'
 
 interface SessionRecord {
   handle: AgentHandle
@@ -603,7 +603,7 @@ export class HarnessSdkJsonRpcServer {
     // No preset composition: this server's compositions keep the model-facing
     // rows in the host plane, so this agent reads them from the global layer. A
     // deployment that configures a roster has to join one here first
-    // (@deepseek-ai/dsh-agent-preset-registry README, "Composing a child agent").
+    // (@nexcorecode/harness-agent-preset-registry README, "Composing a child agent").
     const agentOptions = {
       provider: this.provider,
       model: this.model,

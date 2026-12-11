@@ -1,20 +1,20 @@
 /**
  * Plugin-owned human-command registry shared by interactive UI adapters.
- * @module @deepseek-ai/dsh-commands
+ * @module @nexcorecode/harness-commands
  */
 
-import { Context } from '@deepseek-ai/cordis'
-import { randomUUID } from '@deepseek-ai/dsh-util-crypto'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { AttachmentError, admitEncodedImages } from '@deepseek-ai/dsh-attachment'
-import type { EncodedImageAttachment, FileAttachmentRef, ImageAttachmentRef } from '@deepseek-ai/dsh-attachment/types'
-import type { FileBlock, ImageBlock } from '@deepseek-ai/dsh-llm'
-import { NamedEntries, ScopedLayers } from '@deepseek-ai/dsh-scope'
-import type { ScopeKey, ScopeLayer } from '@deepseek-ai/dsh-scope'
-import { SessionSeq } from '@deepseek-ai/dsh-session'
-import type { Session, SessionEvent, SessionEventMap } from '@deepseek-ai/dsh-session'
-import { TypertRemoteService, Remote } from '@deepseek-ai/dsh-typert-protocol'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@nexcorecode/cordis'
+import { randomUUID } from '@nexcorecode/harness-util-crypto'
+import type { Agent } from '@nexcorecode/harness-agent'
+import { AttachmentError, admitEncodedImages } from '@nexcorecode/harness-attachment'
+import type { EncodedImageAttachment, FileAttachmentRef, ImageAttachmentRef } from '@nexcorecode/harness-attachment/types'
+import type { FileBlock, ImageBlock } from '@nexcorecode/harness-llm'
+import { NamedEntries, ScopedLayers } from '@nexcorecode/harness-scope'
+import type { ScopeKey, ScopeLayer } from '@nexcorecode/harness-scope'
+import { SessionSeq } from '@nexcorecode/harness-session'
+import type { Session, SessionEvent, SessionEventMap } from '@nexcorecode/harness-session'
+import { TypertRemoteService, Remote } from '@nexcorecode/harness-typert-protocol'
+import { brandString } from '@nexcorecode/harness-brand'
 import type { CommandDefinitionId, CommandId } from './brand.ts'
 import type {
   CommandDescriptor,
@@ -110,7 +110,7 @@ class CommandLayer implements ScopeLayer {
   }
 }
 
-declare module '@deepseek-ai/cordis' {
+declare module '@nexcorecode/cordis' {
   interface Context {
     commands: CommandRuntime
   }

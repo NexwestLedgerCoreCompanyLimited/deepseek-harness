@@ -1,20 +1,20 @@
 /** Optional Computer Use controls mounted through existing plugin-page and overlay slots. */
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-cua/remote'
-import type { TypertRemoteContribution } from '@deepseek-ai/dsh-typert-protocol'
-import type {} from '@deepseek-ai/dsh-api-remotes/client'
-import type {} from '@deepseek-ai/dsh-client-locale/client'
-import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
-import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
-import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
-import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
-import type { ComposerChainProps } from '@deepseek-ai/dsh-client-ui-conversation/client'
+import type { Context } from '@nexcorecode/cordis'
+import type {} from '@nexcorecode/harness-cua/remote'
+import type { TypertRemoteContribution } from '@nexcorecode/harness-typert-protocol'
+import type {} from '@nexcorecode/harness-api-remotes/client'
+import type {} from '@nexcorecode/harness-client-locale/client'
+import type {} from '@nexcorecode/harness-client-ui-renderer/client'
+import type {} from '@nexcorecode/harness-client-ui-layout/client'
+import type {} from '@nexcorecode/harness-client-ui-plugin-manager/client'
+import type {} from '@nexcorecode/harness-client-ui-settings/client'
+import type { ComposerChainProps } from '@nexcorecode/harness-client-ui-conversation/client'
 import { ApplicationApproval, selectApplicationApproval } from './ApplicationApproval.tsx'
 import { PermissionController } from './controller.ts'
 import { PermissionPanel, PermissionSetup, PermissionToast } from './PermissionPanel.tsx'
 import { en, ja, es, fr, de, ru, pt, NS, zh, type CuaPermissionLocaleKey } from './locales.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@nexcorecode/harness-client-ui-slots' {
   interface LocaleNamespaceMap {
     /** Native permission controls and application consent. */
     cuaPermissions: CuaPermissionLocaleKey
@@ -37,7 +37,7 @@ export async function mountCuaPermissions(ctx: Context, contribution: TypertRemo
     const controller = new PermissionController(ctx.remote.cuaAccess, () => ctx.locale.getSnapshot().active, async () => {
       const result = await ctx.remote.pluginInventory.list()
       if (!result.ok) return result
-      return { ok: true, value: result.value.entries.some(entry => entry.enabled && entry.moduleName === '@deepseek-ai/dsh-cua-windows') }
+      return { ok: true, value: result.value.entries.some(entry => entry.enabled && entry.moduleName === '@nexcorecode/harness-cua-windows') }
     })
     const face = controller.face()
     ctx.slots.inject('conversation.composer', () => ctx.slots.register({
@@ -46,7 +46,7 @@ export async function mountCuaPermissions(ctx: Context, contribution: TypertRemo
       inject: () => ({ resolveText: (text: { en: string; [locale: string]: string }) => ctx.locale.resolveText(text) }),
     }, ApplicationApproval))
     ctx.inject(['pluginChanges'], (scope) => {
-      const changes = scope.pluginChanges.bundle('@deepseek-ai/dsh-cua-bundle')
+      const changes = scope.pluginChanges.bundle('@nexcorecode/harness-cua-bundle')
       const synchronize = () => { controller.setChanging(changes.getSnapshot()) }
       synchronize()
       scope.effect(() => {
@@ -68,10 +68,10 @@ export async function mountCuaPermissions(ctx: Context, contribution: TypertRemo
     ctx.effect(() => () => controller.dispose())
     ctx.on('connection/reset', face.refresh)
     ctx.slots.inject('plugins.bundle.config', () => ctx.slots.register({
-      name: 'plugins.bundle.config', key: '@deepseek-ai/dsh-cua-bundle', locale: NS, inject: () => settings,
+      name: 'plugins.bundle.config', key: '@nexcorecode/harness-cua-bundle', locale: NS, inject: () => settings,
     }, PermissionPanel))
     ctx.slots.inject('plugins.bundle.activation', () => ctx.slots.register({
-      name: 'plugins.bundle.activation', key: '@deepseek-ai/dsh-cua-bundle', locale: NS, inject: () => face,
+      name: 'plugins.bundle.activation', key: '@nexcorecode/harness-cua-bundle', locale: NS, inject: () => face,
     }, PermissionSetup))
     ctx.slots.inject('shell.overlay', () => ctx.slots.register({
       name: 'shell.overlay', id: 'cua-permission-outcome', locale: NS, inject: () => face,

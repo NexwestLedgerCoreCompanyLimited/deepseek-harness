@@ -6,14 +6,14 @@
  */
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { RemoteHostFacts } from '@deepseek-ai/dsh-api-remotes/client'
-import type { MergeRequest } from '@deepseek-ai/dsh-experimental-forge/types'
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
-import { bindSnapshotSelector, contextMenuHook, makeTranslate } from '@deepseek-ai/dsh-client-test-runtime'
-import type { ContextMenuTarget } from '@deepseek-ai/dsh-client-ui-context-menu/client'
-import type { PanelFoldProps } from '@deepseek-ai/dsh-client-ui-session-panel/client'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import type { RemoteHostFacts } from '@nexcorecode/harness-api-remotes/client'
+import type { MergeRequest } from '@nexcorecode/harness-experimental-forge/types'
+import { createSnapshotStore } from '@nexcorecode/harness-client-store'
+import { bindSnapshotSelector, contextMenuHook, makeTranslate } from '@nexcorecode/harness-client-test-runtime'
+import type { ContextMenuTarget } from '@nexcorecode/harness-client-ui-context-menu/client'
+import type { PanelFoldProps } from '@nexcorecode/harness-client-ui-session-panel/client'
+import type { SessionId } from '@nexcorecode/harness-session/types'
+import { brandString } from '@nexcorecode/harness-brand'
 import {
   ChangeRequestsActions, ChangeRequestsSection, type ChangeRequestsActionsProps, type ChangeRequestsSectionProps,
 } from '../src/client/ChangeRequestsSection.tsx'

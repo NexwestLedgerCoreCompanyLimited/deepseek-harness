@@ -1,20 +1,20 @@
 // @vitest-environment jsdom
-import { createSnapshotStore } from '@deepseek-ai/dsh-client-store'
+import { createSnapshotStore } from '@nexcorecode/harness-client-store'
 /** Global panel rows and DOM focus through the production slot renderer. */
-import type { Context } from '@deepseek-ai/cordis'
+import type { Context } from '@nexcorecode/cordis'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, waitFor, within } from '@testing-library/react'
-import { SlotTestRuntime } from '@deepseek-ai/dsh-client-test-runtime'
-import { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import { en as commonEn } from '@deepseek-ai/dsh-client-locale/src/locales/en.ts'
-import { zh as commonZh } from '@deepseek-ai/dsh-client-locale/src/locales/zh.ts'
-import { IconGlobeOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { ILayout, MainPanelId } from '@deepseek-ai/dsh-client-ui-layout/client'
-import type { PropsRenderSlots, PropsRuntime, SlotLabel } from '@deepseek-ai/dsh-client-ui-slots'
-import type { TrackProductEvent } from '@deepseek-ai/dsh-client-product-analytics/client'
+import { SlotTestRuntime } from '@nexcorecode/harness-client-test-runtime'
+import { LocaleRuntime } from '@nexcorecode/harness-client-locale/client'
+import { en as commonEn } from '@nexcorecode/harness-client-locale/src/locales/en.ts'
+import { zh as commonZh } from '@nexcorecode/harness-client-locale/src/locales/zh.ts'
+import { IconGlobeOutlineRegular } from '@nexcorecode/harness-client-ui-primitives'
+import type { ILayout, MainPanelId } from '@nexcorecode/harness-client-ui-layout/client'
+import type { PropsRenderSlots, PropsRuntime, SlotLabel } from '@nexcorecode/harness-client-ui-slots'
+import type { TrackProductEvent } from '@nexcorecode/harness-client-product-analytics/client'
 import { apply, inject } from '../src/client/index.ts'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@nexcorecode/harness-client-ui-slots' {
   interface LocaleNamespaceMap {
     'sidebar-panel-test': 'alpha'
   }

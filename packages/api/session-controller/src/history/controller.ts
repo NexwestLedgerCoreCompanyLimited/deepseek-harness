@@ -1,10 +1,10 @@
 /** Independent Session snapshots and passive event subscriptions. */
 
-import type { Context } from '@deepseek-ai/cordis'
-import { SessionLogOffset, SessionSeq, isAppendSurfaceEvent } from '@deepseek-ai/dsh-session'
-import type { SessionId, SessionEvent } from '@deepseek-ai/dsh-session'
-import type { SessionObservation } from '@deepseek-ai/dsh-session-query'
-import { RemoteError, remoteErrorOf } from '@deepseek-ai/dsh-typert-protocol'
+import type { Context } from '@nexcorecode/cordis'
+import { SessionLogOffset, SessionSeq, isAppendSurfaceEvent } from '@nexcorecode/harness-session'
+import type { SessionId, SessionEvent } from '@nexcorecode/harness-session'
+import type { SessionObservation } from '@nexcorecode/harness-session-query'
+import { RemoteError, remoteErrorOf } from '@nexcorecode/harness-typert-protocol'
 import {
   DEFAULT_MAX_MESSAGES, paginate, pageRecords, entryFor, addressId,
   validateHistoryWindow, validateAddress, rejectNotFound,

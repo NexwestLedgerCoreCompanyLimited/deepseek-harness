@@ -4,9 +4,9 @@
  */
 
 import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
-import { Button, StateDot } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots'
-import type { RemoteResult } from '@deepseek-ai/dsh-typert-protocol'
+import { Button, StateDot } from '@nexcorecode/harness-client-ui-primitives'
+import type { PropsLocale } from '@nexcorecode/harness-client-ui-slots'
+import type { RemoteResult } from '@nexcorecode/harness-typert-protocol'
 import type { NS } from './locales.ts'
 
 /** Milliseconds between the last keystroke of a search and the listing it reads. */

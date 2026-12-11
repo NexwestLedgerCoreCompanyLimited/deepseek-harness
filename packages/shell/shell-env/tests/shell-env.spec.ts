@@ -1,5 +1,5 @@
 /**
- * Registry tests for `@deepseek-ai/dsh-shell-env`: built-in facts, contributor
+ * Registry tests for `@nexcorecode/harness-shell-env`: built-in facts, contributor
  * ownership and validation, collection ordering, effect-scoped disposal, and
  * the explicit disposer contract.
  */
@@ -7,14 +7,14 @@
 import { homedir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
-import type { ToolExecution } from '@deepseek-ai/dsh-tools'
-import { ShellEnvRegistry } from '@deepseek-ai/dsh-shell-env'
-import * as BashEnvPlugin from '@deepseek-ai/dsh-shell-env'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { Context } from '@nexcorecode/cordis'
+import type { ToolCallId } from '@nexcorecode/harness-llm'
+import type { Agent } from '@nexcorecode/harness-agent'
+import { SESSION_FORMAT_VERSION } from '@nexcorecode/harness-session'
+import type { ToolExecution } from '@nexcorecode/harness-tools'
+import { ShellEnvRegistry } from '@nexcorecode/harness-shell-env'
+import * as BashEnvPlugin from '@nexcorecode/harness-shell-env'
+import { brandString } from '@nexcorecode/harness-brand'
 
 const testToolSignal = new AbortController().signal
 

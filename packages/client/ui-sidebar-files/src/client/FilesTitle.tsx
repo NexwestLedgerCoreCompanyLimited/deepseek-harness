@@ -5,8 +5,8 @@
  * this one.
  */
 import type { ReactNode } from 'react'
-import { FileTypeIcon } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
+import { FileTypeIcon } from '@nexcorecode/harness-client-ui-primitives'
+import type { PropsRuntime } from '@nexcorecode/harness-client-ui-slots'
 import css from './FilesBody.module.css'
 
 /**

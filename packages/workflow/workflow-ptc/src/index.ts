@@ -1,21 +1,21 @@
 /**
  * Workflow orchestration through the shared sandboxed Node PTC executor.
  * The VM supplies script helpers; the process applies the calling Session's file policy.
- * @module @deepseek-ai/dsh-workflow-ptc
+ * @module @nexcorecode/harness-workflow-ptc
  */
 
 import { randomUUID } from 'node:crypto'
 import { availableParallelism } from 'node:os'
 import * as vm from 'node:vm'
-import type { Context } from '@deepseek-ai/cordis'
-import type {} from '@deepseek-ai/dsh-ptc-runtime'
-import type {} from '@deepseek-ai/dsh-sandbox-policy'
-import type {} from '@deepseek-ai/dsh-working-directory'
-import z from '@deepseek-ai/schemastery'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { WorkflowRunId } from '@deepseek-ai/dsh-workflow/types'
-import WorkflowEngine, { WorkflowError } from '@deepseek-ai/dsh-workflow'
-import type { WorkflowRun, WorkflowRunInfo, WorkflowStartRequest } from '@deepseek-ai/dsh-workflow'
+import type { Context } from '@nexcorecode/cordis'
+import type {} from '@nexcorecode/harness-ptc-runtime'
+import type {} from '@nexcorecode/harness-sandbox-policy'
+import type {} from '@nexcorecode/harness-working-directory'
+import z from '@nexcorecode/schemastery'
+import { brandString } from '@nexcorecode/harness-brand'
+import type { WorkflowRunId } from '@nexcorecode/harness-workflow/types'
+import WorkflowEngine, { WorkflowError } from '@nexcorecode/harness-workflow'
+import type { WorkflowRun, WorkflowRunInfo, WorkflowStartRequest } from '@nexcorecode/harness-workflow'
 import { PtcWorkflowRun } from './host.ts'
 import { validateMeta } from './meta.ts'
 import type { WorkerInit, WorkerLimits } from './types.ts'

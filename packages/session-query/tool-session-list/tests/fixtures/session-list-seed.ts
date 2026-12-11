@@ -2,11 +2,11 @@
 
 import { mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
-import type { Context } from '@deepseek-ai/cordis'
-import { SessionId } from '@deepseek-ai/dsh-session'
-import type {} from '@deepseek-ai/dsh-session-title'
-import type {} from '@deepseek-ai/dsh-storage-domain'
-import WorkspaceRegistry, { WorkspaceId, workspaceDomainSpec } from '@deepseek-ai/dsh-workspace'
+import type { Context } from '@nexcorecode/cordis'
+import { SessionId } from '@nexcorecode/harness-session'
+import type {} from '@nexcorecode/harness-session-title'
+import type {} from '@nexcorecode/harness-storage-domain'
+import WorkspaceRegistry, { WorkspaceId, workspaceDomainSpec } from '@nexcorecode/harness-workspace'
 
 /** Loader fixture identity. */
 export const name = 'session-list-seed'

@@ -1,13 +1,13 @@
 /** Current-surface projection and byte-bounded rendering. */
 
-import { extractTextContent } from '@deepseek-ai/dsh-llm/message'
+import { extractTextContent } from '@nexcorecode/harness-llm/message'
 
-import { isCompactCheckpointSource } from '@deepseek-ai/dsh-compaction'
-import type { SessionSurfaceSnapshot } from '@deepseek-ai/dsh-session-query'
-import { TextRetainer } from '@deepseek-ai/dsh-output-retention'
-import { assertNever } from '@deepseek-ai/dsh-util-values'
-import { SessionSeq } from '@deepseek-ai/dsh-session'
-import type { OptionalSessionSeq, SessionId } from '@deepseek-ai/dsh-session'
+import { isCompactCheckpointSource } from '@nexcorecode/harness-compaction'
+import type { SessionSurfaceSnapshot } from '@nexcorecode/harness-session-query'
+import { TextRetainer } from '@nexcorecode/harness-output-retention'
+import { assertNever } from '@nexcorecode/harness-util-values'
+import { SessionSeq } from '@nexcorecode/harness-session'
+import type { OptionalSessionSeq, SessionId } from '@nexcorecode/harness-session'
 import { stringifyTagSafeJson } from './serialization.ts'
 import type { ReferencedConversationItem } from './types.ts'
 

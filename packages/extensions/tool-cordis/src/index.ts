@@ -1,9 +1,9 @@
 /** Read-only Host and Client runtime API discovery for plugin development. */
-import type { Context } from '@deepseek-ai/cordis'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type { JsonValue } from '@deepseek-ai/dsh-util-values'
-import { defineTool, ToolContextUnavailableError } from '@deepseek-ai/dsh-tools'
-import type { ToolExecution } from '@deepseek-ai/dsh-tools'
+import type { Context } from '@nexcorecode/cordis'
+import type { Agent } from '@nexcorecode/harness-agent'
+import type { JsonValue } from '@nexcorecode/harness-util-values'
+import { defineTool, ToolContextUnavailableError } from '@nexcorecode/harness-tools'
+import type { ToolExecution } from '@nexcorecode/harness-tools'
 import { presentInspectCall } from './present.ts'
 
 export const name = 'tool-cordis'

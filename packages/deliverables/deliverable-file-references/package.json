@@ -1,6 +1,6 @@
 {
-  "name": "@deepseek-ai/dsh-deliverable-file-references",
-  "description": "Shared model guidance for file links and deliverables across DeepSeek Harness hosts",
+  "name": "@nexcorecode/harness-deliverable-file-references",
+  "description": "Shared model guidance for file links and deliverables across NexCoreCode Harness hosts",
   "version": "0.2.2-rc.5",
   "publishConfig": {
     "access": "public"
@@ -32,11 +32,11 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*"
+    "@nexcorecode/cordis": "workspace:~",
+    "@nexcorecode/harness-system-prompt": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-system-prompt": "workspace:*"
+    "@nexcorecode/cordis": "workspace:~",
+    "@nexcorecode/harness-system-prompt": "workspace:*"
   }
 }

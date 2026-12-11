@@ -5,54 +5,54 @@
 /:
   en: 837f60ce18bd6470
   zh: cb329560601b38a4
-/deepseek-ai-dsh-cua-mcp:
-  en: c0bca87ff2983e2e
-  zh: da83dd66b8feafab
-/deepseek-ai-dsh-cua-mcp/summary:
-  en: bc050868d6516402
-  zh: b87be90c2ad7fe19
-/deepseek-ai-dsh-cua-mcp/table-of-contents:
+/nexcorecode-harness-cua-mcp:
+  en: 584cc8edca105d7a
+  zh: e93bd6ffadef8e8d
+/nexcorecode-harness-cua-mcp/summary:
+  en: 63ffbf88c9a58d3b
+  zh: 88d703c9ef5468ac
+/nexcorecode-harness-cua-mcp/table-of-contents:
   en: dcb583a860af8206
   zh: 0a0d02b6e7e4e0b6
-/deepseek-ai-dsh-cua-mcp/use-this-package:
+/nexcorecode-harness-cua-mcp/use-this-package:
   en: bbff250eba0f1b89
   zh: 0a618f05cc88ee2b
-/deepseek-ai-dsh-cua-mcp/use-this-package/start-the-server:
-  en: ce44d68f2ede2c0f
-  zh: 1d7bbd8a9aabc7f5
-/deepseek-ai-dsh-cua-mcp/use-this-package/connect-a-client:
-  en: 67ead744db140e08
-  zh: eac0c52840b65922
-/deepseek-ai-dsh-cua-mcp/use-this-package/what-you-get:
-  en: 44044e39f455e46f
-  zh: 657393ce56a7a3b5
-/deepseek-ai-dsh-cua-mcp/configuration:
+/nexcorecode-harness-cua-mcp/use-this-package/start-the-server:
+  en: c2f7bfe5103b54b5
+  zh: c77ab031135c95d9
+/nexcorecode-harness-cua-mcp/use-this-package/connect-a-client:
+  en: 9f17153220635e09
+  zh: 89dcc1073352f9e2
+/nexcorecode-harness-cua-mcp/use-this-package/what-you-get:
+  en: 362e51f1532c615b
+  zh: b7b5d785515834bd
+/nexcorecode-harness-cua-mcp/configuration:
   en: 3fc42ffbb107d5ac
   zh: 1fda41e53d3b4c9f
-/deepseek-ai-dsh-cua-mcp/understand-the-implementation:
+/nexcorecode-harness-cua-mcp/understand-the-implementation:
   en: 7e685c1041391819
   zh: 5a80112fd5f3d82f
-/deepseek-ai-dsh-cua-mcp/further-exploration:
+/nexcorecode-harness-cua-mcp/further-exploration:
   en: 5b8bd3e71ebbb316
   zh: f1c8b9ae63ce3aac
-/deepseek-ai-dsh-cua-mcp/model-experience:
+/nexcorecode-harness-cua-mcp/model-experience:
   en: 215e7ba838619b7b
   zh: a311da3843709f90
-/deepseek-ai-dsh-cua-mcp/model-experience/external-harness-model:
+/nexcorecode-harness-cua-mcp/model-experience/external-harness-model:
   en: 75ba5b40dac5fdbc
   zh: 690d784248b15542
-/deepseek-ai-dsh-cua-mcp/model-experience/external-harness-model/what-the-model-sees:
-  en: b4b85192e7287a64
-  zh: 82457adbaa7c2454
-/deepseek-ai-dsh-cua-mcp/model-experience/external-harness-model/token-effect:
-  en: eea25b57964fd62e
-  zh: fbd23924f1562960
-/deepseek-ai-dsh-cua-mcp/model-experience/external-harness-model/kv-cache-effect:
+/nexcorecode-harness-cua-mcp/model-experience/external-harness-model/what-the-model-sees:
+  en: 359ffe60beed3720
+  zh: 4e129540260d1746
+/nexcorecode-harness-cua-mcp/model-experience/external-harness-model/token-effect:
+  en: d6e05a26ca5e6af6
+  zh: 9cfc786659bc01eb
+/nexcorecode-harness-cua-mcp/model-experience/external-harness-model/kv-cache-effect:
   en: 0b0c63281111993b
   zh: 45716a56b5a5ad12
-/deepseek-ai-dsh-cua-mcp/known-limitations-and-deferred-work:
+/nexcorecode-harness-cua-mcp/known-limitations-and-deferred-work:
   en: 7d592e6b49063ae8
   zh: 6f58f0e3a00dd2a8
-/deepseek-ai-dsh-cua-mcp/known-limitations-and-deferred-work/dev-note:
+/nexcorecode-harness-cua-mcp/known-limitations-and-deferred-work/dev-note:
   en: e67f633dc6fe7773
   zh: 8ec3e73528ddb1a6

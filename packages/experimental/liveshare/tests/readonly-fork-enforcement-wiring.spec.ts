@@ -11,12 +11,12 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Context } from '@deepseek-ai/cordis'
-import { createScope } from '@deepseek-ai/dsh-scope'
-import type { FsTargetKey, FsVersion, FsEditOutcome, FsTarget, FsWriteOutcome } from '@deepseek-ai/dsh-fs'
-import { brandString } from '@deepseek-ai/dsh-brand'
-import type { PreToolDecision, ToolDefinition } from '@deepseek-ai/dsh-tools'
-import type { SessionId } from '@deepseek-ai/dsh-session'
+import { Context } from '@nexcorecode/cordis'
+import { createScope } from '@nexcorecode/harness-scope'
+import type { FsTargetKey, FsVersion, FsEditOutcome, FsTarget, FsWriteOutcome } from '@nexcorecode/harness-fs'
+import { brandString } from '@nexcorecode/harness-brand'
+import type { PreToolDecision, ToolDefinition } from '@nexcorecode/harness-tools'
+import type { SessionId } from '@nexcorecode/harness-session'
 import {
   installForkEnforcement,
   installForkEnforcementForAgent,

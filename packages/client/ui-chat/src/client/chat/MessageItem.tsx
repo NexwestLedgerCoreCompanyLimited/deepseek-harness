@@ -1,9 +1,9 @@
 import { memo, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import type { PendingSubmission } from '@deepseek-ai/dsh-api-session-controller/client'
-import type { PropsRenderFactories, PropsRenderSlots } from '@deepseek-ai/dsh-client-ui-slots'
-import type { UserTextFacts } from '@deepseek-ai/dsh-client-ui-conversation/client'
-import { IconBranchOutlineRegular, JsonBlock, StateDot, TextShimmer } from '@deepseek-ai/dsh-client-ui-primitives'
+import type { PendingSubmission } from '@nexcorecode/harness-api-session-controller/client'
+import type { PropsRenderFactories, PropsRenderSlots } from '@nexcorecode/harness-client-ui-slots'
+import type { UserTextFacts } from '@nexcorecode/harness-client-ui-conversation/client'
+import { IconBranchOutlineRegular, JsonBlock, StateDot, TextShimmer } from '@nexcorecode/harness-client-ui-primitives'
 import type {
   ChatNodeOwnerProps, ChatNodeViewProps, ChatViewSlotProps, UserContentAttachment, UserContentData, UserContentInput,
 } from '../contract/slots.ts'

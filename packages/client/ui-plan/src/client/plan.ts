@@ -1,8 +1,8 @@
 /** Plan text and resource identities derived from logged native or PTC calls. */
-import type {} from '@deepseek-ai/dsh-tool-executor-ptc/client'
-import type { ToolCallId } from '@deepseek-ai/dsh-llm/types'
-import type { SessionId } from '@deepseek-ai/dsh-session/types'
-import type { SessionAddress } from '@deepseek-ai/dsh-api-session-controller/types'
+import type {} from '@nexcorecode/harness-tool-executor-ptc/client'
+import type { ToolCallId } from '@nexcorecode/harness-llm/types'
+import type { SessionId } from '@nexcorecode/harness-session/types'
+import type { SessionAddress } from '@nexcorecode/harness-api-session-controller/types'
 
 /** Complete Markdown and the heading displayed by a plan preview. */
 export interface PlanDocument {

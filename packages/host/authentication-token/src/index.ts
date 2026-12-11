@@ -1,10 +1,10 @@
 /** Default token authentication, HTTP exchanges, and entry URL contribution. */
-import { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import type {} from '@deepseek-ai/dsh-credentials'
-import { CONNECT_PATH } from '@deepseek-ai/dsh-client-connection'
-import type { ConnectionTrustRequest, PeerScope } from '@deepseek-ai/dsh-client-connection'
-import type {} from '@deepseek-ai/dsh-host-webserver'
+import { Context } from '@nexcorecode/cordis'
+import z from '@nexcorecode/schemastery'
+import type {} from '@nexcorecode/harness-credentials'
+import { CONNECT_PATH } from '@nexcorecode/harness-client-connection'
+import type { ConnectionTrustRequest, PeerScope } from '@nexcorecode/harness-client-connection'
+import type {} from '@nexcorecode/harness-host-webserver'
 import { BrowserAuth } from './browser-auth.ts'
 
 /** Stable plugin name. */
@@ -151,6 +151,6 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
     })
   })
   ctx.on('webserver/entry-url', (baseUrl, entries) => {
-    entries.push({ label: 'dsh web', url: auth.authenticatedUrl(baseUrl), open: true })
+    entries.push({ label: 'nexcore web', url: auth.authenticatedUrl(baseUrl), open: true })
   })
 }

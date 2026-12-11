@@ -1,11 +1,11 @@
-import { Context } from '@deepseek-ai/cordis'
-import { createMessage } from '@deepseek-ai/dsh-llm'
-import SessionStore, { type SessionId, SessionSeq } from '@deepseek-ai/dsh-session'
+import { Context } from '@nexcorecode/cordis'
+import { createMessage } from '@nexcorecode/harness-llm'
+import SessionStore, { type SessionId, SessionSeq } from '@nexcorecode/harness-session'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { HistoryController } from '../src/history/controller.ts'
 import { WebController } from '../src/web/controller.ts'
 import { installSessionReadTestServices } from './test-remote.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
+import { brandString } from '@nexcorecode/harness-brand'
 
 const roots: Context[] = []
 const aborters: AbortController[] = []

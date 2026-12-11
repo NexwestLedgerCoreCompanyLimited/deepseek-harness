@@ -1,8 +1,8 @@
 /** Cancellation and settlement of complete PTC calls, including nested tools. */
-import type { Context } from '@deepseek-ai/cordis'
-import type { SessionId } from '@deepseek-ai/dsh-session'
-import type { SandboxMode } from '@deepseek-ai/dsh-sandbox'
-import { toolErrorMessage } from '@deepseek-ai/dsh-tools/pipeline'
+import type { Context } from '@nexcorecode/cordis'
+import type { SessionId } from '@nexcorecode/harness-session'
+import type { SandboxMode } from '@nexcorecode/harness-sandbox'
+import { toolErrorMessage } from '@nexcorecode/harness-tools/pipeline'
 import { CodeRunFailedError } from './errors.ts'
 
 interface Call {

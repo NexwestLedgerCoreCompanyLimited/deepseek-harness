@@ -1,5 +1,5 @@
 {
-  "name": "@deepseek-ai/dsh-forge-gitlab",
+  "name": "@nexcorecode/harness-forge-gitlab",
   "description": "GitLab provider for the experimental forge registry, read and written through the GitLab CLI on the host",
   "version": "0.2.2-rc.5",
   "publishConfig": {
@@ -32,29 +32,29 @@
     "directory": "packages/experimental/forge-gitlab"
   },
   "dependencies": {
-    "@deepseek-ai/dsh-timeout": "workspace:*",
-    "@deepseek-ai/dsh-util-values": "workspace:*",
-    "@deepseek-ai/schemastery": "workspace:~",
+    "@nexcorecode/harness-timeout": "workspace:*",
+    "@nexcorecode/harness-util-values": "workspace:*",
+    "@nexcorecode/schemastery": "workspace:~",
     "diff": "^9.0.0",
     "execa": "^10.0.1",
     "p-limit": "7.3.3",
     "zod": "4.6.6"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-experimental-forge": "workspace:*",
-    "@deepseek-ai/dsh-experimental-forge-session": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*"
+    "@nexcorecode/cordis": "workspace:~",
+    "@nexcorecode/harness-experimental-forge": "workspace:*",
+    "@nexcorecode/harness-experimental-forge-session": "workspace:*",
+    "@nexcorecode/harness-subprocess": "workspace:*"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "workspace:~",
-    "@deepseek-ai/dsh-brand": "workspace:*",
-    "@deepseek-ai/dsh-experimental-forge": "workspace:*",
-    "@deepseek-ai/dsh-experimental-forge-session": "workspace:*",
-    "@deepseek-ai/dsh-subprocess": "workspace:*"
+    "@nexcorecode/cordis": "workspace:~",
+    "@nexcorecode/harness-brand": "workspace:*",
+    "@nexcorecode/harness-experimental-forge": "workspace:*",
+    "@nexcorecode/harness-experimental-forge-session": "workspace:*",
+    "@nexcorecode/harness-subprocess": "workspace:*"
   },
   "peerDependenciesMeta": {
-    "@deepseek-ai/dsh-experimental-forge-session": {
+    "@nexcorecode/harness-experimental-forge-session": {
       "optional": true
     }
   }

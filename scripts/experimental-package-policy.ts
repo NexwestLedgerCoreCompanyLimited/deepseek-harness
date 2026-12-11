@@ -6,36 +6,36 @@
  * experimental name only through this map.
  */
 export const EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS: Readonly<Record<string, string>> = {
-  'packages/experimental/cua': '@deepseek-ai/dsh-cua',
-  'packages/experimental/cua-bundle': '@deepseek-ai/dsh-cua-bundle',
-  'packages/experimental/cua-macos': '@deepseek-ai/dsh-cua-macos',
-  'packages/experimental/cua-mcp': '@deepseek-ai/dsh-cua-mcp',
-  'packages/experimental/cua-windows': '@deepseek-ai/dsh-cua-windows',
-  'packages/experimental/timeline': '@deepseek-ai/dsh-timeline',
-  'packages/experimental/tool-session-query': '@deepseek-ai/dsh-tool-session-query',
-  'packages/experimental/session-title-all-prompts-llm': '@deepseek-ai/dsh-session-title-all-prompts-llm',
-  'packages/experimental/tool-terminal': '@deepseek-ai/dsh-tool-terminal',
-  'packages/experimental/terminal-panel': '@deepseek-ai/dsh-terminal-panel',
-  'packages/experimental/tool-ralph': '@deepseek-ai/dsh-tool-ralph',
-  'packages/experimental/skill-badge': '@deepseek-ai/dsh-skill-badge',
-  'packages/experimental/hook-protocol': '@deepseek-ai/dsh-hook-protocol',
-  'packages/experimental/hooks-claude-code': '@deepseek-ai/dsh-hooks-claude-code',
-  'packages/experimental/hooks-codex': '@deepseek-ai/dsh-hooks-codex',
-  'packages/experimental/webhook': '@deepseek-ai/dsh-webhook',
-  'packages/experimental/webhook-github': '@deepseek-ai/dsh-webhook-github',
-  'packages/experimental/action-cards': '@deepseek-ai/dsh-action-cards',
-  'packages/experimental/client-ui-action-cards': '@deepseek-ai/dsh-client-ui-action-cards',
-  'packages/experimental/creation-recommendations': '@deepseek-ai/dsh-creation-recommendations',
-  'packages/experimental/client-ui-creation-recommendations': '@deepseek-ai/dsh-client-ui-creation-recommendations',
-  'packages/experimental/plugin-recommendations': '@deepseek-ai/dsh-plugin-recommendations',
-  'packages/experimental/client-ui-plugin-recommendations': '@deepseek-ai/dsh-client-ui-plugin-recommendations',
-  'packages/experimental/personalized-recommendations': '@deepseek-ai/dsh-personalized-recommendations',
-  'packages/experimental/forge-gitlab': '@deepseek-ai/dsh-forge-gitlab',
-  'packages/experimental/deepseek-chat-import': '@deepseek-ai/dsh-deepseek-chat-import',
-} satisfies Record<`packages/experimental/${string}`, `@deepseek-ai/dsh-${string}`>
+  'packages/experimental/cua': '@nexcorecode/harness-cua',
+  'packages/experimental/cua-bundle': '@nexcorecode/harness-cua-bundle',
+  'packages/experimental/cua-macos': '@nexcorecode/harness-cua-macos',
+  'packages/experimental/cua-mcp': '@nexcorecode/harness-cua-mcp',
+  'packages/experimental/cua-windows': '@nexcorecode/harness-cua-windows',
+  'packages/experimental/timeline': '@nexcorecode/harness-timeline',
+  'packages/experimental/tool-session-query': '@nexcorecode/harness-tool-session-query',
+  'packages/experimental/session-title-all-prompts-llm': '@nexcorecode/harness-session-title-all-prompts-llm',
+  'packages/experimental/tool-terminal': '@nexcorecode/harness-tool-terminal',
+  'packages/experimental/terminal-panel': '@nexcorecode/harness-terminal-panel',
+  'packages/experimental/tool-ralph': '@nexcorecode/harness-tool-ralph',
+  'packages/experimental/skill-badge': '@nexcorecode/harness-skill-badge',
+  'packages/experimental/hook-protocol': '@nexcorecode/harness-hook-protocol',
+  'packages/experimental/hooks-claude-code': '@nexcorecode/harness-hooks-claude-code',
+  'packages/experimental/hooks-codex': '@nexcorecode/harness-hooks-codex',
+  'packages/experimental/webhook': '@nexcorecode/harness-webhook',
+  'packages/experimental/webhook-github': '@nexcorecode/harness-webhook-github',
+  'packages/experimental/action-cards': '@nexcorecode/harness-action-cards',
+  'packages/experimental/client-ui-action-cards': '@nexcorecode/harness-client-ui-action-cards',
+  'packages/experimental/creation-recommendations': '@nexcorecode/harness-creation-recommendations',
+  'packages/experimental/client-ui-creation-recommendations': '@nexcorecode/harness-client-ui-creation-recommendations',
+  'packages/experimental/plugin-recommendations': '@nexcorecode/harness-plugin-recommendations',
+  'packages/experimental/client-ui-plugin-recommendations': '@nexcorecode/harness-client-ui-plugin-recommendations',
+  'packages/experimental/personalized-recommendations': '@nexcorecode/harness-personalized-recommendations',
+  'packages/experimental/forge-gitlab': '@nexcorecode/harness-forge-gitlab',
+  'packages/experimental/deepseek-chat-import': '@nexcorecode/harness-deepseek-chat-import',
+} satisfies Record<`packages/experimental/${string}`, `@nexcorecode/harness-${string}`>
 
 /** Legacy npm namespace, allowed only in `LEGACY_PREFIXED_EXPERIMENTAL_PACKAGE_DIRECTORIES`. */
-export const EXPERIMENTAL_PACKAGE_NAME_PREFIX = '@deepseek-ai/dsh-experimental-'
+export const EXPERIMENTAL_PACKAGE_NAME_PREFIX = '@nexcorecode/harness-experimental-'
 
 /** Existing experimental packages that keep the legacy prefix until a rename; this list must not grow. */
 export const LEGACY_PREFIXED_EXPERIMENTAL_PACKAGE_DIRECTORIES: readonly string[] = [
@@ -98,7 +98,7 @@ export function isExperimentalPackageName(name: string): boolean {
  */
 export function hasExperimentalPackageReference(reference: string): boolean {
   const normalized = reference.replaceAll('\\', '/')
-  return [...normalized.matchAll(/(?:^|[/:\u0000])(@deepseek-ai\/[^/@?#:\s]+)(?=$|[/@?#:])/g)]
+  return [...normalized.matchAll(/(?:^|[/:\u0000])(@nexcorecode\/[^/@?#:\s]+)(?=$|[/@?#:])/g)]
     .some(([, name]) => name !== undefined && isExperimentalPackageName(name))
 }
 
@@ -109,7 +109,7 @@ export function hasExperimentalPackageReference(reference: string): boolean {
  */
 export function experimentalPackageRecordNamespace(name: string): string | undefined {
   if (!isExperimentalPackageName(name)) return undefined
-  return name.slice(name.startsWith(EXPERIMENTAL_PACKAGE_NAME_PREFIX) ? EXPERIMENTAL_PACKAGE_NAME_PREFIX.length : '@deepseek-ai/dsh-'.length)
+  return name.slice(name.startsWith(EXPERIMENTAL_PACKAGE_NAME_PREFIX) ? EXPERIMENTAL_PACKAGE_NAME_PREFIX.length : '@nexcorecode/harness-'.length)
 }
 
 /** Experimental packages excluded from public releases and npm baselines. */

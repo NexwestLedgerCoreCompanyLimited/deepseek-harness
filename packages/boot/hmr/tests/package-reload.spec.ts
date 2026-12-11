@@ -4,13 +4,13 @@ import NodeModule, { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, isAbsolute, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { Context, FiberState, type Plugin } from '@deepseek-ai/cordis'
-import Loader, { ModuleLoader, type Entry } from '@deepseek-ai/cordis-plugin-loader'
+import { Context, FiberState, type Plugin } from '@nexcorecode/cordis'
+import Loader, { ModuleLoader, type Entry } from '@nexcorecode/cordis-plugin-loader'
 import {
   boot, initProfile, ProfileRuntimeResolution, readProfileManifest, readProfilePatches, reconcileProfilePatches, ResolutionRestartRequired,
   type PluginPackages, type ProfileContext, type RuntimeResolution,
-} from '@deepseek-ai/dsh-app-boot'
-import Timer from '@deepseek-ai/cordis-plugin-timer'
+} from '@nexcorecode/harness-app-boot'
+import Timer from '@nexcorecode/cordis-plugin-timer'
 import { expect, it, onTestFinished, vi } from 'vitest'
 import Hmr from '../src/index.ts'
 
@@ -336,7 +336,7 @@ it('logs a stopped plugin that does not start again after the publication fails'
   await f.ctx.loader.create({ name: 'late-plugin' })
   await f.ctx.loader.await()
   await expect(f.reconcile()).rejects.toThrow('resolution unreadable')
-  expect(warn).toHaveBeenCalledWith(expect.stringMatching(/^dsh: addon \(addon\): .*addon cannot start/su))
+  expect(warn).toHaveBeenCalledWith(expect.stringMatching(/^nexcore: addon \(addon\): .*addon cannot start/su))
   expect(warn).not.toHaveBeenCalledWith(expect.stringContaining('late-plugin'))
 })
 
@@ -1202,7 +1202,7 @@ it.each(['disabled', 'removed', 'incompatible', 'dynamic'] as const)('never eval
   if (kind === 'incompatible') {
     const path = join(f.dir, 'node_modules', 'addon', 'package.json')
     file(path, JSON.stringify({ name: 'addon', version: '2.0.0', type: 'module', exports: './index.mjs',
-      peerDependencies: { '@deepseek-ai/dsh': '<0.0.0' }, dsh: { bundle: { patch: './cordis.patch.yml' } } }))
+      peerDependencies: { '@nexcorecode/harness': '<0.0.0' }, dsh: { bundle: { patch: './cordis.patch.yml' } } }))
   } else if (kind === 'removed') {
     f.select(['other'])
   } else {

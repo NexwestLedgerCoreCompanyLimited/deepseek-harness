@@ -1,15 +1,15 @@
 - insert:
     - id: cua-provider-registry
-      name: '@deepseek-ai/dsh-computer-use'
+      name: '@nexcorecode/harness-computer-use'
     - id: cua-macos
-      name: '@deepseek-ai/dsh-cua-macos'
+      name: '@nexcorecode/harness-cua-macos'
       disabled: !!js process.platform !== 'darwin'
       config:
         agentPreset: ptc
     - id: cua-windows
-      name: '@deepseek-ai/dsh-cua-windows'
+      name: '@nexcorecode/harness-cua-windows'
       disabled: !!js process.platform !== 'win32'
       config:
         agentPreset: ptc
     - id: ui-cua
-      name: '@deepseek-ai/dsh-cua'
+      name: '@nexcorecode/harness-cua'

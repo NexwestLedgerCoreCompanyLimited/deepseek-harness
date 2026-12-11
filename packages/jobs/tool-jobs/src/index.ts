@@ -7,24 +7,24 @@
  * unless `maxConsecutiveWakes` caps it per owner. A notice carries the job's
  * output and result when it fits `inlineOutputBytes`, and `job_output`
  * withdraws a notice still pending.
- * @module @deepseek-ai/dsh-tool-jobs
+ * @module @nexcorecode/harness-tool-jobs
  */
 
-import type { Context } from '@deepseek-ai/cordis'
-import z from '@deepseek-ai/schemastery'
-import { boundContextSummary, createUserMessage, type ContentBlock } from '@deepseek-ai/dsh-llm'
-import type { ContextFormed, MessageId } from '@deepseek-ai/dsh-llm'
-import { TextRetainer } from '@deepseek-ai/dsh-output-retention'
-import { defineTool, ToolArgsError } from '@deepseek-ai/dsh-tools'
-import type { GenericCallView, ToolDefinition, ToolExecution } from '@deepseek-ai/dsh-tools'
-import type { JobId } from '@deepseek-ai/dsh-jobs'
-import type { JobEvent, JobView, JobRead } from '@deepseek-ai/dsh-jobs'
-import type { Agent } from '@deepseek-ai/dsh-agent'
-import type {} from '@deepseek-ai/dsh-agent'
+import type { Context } from '@nexcorecode/cordis'
+import z from '@nexcorecode/schemastery'
+import { boundContextSummary, createUserMessage, type ContentBlock } from '@nexcorecode/harness-llm'
+import type { ContextFormed, MessageId } from '@nexcorecode/harness-llm'
+import { TextRetainer } from '@nexcorecode/harness-output-retention'
+import { defineTool, ToolArgsError } from '@nexcorecode/harness-tools'
+import type { GenericCallView, ToolDefinition, ToolExecution } from '@nexcorecode/harness-tools'
+import type { JobId } from '@nexcorecode/harness-jobs'
+import type { JobEvent, JobView, JobRead } from '@nexcorecode/harness-jobs'
+import type { Agent } from '@nexcorecode/harness-agent'
+import type {} from '@nexcorecode/harness-agent'
 import { publicJob, renderModelDelta, statusLine } from './render.ts'
 import type { PublicJobSnapshot } from './render.ts'
-import { brandString } from '@deepseek-ai/dsh-brand'
-declare module '@deepseek-ai/dsh-llm' {
+import { brandString } from '@nexcorecode/harness-brand'
+declare module '@nexcorecode/harness-llm' {
   interface MessageSourceMap {
     'tool-jobs': { kind: 'tool-jobs' } & ContextFormed
   }
