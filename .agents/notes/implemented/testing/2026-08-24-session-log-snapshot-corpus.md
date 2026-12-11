@@ -12,7 +12,7 @@ The term snapshot also covers unrelated ARIA, geometry, generator, and package-u
 
 ## Decision
 
-Reserve the top-level `snapshots/` tree and `*.snapshot.ts` suffix for scenarios that own or explicitly reference recorded session JSONL. Each process-level scenario launches a shipped profile through `dsh`; a small adapter controls headless, SDK, ACP, or Web behavior without becoming another application entrypoint. A declarative `snapshot.yml` holds only profile, patch, lifecycle-control, platform, header-pin, and workspace facts that the completed session cannot express.
+Reserve the top-level `snapshots/` tree and `*.snapshot.ts` suffix for scenarios that own or explicitly reference recorded session JSONL. Each process-level scenario launches a shipped profile through `nexcore`; a small adapter controls headless, SDK, ACP, or Web behavior without becoming another application entrypoint. A declarative `snapshot.yml` holds only profile, patch, lifecycle-control, platform, header-pin, and workspace facts that the completed session cannot express.
 
 This decision supersedes the ACP-specific placement and controller ownership in the [record-once/replay-deterministic reference](../../../../packages/test-support/session-snapshot/README.md), while that note remains authoritative for session-log replay, exceptional overrides, normalization, and ACP transcript comparison.
 
@@ -55,7 +55,7 @@ Current-writer request-header pins are separate from retained migration inputs: 
 ## Invariants
 
 - Every existing recorded-session scenario has one passing replacement before its old owner is removed.
-- Every process-level snapshot starts through `dsh`, and the application-entrypoint inventory no longer allows the retired snapshot drivers.
+- Every process-level snapshot starts through `nexcore`, and the application-entrypoint inventory no longer allows the retired snapshot drivers.
 - Every top-level scenario owns or references session JSONL; non-session expected output remains owner-local.
 - Committed session fixtures are redaction fixed points, contain no system-prompt or tool-schema bulk, and retain exactly one pin per header class.
 - Canonical fixture names equal their header versions; every reference names its owner's selected parent generation; at most ten selected roles use explicit v0/v1 declarations, current selected roles outnumber them, and their coverage names include every retained migration behavior.
