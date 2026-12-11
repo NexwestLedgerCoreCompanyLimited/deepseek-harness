@@ -110,6 +110,14 @@ describe('parseDshArgs', () => {
       .toMatchObject({ profile: 'web', args: ['task', '--profile', 'tui'] })
   })
 
+  it('hands everything after a leading pack to the Pack command', () => {
+    expect(parse(['pack'])).toEqual({ mode: 'pack', args: [] })
+    expect(parse(['pack', 'install', 'x', '--profile', 'tui', '--help']))
+      .toEqual({ mode: 'pack', args: ['install', 'x', '--profile', 'tui', '--help'] })
+    expect(parse(['--profile', 'pack'])).toMatchObject({ mode: 'profile', profile: 'pack' })
+    expect(parse(['--profile', 'x', 'pack', 'list'])).toMatchObject({ mode: 'profile', profile: 'x', args: ['pack', 'list'] })
+  })
+
   it('routes the plugin pnpm forwarder', () => {
     expect(parse(['plugin', '--profile', 'tui', 'add', 'turtle-ui']))
       .toEqual({ mode: 'plugin', profile: 'tui', args: ['add', 'turtle-ui'] })

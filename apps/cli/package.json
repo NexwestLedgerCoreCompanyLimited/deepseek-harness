@@ -104,6 +104,7 @@
     "@nexcorecode/harness-http-proxy": "workspace:*",
     "@nexcorecode/harness-mcp-resources": "workspace:*",
     "@nexcorecode/harness-plugin-manager": "workspace:*",
+    "@nexcorecode/harness-pack-cli": "workspace:*",
     "@nexcorecode/harness-atomic-write": "workspace:*",
     "@nexcorecode/harness-agent-preset": "workspace:*",
     "@nexcorecode/harness-experimental-voice-input-bundle": "workspace:*",

@@ -1,0 +1,30 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "lib/types"
+  },
+  "include": [
+    "src"
+  ],
+  "references": [
+    {
+      "path": "../atomic-write"
+    },
+    {
+      "path": "../pack-entitlement"
+    },
+    {
+      "path": "../pack-gate"
+    },
+    {
+      "path": "../pack-index"
+    },
+    {
+      "path": "../pack-manifest"
+    },
+    {
+      "path": "../plugin-market-index"
+    }
+  ]
+}

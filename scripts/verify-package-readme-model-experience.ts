@@ -121,6 +121,7 @@ const SENTENCE_MODEL_EXPERIENCE: Readonly<Record<string, SentenceContract>> = {
   'packages/util/package-manifest': { kind: 'none', reason: 'Type declarations only; registers nothing model-facing.' },
   'packages/util/lazy-require': { kind: 'none', reason: 'Host module-loading primitive; registers nothing model-facing.' },
   'packages/util/plugin-detail': { kind: 'none', reason: 'Pure document selection for plugin detail pages; registers nothing model-facing.' },
+  'packages/util/pack-cli': { kind: 'none', reason: 'Terminal command for Packs and licenses; its output goes to the user\'s terminal, not a model request.' },
   'packages/util/pack-entitlement': { kind: 'none', reason: 'Pure license verification with no consumer yet; a refusal will reach the user through the Pack loader, not a model request.' },
   'packages/util/pack-gate': { kind: 'none', reason: 'Load-time entitlement gate with no consumer yet; a refusal will reach the user through the Pack loader, not a model request.' },
   'packages/util/pack-index': { kind: 'none', reason: 'Signed Pack index verification with no consumer yet; the index reaches the user through a Pack list, not a model request.' },

@@ -1,0 +1,34 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/util/pack-cli/README.md
+/:
+  en: b4ee35f651937739
+  zh: 30dc01fed07b143f
+/dsh-pack-cli:
+  en: b69adaf83c19497d
+  zh: 4a91567f01ca2036
+/dsh-pack-cli/summary:
+  en: 498d60a515a3c9d3
+  zh: 1fa118e0882f7b4f
+/dsh-pack-cli/table-of-contents:
+  en: cd2a60a905c978d6
+  zh: cc71d387d0cbd442
+/dsh-pack-cli/use-this-package:
+  en: 4b2999de9d44c247
+  zh: 92c968169415d604
+/dsh-pack-cli/api:
+  en: d8abd2320d3a0fc7
+  zh: ace6d4946aa4f8e2
+/dsh-pack-cli/model-experience:
+  en: 1fc70e7ead57027b
+  zh: 22195388d0e1521a
+/dsh-pack-cli/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: f57cc48a1b5cbfa9
+/dsh-pack-cli/known-limitations-and-deferred-work:
+  en: 5ac7b299295e5ea4
+  zh: 41da1d50605dc1f5
+/dsh-pack-cli/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98

@@ -78,6 +78,9 @@
       "path": "../../packages/boot/plugin-manager"
     },
     {
+      "path": "../../packages/util/pack-cli"
+    },
+    {
       "path": "../../packages/util/atomic-write"
     }
   ]
