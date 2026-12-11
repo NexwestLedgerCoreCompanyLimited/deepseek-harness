@@ -62,7 +62,7 @@ describe('isBundle and dshRange', () => {
   it('copies engines.dsh, else joins DSH peer ranges, and refuses ranges installation rejects', () => {
     expect(dshRange({ engines: { dsh: '>=0.2.0' }, peerDependencies: { '@nexcorecode/harness': '1' } })).toBe('>=0.2.0')
     expect(dshRange({ peerDependencies: { react: '18', '@nexcorecode/harness-agent': 'workspace:*', '@nexcorecode/harness': '*' } })).toBeUndefined()
-    // Installation refuses an empty range, any `workspace:` engines.dsh, and a padded workspace peer on every DSH version.
+    // Installation refuses an empty range, any `workspace:` engines.dsh, and a padded workspace peer on every NexCoreCode version.
     for (const manifest of [
       { peerDependencies: { '@nexcorecode/harness': ' ' } }, { engines: { dsh: '' } }, { engines: { dsh: 'workspace:*' } },
       { peerDependencies: { '@nexcorecode/harness': ' workspace:*' } },

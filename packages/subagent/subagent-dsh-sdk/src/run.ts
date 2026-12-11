@@ -120,7 +120,7 @@ export const internals: { createHarness(options: DeepSeekHarnessOptions): DeepSe
 /**
  * Hide a pre-spawn workspace/configuration failure behind fixed safe facts.
  * @param cause - original Host failure retained on the Error cause chain.
- * @returns an Error whose message contains only the fixed DSH SDK failure line.
+ * @returns an Error whose message contains only the fixed NexCoreCode SDK failure line.
  */
 export function sdkConfigurationFailure(cause: unknown): Error {
   return new SdkRunFailure({ stage: 'initialize', category: 'configuration' }, cause)

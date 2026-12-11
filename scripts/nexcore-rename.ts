@@ -97,6 +97,7 @@ const SKIPPED_PATHS: readonly RegExp[] = [
   /^scripts\/nexcore-rename(?:\.spec)?\.ts$/u,
   /^docs\/upgrade-guide\/v[^/]+\/package-scope-nexcorecode\//u,
   /^docs\/upgrade-guide\/v[^/]+\/nexcore-command\//u,
+  /^docs\/upgrade-guide\/v[^/]+\/nexcore-home\//u,
   // The recorded public npm resolution of the published @deepseek-ai/dsh package and its catalog.
   /^scripts\/dependency-catalog\//u,
   /^scripts\/gen-dependency-catalog(?:\.spec)?\.ts$/u,

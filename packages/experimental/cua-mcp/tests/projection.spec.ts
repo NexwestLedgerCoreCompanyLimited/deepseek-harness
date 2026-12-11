@@ -1,4 +1,4 @@
-/** Result projection: text passes through, screenshots become inline images, failures keep isError without DSH's error prefix. */
+/** Result projection: text passes through, screenshots become inline images, failures keep isError without NexCoreCode's error prefix. */
 import { describe, expect, it, vi } from 'vitest'
 import type { AttachmentStore, ImageAttachmentRef, ImageVariantId } from '@nexcorecode/harness-attachment'
 import { brandString } from '@nexcorecode/harness-brand'
