@@ -1,0 +1,34 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/util/pack-gate/README.md
+/:
+  en: 23e043e2d2481ce6
+  zh: 1666a1e37c38fe4c
+/dsh-pack-gate:
+  en: 935d7b1b1d7bc808
+  zh: 5a7fe4ec3d8d75f3
+/dsh-pack-gate/summary:
+  en: 1a60246a75b26d2f
+  zh: 47ad0af74e42ea79
+/dsh-pack-gate/table-of-contents:
+  en: cd2a60a905c978d6
+  zh: cc71d387d0cbd442
+/dsh-pack-gate/use-this-package:
+  en: 501d8ea761ce1c51
+  zh: 121204bf79338b5e
+/dsh-pack-gate/api:
+  en: 61aacf0d352b6221
+  zh: f38d6ee1c4647d57
+/dsh-pack-gate/model-experience:
+  en: 9cb20f169eff3210
+  zh: 6c3661e8b689769c
+/dsh-pack-gate/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: f57cc48a1b5cbfa9
+/dsh-pack-gate/known-limitations-and-deferred-work:
+  en: 2a4addfc69e107b8
+  zh: 5de8af578e2904da
+/dsh-pack-gate/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98
