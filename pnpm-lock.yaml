@@ -19661,6 +19661,19 @@ importers:
         specifier: workspace:~
         version: link:../../../vendor/cordis
 
+  packages/util/pack-index:
+    dependencies:
+      '@nexcorecode/harness-pack-manifest':
+        specifier: workspace:*
+        version: link:../pack-manifest
+      '@nexcorecode/harness-plugin-market-index':
+        specifier: workspace:*
+        version: link:../plugin-market-index
+    devDependencies:
+      '@nexcorecode/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+
   packages/util/pack-manifest:
     dependencies:
       semver:
