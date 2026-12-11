@@ -538,6 +538,7 @@
       "@nexcorecode/harness-office-kit": ["./packages/document/office-kit/src"],
       "@nexcorecode/harness-official-bundles": ["./packages/util/official-bundles/src"],
       "@nexcorecode/harness-output-retention": ["./packages/util/output-retention/src"],
+      "@nexcorecode/harness-pack-cli": ["./packages/util/pack-cli/src"],
       "@nexcorecode/harness-pack-entitlement": ["./packages/util/pack-entitlement/src"],
       "@nexcorecode/harness-pack-gate": ["./packages/util/pack-gate/src"],
       "@nexcorecode/harness-pack-index": ["./packages/util/pack-index/src"],

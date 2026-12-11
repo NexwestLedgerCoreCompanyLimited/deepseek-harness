@@ -1,0 +1,46 @@
+{
+  "name": "@nexcorecode/harness-pack-cli",
+  "description": "The nexcore pack command: lists Packs from a signed index, installs and removes them through the plugin installer, and imports and inspects Pack license files",
+  "version": "0.2.2-rc.5",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NexwestLedgerCoreCompanyLimited/nexcorecode-harness.git",
+    "directory": "packages/util/pack-cli"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "LicenseRef-NexCoreCode-1.0",
+  "dependencies": {
+    "@nexcorecode/harness-atomic-write": "workspace:*",
+    "@nexcorecode/harness-pack-entitlement": "workspace:*",
+    "@nexcorecode/harness-pack-gate": "workspace:*",
+    "@nexcorecode/harness-pack-index": "workspace:*",
+    "@nexcorecode/harness-pack-manifest": "workspace:*",
+    "@nexcorecode/harness-plugin-market-index": "workspace:*"
+  },
+  "peerDependencies": {
+    "@nexcorecode/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@nexcorecode/cordis": "workspace:~"
+  }
+}

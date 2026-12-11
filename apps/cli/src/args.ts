@@ -11,7 +11,8 @@
  * and `nexcore --profile web -h` prints the web app's help, not this one's.
  *
  * `nexcore <name>` abbreviates `nexcore --profile <name>`; `plugin` manages a
- * profile's plugin dependencies by forwarding to pnpm. The package also installs
+ * profile's plugin dependencies by forwarding to pnpm, and `pack` hands its
+ * arguments to the NexCore Pack command. The package also installs
  * this command as `dsh`, an alias that remains for one release.
  * @module @nexcorecode/harness/args
  */
@@ -58,8 +59,15 @@ interface PluginInvocation {
   args: string[]
 }
 
+/** Run the NexCore Pack command, which parses `args` and prints its own help. */
+interface PackInvocation {
+  mode: 'pack'
+  /** Everything after `pack`, verbatim. */
+  args: string[]
+}
+
 /** The resolved `nexcore` invocation. Help, version, and errors exit inside {@link parseDshArgs}. */
-export type DshInvocation = ProfileInvocation | DumpConfigInvocation | DumpConfigSchemaInvocation | PluginInvocation
+export type DshInvocation = ProfileInvocation | DumpConfigInvocation | DumpConfigSchemaInvocation | PluginInvocation | PackInvocation
 
 /** Launcher flags for profile boot and configuration dumps. */
 interface BootOptions {
@@ -98,6 +106,7 @@ Examples:
   nexcore tui --resume <session>                arguments after the launcher flags reach the app
   nexcore web --help                            the web app's own flags and help
   nexcore plugin --profile tui add <package>    install a plugin into the tui profile
+  nexcore pack license status                   list installed Pack licenses (see: nexcore pack --help)
 `
 
 /**
@@ -146,6 +155,7 @@ function resolveBoot(program: Command, profile: string, options: BootOptions, ar
  */
 export function parseDshArgs(argv: readonly string[], version: string, manageDesktopProfile = false): DshInvocation {
   const first = argv[0]
+  if (first === 'pack') return { mode: 'pack', args: argv.slice(1) }
   let resolved: DshInvocation | undefined
   // Annotated, not inferred: the actions below call back into `program`, and an
   // inferred type would be circular through its own chain.
@@ -153,7 +163,7 @@ export function parseDshArgs(argv: readonly string[], version: string, manageDes
   program
     .name('nexcore')
     .version(version, '-V, --version', 'output the version number')
-    .usage('[--profile] <name> [options] [app-args...]\n       nexcore plugin --profile <name> <pnpm-args...>')
+    .usage('[--profile] <name> [options] [app-args...]\n       nexcore plugin --profile <name> <pnpm-args...>\n       nexcore pack <command> [options]')
     .description('nexcore: boot a NexCoreCode Harness profile — an ordered stack of plugin-bundle patch layers under your own overrides.')
     .addHelpText('after', HELP_EXAMPLES)
     .exitOverride()

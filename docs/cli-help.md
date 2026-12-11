@@ -25,6 +25,7 @@ Invocations: `nexcore --help`
 ```text
 Usage: nexcore [--profile] <name> [options] [app-args...]
        nexcore plugin --profile <name> <pnpm-args...>
+       nexcore pack <command> [options]
 
 nexcore: boot a NexCoreCode Harness profile — an ordered stack of plugin-bundle
 patch layers under your own overrides.
@@ -55,6 +56,7 @@ Examples:
   nexcore tui --resume <session>                arguments after the launcher flags reach the app
   nexcore web --help                            the web app's own flags and help
   nexcore plugin --profile tui add <package>    install a plugin into the tui profile
+  nexcore pack license status                   list installed Pack licenses (see: nexcore pack --help)
 
 ```
 

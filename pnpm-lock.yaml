@@ -444,6 +444,9 @@ importers:
       '@nexcorecode/harness-official-bundles':
         specifier: workspace:*
         version: link:../../packages/util/official-bundles
+      '@nexcorecode/harness-pack-cli':
+        specifier: workspace:*
+        version: link:../../packages/util/pack-cli
       '@nexcorecode/harness-persona':
         specifier: workspace:*
         version: link:../../packages/preset/persona
@@ -19634,6 +19637,31 @@ importers:
         version: link:../../../vendor/cordis
 
   packages/util/output-retention:
+    devDependencies:
+      '@nexcorecode/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+
+  packages/util/pack-cli:
+    dependencies:
+      '@nexcorecode/harness-atomic-write':
+        specifier: workspace:*
+        version: link:../atomic-write
+      '@nexcorecode/harness-pack-entitlement':
+        specifier: workspace:*
+        version: link:../pack-entitlement
+      '@nexcorecode/harness-pack-gate':
+        specifier: workspace:*
+        version: link:../pack-gate
+      '@nexcorecode/harness-pack-index':
+        specifier: workspace:*
+        version: link:../pack-index
+      '@nexcorecode/harness-pack-manifest':
+        specifier: workspace:*
+        version: link:../pack-manifest
+      '@nexcorecode/harness-plugin-market-index':
+        specifier: workspace:*
+        version: link:../plugin-market-index
     devDependencies:
       '@nexcorecode/cordis':
         specifier: workspace:~

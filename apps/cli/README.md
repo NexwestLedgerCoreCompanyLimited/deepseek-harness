@@ -16,6 +16,7 @@ The `nexcore` command is the sole supported Node application launcher: profiles 
 | `nexcore --profile sdk-minimal` | Serve SDK clients with the standalone minimal agent tree. |
 | `nexcore web` | Boot the Web profile. |
 | `nexcore plugin --profile <name> <pnpm args>` | Manage a profile's plugins by forwarding to pnpm in the profile directory. |
+| `nexcore pack <command>` | List NexCore Packs from a signed index, install or remove them in a profile, and import and inspect Pack license files; see [pack-cli](../../packages/util/pack-cli/README.md). |
 
 The invoking directory is the default workspace root. The `web`, `headless`, `sdk`, `sdk-minimal`, and `acp` profiles auto-initialize on first use from shipped templates. Create or reset another profile at a non-shipped name with `--from-default-profile`, or initialize a base-backed profile through `nexcore plugin`. The `desktop` name is reserved for the Electron-owned profile, so the CLI rejects boot and config-dump requests for it. The npm CLI also rejects its plugin-management requests; the [Desktop-installed command](../desktop/README.md#bundled-command-runtime) can manage the initialized Desktop profile using that installation’s runtime.
 

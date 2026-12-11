@@ -389,6 +389,7 @@
     { "path": "./packages/util/time" },
     { "path": "./packages/util/timeout" },
     { "path": "./packages/util/crypto" },
+    { "path": "./packages/util/pack-cli" },
     { "path": "./packages/util/pack-entitlement" },
     { "path": "./packages/util/pack-gate" },
     { "path": "./packages/util/pack-index" },

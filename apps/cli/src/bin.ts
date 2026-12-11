@@ -27,7 +27,7 @@ export async function runCli(options: RunCliOptions = {}): Promise<void> {
   const version = getDshRuntimeVersion()
   const { manageDesktopProfile, ...profileOptions } = options
   const invocation = parseDshArgs(process.argv.slice(2), version, manageDesktopProfile)
-  if (invocation.mode === 'profile' || invocation.mode === 'plugin') {
+  if (invocation.mode === 'profile' || invocation.mode === 'plugin' || invocation.mode === 'pack') {
     const notice = legacyHomeNotice()
     if (notice !== undefined) process.stderr.write(`nexcore: ${notice}\n`)
   }
@@ -54,6 +54,11 @@ export async function runCli(options: RunCliOptions = {}): Promise<void> {
     case 'plugin': {
       const { runPlugin } = await import('./plugin.ts')
       process.exit(await runPlugin(invocation.profile, invocation.args, options.packageManager))
+      break
+    }
+    case 'pack': {
+      const { runPack } = await import('./pack.ts')
+      process.exit(await runPack(invocation.args, { packageManager: options.packageManager, manageDesktopProfile }))
       break
     }
     case 'dump-config': {
