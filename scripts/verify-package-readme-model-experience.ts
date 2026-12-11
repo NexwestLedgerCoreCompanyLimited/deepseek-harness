@@ -122,6 +122,7 @@ const SENTENCE_MODEL_EXPERIENCE: Readonly<Record<string, SentenceContract>> = {
   'packages/util/lazy-require': { kind: 'none', reason: 'Host module-loading primitive; registers nothing model-facing.' },
   'packages/util/plugin-detail': { kind: 'none', reason: 'Pure document selection for plugin detail pages; registers nothing model-facing.' },
   'packages/util/pack-entitlement': { kind: 'none', reason: 'Pure license verification with no consumer yet; a refusal will reach the user through the Pack loader, not a model request.' },
+  'packages/util/pack-gate': { kind: 'none', reason: 'Load-time entitlement gate with no consumer yet; a refusal will reach the user through the Pack loader, not a model request.' },
   'packages/util/pack-manifest': { kind: 'none', reason: 'Manifest validation with no consumer yet; errors will reach Pack authors through the loader and CLI, not a model request.' },
   'packages/util/plugin-market-index': { kind: 'indirect', reason: 'Pure index validation; the plugin_market tool owns the entries it returns to the model.' },
   'packages/util/ripgrep': { kind: 'indirect', reason: 'Search consumers own tool results and model context; this library only resolves and runs rg.' },
