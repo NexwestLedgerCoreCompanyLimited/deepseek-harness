@@ -1112,6 +1112,7 @@ import sys
 
 json.dump({
     "argv": sys.argv[1:],
+    "NEXCORE_HOME": os.environ.get("NEXCORE_HOME"),
     "DSH_HOME": os.environ.get("DSH_HOME"),
     "DSH_CORDIS_CONFIG": os.environ.get("DSH_CORDIS_CONFIG"),
 }, open(os.environ["ENV_DUMP"], "w"))
@@ -1148,6 +1149,7 @@ def test_client_default_launch_uses_bundled_dsh_sdk_profile_and_explicit_home(
     _install_fake_bundled_dsh(tmp_path, monkeypatch)
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("DSH_HOME", str(tmp_path / "ambient-home"))
+    monkeypatch.setenv("NEXCORE_HOME", str(tmp_path / "ambient-nexcore-home"))
     monkeypatch.delenv("DSH_CORDIS_CONFIG", raising=False)
 
     with HarnessClient(HarnessConfig(
@@ -1161,6 +1163,7 @@ def test_client_default_launch_uses_bundled_dsh_sdk_profile_and_explicit_home(
     assert init.serverInfo.name == "bundled-runtime"
     assert json.loads(env_dump.read_text()) == {
         "argv": ["--profile", "sdk", "--patch", str(patch)],
+        "NEXCORE_HOME": str(home),
         "DSH_HOME": str(home),
         "DSH_CORDIS_CONFIG": None,
     }
@@ -1180,6 +1183,7 @@ def test_client_accepts_explicit_environment_dsh_home(
 
     assert json.loads(env_dump.read_text()) == {
         "argv": ["--profile", "custom"],
+        "NEXCORE_HOME": None,
         "DSH_HOME": str(home),
         "DSH_CORDIS_CONFIG": None,
     }
@@ -1190,9 +1194,33 @@ def test_client_rejects_an_implicit_default_dsh_home(
 ) -> None:
     _install_fake_bundled_dsh(tmp_path, monkeypatch)
     monkeypatch.delenv("DSH_HOME", raising=False)
+    monkeypatch.delenv("NEXCORE_HOME", raising=False)
 
-    with pytest.raises(ValueError, match="explicit dsh_home or non-empty DSH_HOME"):
+    with pytest.raises(ValueError, match=r"explicit dsh_home or non-empty NEXCORE_HOME \(or DSH_HOME\)"):
         HarnessClient(HarnessConfig(env={})).start()
+
+
+def test_client_accepts_explicit_environment_nexcore_home(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    env_dump = tmp_path / "env.json"
+    home = tmp_path / "nexcore-home"
+    _install_fake_bundled_dsh(tmp_path, monkeypatch)
+    monkeypatch.delenv("DSH_HOME", raising=False)
+    monkeypatch.delenv("NEXCORE_HOME", raising=False)
+    monkeypatch.delenv("DSH_CORDIS_CONFIG", raising=False)
+
+    with HarnessClient(
+        HarnessConfig(profile="custom", env={"ENV_DUMP": str(env_dump), "NEXCORE_HOME": str(home)})
+    ) as client:
+        client.initialize(provider="deepseek-official", cwd="/workspace", model="deepseek-v4-pro")
+
+    assert json.loads(env_dump.read_text()) == {
+        "argv": ["--profile", "custom"],
+        "NEXCORE_HOME": str(home),
+        "DSH_HOME": None,
+        "DSH_CORDIS_CONFIG": None,
+    }
 
 
 def test_client_reports_missing_bundled_runtime_dependency(monkeypatch: pytest.MonkeyPatch) -> None:

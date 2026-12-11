@@ -6,7 +6,7 @@ Use this guide to uninstall NexCoreCode Harness Desktop on macOS or Windows. Loc
 
 ## 1. Uninstall the app
 
-Finish any commands using Desktop's bundled CLI. If you installed the `nexcore` command through Desktop, first select **Manage dsh Command… → Remove** in the application menu. This removes Desktop's command registration without uninstalling independent CLI programs.
+Finish any commands using Desktop's bundled CLI. If you installed the `nexcore` command through Desktop, first select **Manage nexcore Command… → Remove** in the application menu. This removes Desktop's command registration without uninstalling independent CLI programs.
 
 Quit NexCoreCode Harness, then uninstall it using your platform's procedure:
 

@@ -12,7 +12,7 @@ Status: implemented
 
 ## Decision
 
-顶层 `snapshots/` 树和 `*.snapshot.ts` 后缀只用于拥有或显式引用录制会话 JSONL 的场景。每个进程级场景都通过 `dsh` 启动一个随附 profile；小型适配器控制 headless、SDK、ACP 或 Web 行为，但不成为另一个应用入口。声明式 `snapshot.yml` 只保存已完成会话无法表达的 profile、patch、生命周期控制、平台、header pin 和 workspace 事实。
+顶层 `snapshots/` 树和 `*.snapshot.ts` 后缀只用于拥有或显式引用录制会话 JSONL 的场景。每个进程级场景都通过 `nexcore` 启动一个随附 profile；小型适配器控制 headless、SDK、ACP 或 Web 行为，但不成为另一个应用入口。声明式 `snapshot.yml` 只保存已完成会话无法表达的 profile、patch、生命周期控制、平台、header pin 和 workspace 事实。
 
 本决策取代[一次录制／确定性回放说明](../../../../packages/test-support/session-snapshot/README.zh.md)中 ACP 专属的放置位置与控制器所有权；后者继续负责会话日志回放、例外 override、规范化和 ACP transcript 比较。
 
@@ -55,7 +55,7 @@ Workspace 输入继续归各场景本地所有。变更文件的场景比较完�
 ## Invariants
 
 - 每个现有录制会话场景都在移除旧所有者之前拥有一个通过的替代场景。
-- 每个进程级快照都通过 `dsh` 启动，应用入口清单不再允许已退休的快照驱动器。
+- 每个进程级快照都通过 `nexcore` 启动，应用入口清单不再允许已退休的快照驱动器。
 - 每个顶层场景都拥有或引用会话 JSONL；非会话预期输出继续归所有者本地所有。
 - 提交的会话 fixture 是脱敏固定点，不含 system prompt 或工具 schema 正文，并为每个 header 类保留且仅保留一个 pin。
 - 规范 fixture 名称与其 header 版本一致；每项引用都指向 owner 选定的 parent generation；最多十个选定角色使用显式 v0/v1 声明，选定当前角色多于这些历史角色，且后者的 coverage 名称涵盖每项保留的迁移行为。

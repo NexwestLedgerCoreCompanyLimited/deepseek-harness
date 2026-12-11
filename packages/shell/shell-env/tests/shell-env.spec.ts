@@ -4,8 +4,7 @@
  * the explicit disposer contract.
  */
 
-import { homedir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { resolve } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Context } from '@nexcorecode/cordis'
 import type { ToolCallId } from '@nexcorecode/harness-llm'
@@ -15,6 +14,7 @@ import type { ToolExecution } from '@nexcorecode/harness-tools'
 import { ShellEnvRegistry } from '@nexcorecode/harness-shell-env'
 import * as BashEnvPlugin from '@nexcorecode/harness-shell-env'
 import { brandString } from '@nexcorecode/harness-brand'
+import { defaultDshHome } from '@nexcorecode/harness-home-paths'
 
 const testToolSignal = new AbortController().signal
 
@@ -88,13 +88,20 @@ describe('ShellEnvRegistry', () => {
   })
 
   it('resolves DSH_HOME from the ambient override or the user-home default', () => {
+    vi.stubEnv('NEXCORE_HOME', undefined)
     vi.stubEnv('DSH_HOME', './ambient-dsh-home')
     const fromEnvironment = new ShellEnvRegistry(new Context())
     expect(fromEnvironment.collect(execution()).DSH_HOME).toBe(resolve('./ambient-dsh-home'))
 
+    vi.stubEnv('NEXCORE_HOME', './ambient-nexcore-home')
+    const fromNexcore = new ShellEnvRegistry(new Context())
+    expect(fromNexcore.collect(execution()).DSH_HOME).toBe(resolve('./ambient-nexcore-home'))
+
+    vi.stubEnv('NEXCORE_HOME', undefined)
     vi.stubEnv('DSH_HOME', undefined)
     const fromDefault = new ShellEnvRegistry(new Context())
-    expect(fromDefault.collect(execution()).DSH_HOME).toBe(join(homedir(), '.dsh'))
+    // ~/.nexcore, or the legacy ~/.dsh while only that directory exists on this machine.
+    expect(fromDefault.collect(execution()).DSH_HOME).toBe(defaultDshHome())
   })
 
   it('collects declared contributor variables and omits unavailable values', () => {

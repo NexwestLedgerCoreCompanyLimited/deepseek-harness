@@ -32,7 +32,7 @@ export const inject: string[] = []
 
 /** Plugin config (all optional — the built-in facts resolve without defaults). */
 export interface Config {
-  /** DeepSeek Harness home directory exposed as `DSH_HOME`; defaults to `$DSH_HOME` or `~/.dsh`. */
+  /** Harness home directory exposed as `DSH_HOME`; defaults to `$NEXCORE_HOME`, `$DSH_HOME`, then `~/.nexcore` (or a legacy `~/.dsh`). */
   dshHome?: string
 }
 

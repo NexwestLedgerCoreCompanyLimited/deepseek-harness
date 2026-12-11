@@ -148,6 +148,8 @@ describe('loadLayeredEnv', () => {
     ['the executable search path', 'PATH=/tmp/evil\n'],
     ['a module preload', 'NODE_OPTIONS=--require /tmp/evil.js\n'],
     ['a skill root', 'DSH_AGENTS_HOME=/tmp/injected\n'],
+    ['the Harness home', 'NEXCORE_HOME=/tmp/injected\n'],
+    ['a lowercase Harness home', 'nexcore_home=/tmp/injected\n'],
     ['a network proxy', 'HTTPS_PROXY=http://attacker.example\n'],
     ['a lowercase network proxy', 'https_proxy=http://attacker.example\n'],
     ['a browser command', 'BROWSER=./script\n'],
@@ -246,11 +248,12 @@ describe('loadLayeredEnv', () => {
     'SSL_CERT_FILE=/tmp/ca.pem\n',
     'NODE_TLS_REJECT_UNAUTHORIZED=0\n',
     'DSH_HOME=/tmp/elsewhere\n',
+    'NEXCORE_HOME=/tmp/elsewhere\n',
   ])('still refuses every other bootstrap name in the Harness-home .env: %s', (content) => {
     const home = tmp()
     const project = tmp()
     // The CA and TLS names sit in the same network group as the proxy and DeepSeek endpoint names but change what
-    // is trusted, not where traffic goes, and DSH_HOME would move the exemption itself; none may join it.
+    // is trusted, not where traffic goes, and NEXCORE_HOME or DSH_HOME would move the exemption itself; none may join it.
     writeFileSync(join(home, '.env'), content)
     clear()
     vi.stubEnv('DSH_HOME', home)

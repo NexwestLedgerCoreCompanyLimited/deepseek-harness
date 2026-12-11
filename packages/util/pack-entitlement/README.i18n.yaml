@@ -1,0 +1,34 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/util/pack-entitlement/README.md
+/:
+  en: 60fafd6faeba19ab
+  zh: 5e798f947a11e926
+/dsh-pack-entitlement:
+  en: 8724378996e2a6e5
+  zh: e54547a0d7e9ab92
+/dsh-pack-entitlement/summary:
+  en: 952dfd46c467ddd4
+  zh: 8e23704e9233458e
+/dsh-pack-entitlement/table-of-contents:
+  en: cd2a60a905c978d6
+  zh: cc71d387d0cbd442
+/dsh-pack-entitlement/use-this-package:
+  en: 4b441da3882ebd68
+  zh: a0bd61910036ebd6
+/dsh-pack-entitlement/api:
+  en: 6e27fec12c4489dd
+  zh: 7561b3bf8e896e95
+/dsh-pack-entitlement/model-experience:
+  en: 9cb20f169eff3210
+  zh: d2ec45b8dadf01e6
+/dsh-pack-entitlement/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: f57cc48a1b5cbfa9
+/dsh-pack-entitlement/known-limitations-and-deferred-work:
+  en: 9f4d837ca65004f6
+  zh: 76b24cca5128a68e
+/dsh-pack-entitlement/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98
