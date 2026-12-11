@@ -1,0 +1,34 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/util/pack-billing/README.md
+/:
+  en: 12204751cba64451
+  zh: a16f243841f6e9fa
+/dsh-pack-billing:
+  en: 06287841e8cb1bae
+  zh: 271debd9f802e6c4
+/dsh-pack-billing/summary:
+  en: 5a91afd00b46e958
+  zh: acaaacdf55251f09
+/dsh-pack-billing/table-of-contents:
+  en: cd2a60a905c978d6
+  zh: cc71d387d0cbd442
+/dsh-pack-billing/use-this-package:
+  en: d436376f8deeb4bd
+  zh: 5619512d12bf89e2
+/dsh-pack-billing/api:
+  en: 20636aa5bdab145e
+  zh: 3669e1456ed9be00
+/dsh-pack-billing/model-experience:
+  en: e82a4de3bad1230d
+  zh: 7118e9498b62d03b
+/dsh-pack-billing/model-experience/kv-cache-effect:
+  en: ca75c51c89c2c9b0
+  zh: f57cc48a1b5cbfa9
+/dsh-pack-billing/known-limitations-and-deferred-work:
+  en: eb1c4d51e5e27119
+  zh: 865335e36736498a
+/dsh-pack-billing/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: 3bb0c20c93f16f98
