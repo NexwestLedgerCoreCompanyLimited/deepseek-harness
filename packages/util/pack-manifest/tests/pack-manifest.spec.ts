@@ -4,9 +4,11 @@
 import { describe, expect, it } from 'vitest'
 import {
   MAX_PACK_MANIFEST_LENGTH,
+  isEntitlementId,
   isPaidPack,
   parsePackManifestJson,
   validatePackManifest,
+  validatePackPermissions,
   widenedPermissions,
   type PackManifest,
   type PackManifestResult,
@@ -196,5 +198,34 @@ describe('widenedPermissions', () => {
       'network: cdn.other.org',
       'secret: GITHUB_TOKEN',
     ])
+  })
+})
+
+describe('validatePackPermissions', () => {
+  it('returns permissions with empty lists filled in', () => {
+    expect(validatePackPermissions({ filesystem: 'none' })).toEqual({
+      ok: true,
+      permissions: { filesystem: 'none', network: [], secrets: [] },
+    })
+  })
+
+  it('names issues under the path it is given', () => {
+    const result = validatePackPermissions({ filesystem: 'everything', extra: 1 }, '$.pack.permissions')
+    expect(result.ok).toBe(false)
+    if (result.ok) return
+    expect(result.issues.map(issue => issue.path)).toEqual(expect.arrayContaining([
+      '$.pack.permissions.filesystem',
+      '$.pack.permissions.extra',
+    ]))
+  })
+})
+
+describe('isEntitlementId', () => {
+  it('accepts the entitlement ids a manifest accepts and nothing else', () => {
+    expect(isEntitlementId('pack-design')).toBe(true)
+    expect(isEntitlementId('pack.design-pro')).toBe(true)
+    expect(isEntitlementId('Pack Design')).toBe(false)
+    expect(isEntitlementId('-pack')).toBe(false)
+    expect(isEntitlementId(7)).toBe(false)
   })
 })

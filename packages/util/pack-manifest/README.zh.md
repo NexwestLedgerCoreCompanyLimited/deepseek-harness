@@ -76,6 +76,8 @@ import { parsePackManifestJson, validatePackManifest, widenedPermissions } from 
 | `parsePackManifestJson(text)` | 针对文件文本返回 `PackManifestResult`；大小或 JSON 错误是空路径上的一条问题。 |
 | `validatePackManifest(value)` | 针对已解析的值返回 `PackManifestResult`：清单，或带路径和说明的全部问题。 |
 | `isPaidPack(manifest)` | 清单是否声明了 `license.entitlement`。 |
+| `validatePackPermissions(value, path?)` | 只校验 `permissions` 规则，问题路径位于 `path` 之下，供列出版本权限的 Pack 索引使用。 |
+| `isEntitlementId(value)` | 某个值是否为清单接受的权益 id。 |
 | `widenedPermissions(previous, next)` | `next` 相对 `previous` 新增的每项权限的可读行。 |
 | `PACK_MANIFEST_FORMAT`、`PACK_MANIFEST_FILE`、`MAX_PACK_MANIFEST_LENGTH` | `1`、`nexcore-pack.json`，以及解析前检查的 256 Ki 个 UTF-16 码元。 |
 | `PackManifest`、`PackLicense`、`PackRequirements`、`PackModelRequirements`、`PackPermissions`、`PackComponents`、`PackManifestIssue`、`PackManifestResult`、`FilesystemAccess`、`ModelNeed` | 记录类型。 |

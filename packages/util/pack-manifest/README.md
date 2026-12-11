@@ -76,6 +76,8 @@ import { parsePackManifestJson, validatePackManifest, widenedPermissions } from 
 | `parsePackManifestJson(text)` | `PackManifestResult` for the file's text; a size or JSON error is one issue at the empty path. |
 | `validatePackManifest(value)` | `PackManifestResult` for a parsed value: the manifest, or every issue with its path and message. |
 | `isPaidPack(manifest)` | Whether the manifest declares `license.entitlement`. |
+| `validatePackPermissions(value, path?)` | The `permissions` rules alone, with issue paths under `path`, for a Pack index that lists a version's permissions. |
+| `isEntitlementId(value)` | Whether a value is an entitlement id a manifest accepts. |
 | `widenedPermissions(previous, next)` | Readable lines for each permission that `next` adds to `previous`. |
 | `PACK_MANIFEST_FORMAT`, `PACK_MANIFEST_FILE`, `MAX_PACK_MANIFEST_LENGTH` | `1`, `nexcore-pack.json`, and 256 Ki UTF-16 code units, checked before parsing. |
 | `PackManifest`, `PackLicense`, `PackRequirements`, `PackModelRequirements`, `PackPermissions`, `PackComponents`, `PackManifestIssue`, `PackManifestResult`, `FilesystemAccess`, `ModelNeed` | Record types. |

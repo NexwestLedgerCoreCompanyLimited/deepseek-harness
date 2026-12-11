@@ -280,22 +280,22 @@ function validateRequires(collector: Collector, value: unknown): PackRequirement
   return { model: result }
 }
 
-function validatePermissions(collector: Collector, value: unknown): PackPermissions | undefined {
-  const permissions = collector.object(value, 'permissions')
+function validatePermissions(collector: Collector, value: unknown, path = 'permissions'): PackPermissions | undefined {
+  const permissions = collector.object(value, path)
   if (!permissions) return undefined
-  collector.unknownFields(permissions, 'permissions', new Set(['filesystem', 'network', 'secrets']))
-  const filesystem = collector.oneOf(permissions.filesystem, 'permissions.filesystem', FILESYSTEM_ORDER)
+  collector.unknownFields(permissions, path, new Set(['filesystem', 'network', 'secrets']))
+  const filesystem = collector.oneOf(permissions.filesystem, `${path}.filesystem`, FILESYSTEM_ORDER)
   const network = permissions.network === undefined
     ? []
-    : collector.list(permissions.network, 'permissions.network', (entry, path) => collector.host(entry, path), {
+    : collector.list(permissions.network, `${path}.network`, (entry, entryPath) => collector.host(entry, entryPath), {
       nonEmpty: false,
     })
   const secrets = permissions.secrets === undefined
     ? []
     : collector.list(
       permissions.secrets,
-      'permissions.secrets',
-      (entry, path) => collector.matching(entry, path, SECRET_NAME, 'an uppercase secret name such as "OPENAI_API_KEY"'),
+      `${path}.secrets`,
+      (entry, entryPath) => collector.matching(entry, entryPath, SECRET_NAME, 'an uppercase secret name such as "OPENAI_API_KEY"'),
       { nonEmpty: false },
     )
   if (filesystem === undefined || network === undefined || secrets === undefined) return undefined
@@ -440,6 +440,31 @@ function hostCovered(host: string, granted: readonly string[]): boolean {
     const suffix = pattern.slice(1)
     return host.endsWith(suffix) && host.length > suffix.length
   })
+}
+
+/**
+ * Validate a permissions object on its own, as an index entry or a consent record carries it.
+ * @param value - The parsed permissions value.
+ * @param path - Path prefix for issues, `permissions` by default.
+ * @returns The permissions with omitted lists read as empty, or every issue found.
+ */
+export function validatePackPermissions(
+  value: unknown,
+  path = 'permissions',
+): { ok: true; permissions: PackPermissions } | { ok: false; issues: readonly PackManifestIssue[] } {
+  const collector = new Collector()
+  const permissions = validatePermissions(collector, value, path)
+  if (permissions === undefined || collector.issues.length > 0) return { ok: false, issues: collector.issues }
+  return { ok: true, permissions }
+}
+
+/**
+ * Whether a value is a valid entitlement id, such as `pack-design`.
+ * @param value - The value to check.
+ * @returns `true` for a lowercase id of 1 to 64 letters, digits, dots and hyphens that starts and ends with a letter or digit.
+ */
+export function isEntitlementId(value: unknown): value is string {
+  return typeof value === 'string' && ENTITLEMENT.test(value)
 }
 
 /**
