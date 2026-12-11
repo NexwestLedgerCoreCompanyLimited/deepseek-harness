@@ -5,12 +5,14 @@ import {
   isOutputSkippedPath,
   isProductSkippedPath,
   isSkippedPath,
+  isUiCopySkippedPath,
   moveAllowances,
   moveFingerprints,
   renameCommandInMarkdown,
   renameOutputPrefixes,
   renameProductName,
   renameText,
+  renameUiCopy,
   type RenameContext,
 } from './nexcore-rename.ts'
 import { findUnknownCasts } from './verify-no-unknown-casts.ts'
@@ -391,6 +393,70 @@ describe('nexcore-rename product name', () => {
       'website/docs.spec.ts',
     ]) {
       expect(isProductSkippedPath(file, context), file).toBe(true)
+    }
+  })
+})
+
+describe('nexcore-rename product name in UI copy', () => {
+  function copied(text: string, file = 'packages/client/ui-example/src/client/locales.ts'): string {
+    return renameUiCopy(file, text).text
+  }
+
+  it('renames the product name and the DSH abbreviation inside string literals of every language', () => {
+    expect(copied("export const en = { restart: 'Restart DSH to apply it.', brand: \"DeepSeek Harness\" }"))
+      .toBe("export const en = { restart: 'Restart NexCoreCode to apply it.', brand: \"NexCoreCode Harness\" }")
+    expect(copied("const zh = { 'a.b': '请重启 DSH 使更改生效。', c: 'DSHを再起動' }"))
+      .toBe("const zh = { 'a.b': '请重启 NexCoreCode 使更改生效。', c: 'NexCoreCodeを再起動' }")
+    expect(copied('const msg = `runs DSH ${version}; needs DSH ${range}`'))
+      .toBe('const msg = `runs NexCoreCode ${version}; needs NexCoreCode ${range}`')
+  })
+
+  it('renames German compounds that start with DSH and keeps codes', () => {
+    expect(copied("const de = { a: 'Der DSH-Prozess, die DSH-Version und ein DSH-Update', b: 'DSH-1 und DSH-API' }"))
+      .toBe("const de = { a: 'Der NexCoreCode-Prozess, die NexCoreCode-Version und ein NexCoreCode-Update', b: 'DSH-1 und DSH-API' }")
+  })
+
+  it('keeps comments, identifiers, variables, prompts and the account service copy', () => {
+    const kept = [
+      '/** DSH dictionary for DeepSeek Harness. */',
+      '// Restart DSH.',
+      "const DSH_HOME = process.env.DSH_HOME ?? 'DSH_HOME'",
+      "export const en = { 'createPrompt.sidebar': 'Create a DSH plugin.', 'recommend.x.prompt': 'Check DSH.' }",
+      "export const zh = { settingsSignedOutTitle: '当前未登录 DeepSeek Harness 账号', settingsSignedOutDescription: 'Sign in to DeepSeek Harness' }",
+      "export const ja = { onboardingCreditDescription: 'DeepSeek Harness charges credits.' }",
+    ].join('\n')
+    expect(renameUiCopy('packages/client/ui-example/src/client/locales.ts', kept)).toEqual({ text: kept, replacements: 0 })
+  })
+
+  it('renames JSX text, counts replacements and is idempotent', () => {
+    expect(renameUiCopy('packages/x/src/client/locale.tsx', 'const a = <p>DSH and DeepSeek Harness</p>'))
+      .toEqual({ text: 'const a = <p>NexCoreCode and NexCoreCode Harness</p>', replacements: 2 })
+    const once = copied("const en = { a: 'DSH-Version of DSH' }")
+    expect(renameUiCopy('packages/client/ui-example/src/client/locales.ts', once)).toEqual({ text: once, replacements: 0 })
+  })
+
+  it('applies only to package locale dictionaries and the listed message sources', () => {
+    for (const file of [
+      'packages/client/locale/src/locales/en.ts',
+      'packages/client/ui-chat/src/client/locale.ts',
+      'packages/client/ui-settings-account/src/client/locales/onboarding.ts',
+      'packages/client/ui-schedule/src/client/recommendation-locales.ts',
+      'packages/experimental/cua/src/mouse-control-locales.ts',
+      'packages/connector/notion/src/locales.ts',
+      'packages/sdk/client/src/client.ts',
+      'apps/cli/src/plugin.ts',
+    ]) {
+      expect(isUiCopySkippedPath(file, context), file).toBe(false)
+    }
+    for (const file of [
+      'apps/desktop/src/locale.ts',
+      'packages/client/locale/src/client/index.ts',
+      'packages/client/locale/tests/locale.client.spec.ts',
+      'packages/core/system-prompt/src/index.ts',
+      'packages/boot/plugin-manager/src/tools.ts',
+      'packages/client/ui-chat/src/client/locale.md',
+    ]) {
+      expect(isUiCopySkippedPath(file, context), file).toBe(true)
     }
   })
 })
