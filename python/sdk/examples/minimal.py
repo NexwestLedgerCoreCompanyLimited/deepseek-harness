@@ -7,7 +7,7 @@ import argparse
 import os
 from pathlib import Path
 
-from deepseek_harness import DeepSeekHarness
+from nexcorecode_harness import DeepSeekHarness
 
 
 def main() -> None:

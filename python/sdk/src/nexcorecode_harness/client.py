@@ -597,11 +597,11 @@ class HarnessClient:
     def _default_launch_args(self, env: dict[str, str]) -> tuple[str, ...]:
         if self.config.dsh_bin is None:
             try:
-                from deepseek_harness_runtime import resolve_bundled_launch_args
+                from nexcorecode_harness_runtime import resolve_bundled_launch_args
             except ImportError as exc:
                 raise FileNotFoundError(
                     "Unable to locate the bundled DeepSeek Harness dsh runtime. "
-                    "Install deepseek-harness-runtime-bin."
+                    "Install nexcorecode-harness-runtime-bin."
                 ) from exc
             base = resolve_bundled_launch_args()
         else:
