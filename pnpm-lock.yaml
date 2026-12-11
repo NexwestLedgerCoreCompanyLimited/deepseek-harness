@@ -19642,6 +19642,19 @@ importers:
         specifier: workspace:~
         version: link:../../../vendor/cordis
 
+  packages/util/pack-billing:
+    dependencies:
+      '@nexcorecode/harness-pack-entitlement':
+        specifier: workspace:*
+        version: link:../pack-entitlement
+      '@nexcorecode/harness-pack-manifest':
+        specifier: workspace:*
+        version: link:../pack-manifest
+    devDependencies:
+      '@nexcorecode/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+
   packages/util/pack-cli:
     dependencies:
       '@nexcorecode/harness-atomic-write':
