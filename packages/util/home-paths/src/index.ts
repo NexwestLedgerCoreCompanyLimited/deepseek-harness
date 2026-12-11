@@ -1,20 +1,41 @@
 /**
- * Shared filesystem path helpers for DeepSeek Harness user data.
+ * Shared filesystem path helpers for Harness user data.
  *
  * @module @nexcorecode/harness-home-paths
  */
 
+import { existsSync } from 'node:fs'
 import { opendir, realpath } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
 
-/** Directory name for the default DeepSeek Harness home under the OS home. */
+/** Directory name for the default Harness home under the OS home. */
+export const NEXCORE_HOME_DIR_NAME = '.nexcore'
+
+/** Stable user-facing display form for the default Harness home. */
+export const DEFAULT_NEXCORE_HOME_DISPLAY = `~/${NEXCORE_HOME_DIR_NAME}`
+
+/** Environment variable that overrides the default Harness home. */
+export const NEXCORE_HOME_ENV = 'NEXCORE_HOME'
+
+/**
+ * Directory name of the home that earlier releases created. The default home
+ * falls back to it while it exists and `~/.nexcore` does not.
+ * New code names {@link NEXCORE_HOME_DIR_NAME}; this name is read only as a fallback.
+ */
 export const DSH_HOME_DIR_NAME = '.dsh'
 
-/** Stable user-facing display form for the default DeepSeek Harness home. */
+/**
+ * Display form of the legacy default home, used while the home falls back to it.
+ * New code names {@link DEFAULT_NEXCORE_HOME_DISPLAY}.
+ */
 export const DEFAULT_DSH_HOME_DISPLAY = `~/${DSH_HOME_DIR_NAME}`
 
-/** Environment variable that overrides the default DeepSeek Harness home. */
+/**
+ * Legacy environment variable that overrides the home when `NEXCORE_HOME` is unset.
+ * Children and agent shells still receive it, so it names the resolved home.
+ * New code reads {@link NEXCORE_HOME_ENV} first; this name is read only as a fallback.
+ */
 export const DSH_HOME_ENV = 'DSH_HOME'
 
 /** Directory name for the default shared agent configuration root under the OS home. */
@@ -64,11 +85,33 @@ export async function canonicalizeWatchPath(path: string): Promise<string> {
 }
 
 /**
- * Resolve the default DeepSeek Harness home using Node's platform path rules.
+ * Resolve the default Harness home using Node's platform path rules.
+ *
+ * The default is `~/.nexcore`. While `~/.nexcore` does not exist and the
+ * `~/.dsh` home of an earlier release does, the default stays `~/.dsh`, so an
+ * upgrade never splits one person's data across two homes. Nothing is moved.
  * @returns the absolute default harness home path.
  */
 export function defaultDshHome(): string {
-  return join(homedir(), DSH_HOME_DIR_NAME)
+  const home = join(homedir(), NEXCORE_HOME_DIR_NAME)
+  if (existsSync(home)) return home
+  const legacy = join(homedir(), DSH_HOME_DIR_NAME)
+  return existsSync(legacy) ? legacy : home
+}
+
+/**
+ * Report whether the Harness home resolves to the legacy `~/.dsh` default.
+ * @param env - environment mapping used to read the home overrides.
+ * @returns a one-line notice for standard error, or `undefined` when the home is not the legacy default.
+ */
+export function legacyHomeNotice(env: Record<string, string | undefined> = process.env): string | undefined {
+  if (nonBlank(env[NEXCORE_HOME_ENV]) !== undefined || nonBlank(env[DSH_HOME_ENV]) !== undefined) return undefined
+  if (defaultDshHome() !== join(homedir(), DSH_HOME_DIR_NAME)) return undefined
+  return `using the legacy home ${DEFAULT_DSH_HOME_DISPLAY}; rename it to ${DEFAULT_NEXCORE_HOME_DISPLAY} or set ${NEXCORE_HOME_ENV}`
+}
+
+function nonBlank(value: string | undefined): string | undefined {
+  return value !== undefined && value.trim().length > 0 ? value : undefined
 }
 
 /**
@@ -101,11 +144,11 @@ export function expandHomePath(path: string): string {
 function resolveRoot(
   configured: string | undefined,
   env: Record<string, string | undefined>,
-  envName: string,
+  envNames: readonly string[],
   fallback: () => string,
 ): string {
-  const fromEnv = env[envName]
-  const selected = configured ?? (fromEnv !== undefined && fromEnv.trim().length > 0 ? fromEnv : fallback())
+  const fromEnv = envNames.map(name => nonBlank(env[name])).find(value => value !== undefined)
+  const selected = configured ?? fromEnv ?? fallback()
   return resolve(expandHomePath(selected))
 }
 
@@ -122,18 +165,19 @@ function rootDisplay(resolvedRoot: string, defaultRoot: string, defaultLabel: st
 }
 
 /**
- * Resolve the single-root DeepSeek Harness home.
+ * Resolve the single-root Harness home.
  *
- * Precedence, highest first: an explicit configured path, `$DSH_HOME`, then
- * `~/.dsh`. The harness keeps all user data under one root. An empty or
- * whitespace-only `$DSH_HOME` is treated as unset, so a blank override never
- * resolves the home to the current working directory.
+ * Precedence, highest first: an explicit configured path, `$NEXCORE_HOME`,
+ * the legacy `$DSH_HOME`, then the default from {@link defaultDshHome}. The
+ * harness keeps all user data under one root. An empty or whitespace-only
+ * variable is treated as unset, so a blank override never resolves the home
+ * to the current working directory.
  * @param configured - explicit harness-home override, which has highest precedence.
- * @param env - environment mapping used to read `DSH_HOME`.
+ * @param env - environment mapping used to read `NEXCORE_HOME` and `DSH_HOME`.
  * @returns the normalized absolute harness home path.
  */
 export function resolveDshHome(configured?: string, env: Record<string, string | undefined> = process.env): string {
-  return resolveRoot(configured, env, DSH_HOME_ENV, defaultDshHome)
+  return resolveRoot(configured, env, [NEXCORE_HOME_ENV, DSH_HOME_ENV], defaultDshHome)
 }
 
 /**
@@ -149,7 +193,7 @@ export function resolveDshHome(configured?: string, env: Record<string, string |
  * @returns the normalized absolute shared agent configuration root.
  */
 export function resolveAgentsHome(configured?: string, env: Record<string, string | undefined> = process.env): string {
-  return resolveRoot(configured, env, AGENTS_HOME_ENV, defaultAgentsHome)
+  return resolveRoot(configured, env, [AGENTS_HOME_ENV], defaultAgentsHome)
 }
 
 /**
@@ -196,7 +240,10 @@ export type DshHomeCategory = 'config' | 'data' | 'state' | 'cache' | 'backup'
 export interface DshPathLocation {
   /** Category directory to join under. */
   category: DshHomeCategory
-  /** Explicit harness-home override, resolved by {@link resolveDshHome}; omission uses `$DSH_HOME`, then `~/.dsh`. */
+  /**
+   * Explicit harness-home override, resolved by {@link resolveDshHome};
+   * omission uses `$NEXCORE_HOME`, `$DSH_HOME`, then the default home.
+   */
   dshHome?: string | undefined
 }
 
@@ -217,12 +264,19 @@ export function dshPath(location: DshHomeCategory | DshPathLocation, ...segments
  * Describe a resolved harness home symbolically for user-facing display.
  *
  * It never returns an absolute machine path: the default home is labelled
- * `~/.dsh`, and any configured home is labelled `$DSH_HOME`.
+ * `~/.nexcore`, or `~/.dsh` while the default falls back to it, and any
+ * configured home is labelled `$NEXCORE_HOME`, or `$DSH_HOME` when only the
+ * legacy variable is set.
  * @param resolvedHome - the absolute path returned by {@link resolveDshHome}.
- * @returns `~/.dsh` for the default home, otherwise `$DSH_HOME`.
+ * @param env - environment mapping used to choose the variable name.
+ * @returns the symbolic label.
  */
-export function dshHomeDisplay(resolvedHome: string): string {
-  return rootDisplay(resolvedHome, defaultDshHome(), DEFAULT_DSH_HOME_DISPLAY, DSH_HOME_ENV)
+export function dshHomeDisplay(resolvedHome: string, env: Record<string, string | undefined> = process.env): string {
+  const fallback = defaultDshHome()
+  const defaultLabel = fallback === join(homedir(), DSH_HOME_DIR_NAME) ? DEFAULT_DSH_HOME_DISPLAY : DEFAULT_NEXCORE_HOME_DISPLAY
+  const legacyOnly = nonBlank(env[NEXCORE_HOME_ENV]) === undefined && nonBlank(env[DSH_HOME_ENV]) !== undefined
+  const envName = legacyOnly ? DSH_HOME_ENV : NEXCORE_HOME_ENV
+  return rootDisplay(resolvedHome, fallback, defaultLabel, envName)
 }
 
 /**

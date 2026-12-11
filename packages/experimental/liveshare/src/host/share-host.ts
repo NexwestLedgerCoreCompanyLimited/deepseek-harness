@@ -1,5 +1,6 @@
 /** Web-only host plugin: owner sign-in routes, the share-management Remote, and gateway lifetime. */
 
+import { existsSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import type { Context } from '@nexcorecode/cordis'
@@ -674,7 +675,12 @@ function takeOwnerStateClaim(dir: string): OwnerHostClaim | undefined {
 }
 
 function defaultOwnerStateFile(): string {
-  const dshHome = nonEmpty(process.env.DSH_HOME) ?? join(homedir(), '.dsh')
+  // Same precedence as the home-paths resolver: NEXCORE_HOME, the legacy DSH_HOME, then ~/.nexcore,
+  // or ~/.dsh while only that legacy home exists.
+  const fallback = join(homedir(), '.nexcore')
+  const legacy = join(homedir(), '.dsh')
+  const dshHome = nonEmpty(process.env.NEXCORE_HOME) ?? nonEmpty(process.env.DSH_HOME)
+    ?? (!existsSync(fallback) && existsSync(legacy) ? legacy : fallback)
   return join(dshHome, 'liveshare', 'owner-shares.json')
 }
 

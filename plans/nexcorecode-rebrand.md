@@ -114,6 +114,8 @@ Some names are split or derived where the script cannot see them: a scope direct
 
 **M3 Identity.** Home directory and environment variables with fallback to the old names, desktop app identifiers, Python distribution and module names, and an upgrade guide entry for each.
 
+- **M3a Home directory.** The default home becomes `~/.nexcore` and `NEXCORE_HOME` overrides it, read before the legacy `DSH_HOME`. While only `~/.dsh` exists the default falls back to it and the launcher prints a one-line notice on standard error for profile and plugin commands; nothing is moved. `DSH_HOME` stays a silent alias for this release, because suites, snapshots and the headless stderr contract set it; a later release warns and then removes it. The TypeScript and Python SDK launchers set both variables, the Python SDK and runtime command accept `NEXCORE_HOME`, and the Vitest setup clears an ambient `NEXCORE_HOME` so suites that set `DSH_HOME` stay hermetic. The upgrade guide is [nexcore-home](../docs/upgrade-guide/v0.2.2-rc.5/nexcore-home/guide.md). Agent shells still receive `DSH_HOME`; `NEXCORE_*` names for the other variables wait for M3b.
+
 ## Risks
 
 | Risk | Mitigation |

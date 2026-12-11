@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { PROXY_ENV_NAMES } from '../packages/util/http-proxy/src/policy.ts'
-import { clearAmbientProxyEnv, TEST_PROXY_SETUP_FILE, vitestConfigFiles } from './test-proxy-environment.ts'
+import { clearAmbientHomeEnv, clearAmbientProxyEnv, TEST_PROXY_SETUP_FILE, vitestConfigFiles } from './test-proxy-environment.ts'
 
 describe('ambient proxy environment', () => {
   it('clears every name the policy resolver reads, in both casings', () => {
@@ -40,5 +40,19 @@ describe('ambient proxy environment', () => {
 
   it.each(declared)('$config runs the setup in every setupFiles it declares', ({ slots }) => {
     for (const slot of slots) expect(slot).toContain(TEST_PROXY_SETUP_FILE)
+  })
+})
+
+describe('ambient home environment', () => {
+  it('clears NEXCORE_HOME and leaves the legacy DSH_HOME a suite set', () => {
+    const env: NodeJS.ProcessEnv = { NEXCORE_HOME: '/home/me/.nexcore', DSH_HOME: '/tmp/suite-home', PATH: '/usr/bin' }
+    expect(clearAmbientHomeEnv(env)).toBe(true)
+    expect(env).toEqual({ DSH_HOME: '/tmp/suite-home', PATH: '/usr/bin' })
+  })
+
+  it('reports false when nothing was set', () => {
+    const env: NodeJS.ProcessEnv = { HOME: '/home/me' }
+    expect(clearAmbientHomeEnv(env)).toBe(false)
+    expect(env).toEqual({ HOME: '/home/me' })
   })
 })
