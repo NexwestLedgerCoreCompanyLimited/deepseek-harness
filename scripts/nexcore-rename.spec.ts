@@ -114,6 +114,7 @@ describe('nexcore-rename skipped paths', () => {
       'scripts/nexcore-rename.spec.ts',
       'docs/upgrade-guide/v0.2.2-rc.5/package-scope-nexcorecode/guide.zh.md',
       'docs/upgrade-guide/v0.2.2-rc.5/nexcore-command/guide.md',
+      'docs/upgrade-guide/v0.2.2-rc.5/nexcore-home/guide.zh.md',
       'scripts/dependency-catalog/package-lock.json',
       'scripts/gen-dependency-catalog.ts',
       'docs/dependency-catalog.json',

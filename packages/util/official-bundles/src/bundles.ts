@@ -73,7 +73,7 @@ export const OPTIONAL_BUNDLES: readonly string[] = [
   '@nexcorecode/harness-deepseek-chat-import',
 ]
 
-/** Public DSH release members available through the ordinary on-demand bundle installer. */
+/** Public NexCoreCode release members available through the ordinary on-demand bundle installer. */
 export const ON_DEMAND_BUNDLES: readonly string[] = [
   '@nexcorecode/harness-subagent-claude-code',
   '@nexcorecode/harness-subagent-codex',

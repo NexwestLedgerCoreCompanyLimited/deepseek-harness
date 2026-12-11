@@ -1,4 +1,4 @@
-// Web e2e scenario: a turn closed because DSH stopped mid-turn. Borrow the
+// Web e2e scenario: a turn closed because NexCoreCode stopped mid-turn. Borrow the
 // seeded-history recording, end its turn with the `interrupted` reason that
 // restart recovery writes, and pin the stopped summary and notice without any
 // model call.

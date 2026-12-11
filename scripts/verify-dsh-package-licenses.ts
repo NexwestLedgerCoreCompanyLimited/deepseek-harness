@@ -1,5 +1,5 @@
 /**
- * Enforce the license declaration for repository-owned DSH npm packages: MIT,
+ * Enforce the license declaration for repository-owned NexCoreCode npm packages: MIT,
  * or `LicenseRef-NexCoreCode-1.0` for NexCoreCode packages, as LICENSING.md defines.
  * @module scripts/verify-dsh-package-licenses
  */
@@ -12,9 +12,9 @@ const DSH_PACKAGE_NAME = /^@nexcorecode\/harness(?:-|$)/
 /** Licenses a package may declare: MIT for DeepSeek Harness code, the NexCoreCode License for NexCoreCode code (LICENSING.md). */
 const ALLOWED_LICENSES = new Set(['MIT', 'LicenseRef-NexCoreCode-1.0'])
 
-/** Result of checking every DSH package reachable through the root workspace list. */
+/** Result of checking every NexCoreCode package reachable through the root workspace list. */
 export interface DshPackageLicenseReport {
-  /** Number of DSH package manifests checked. */
+  /** Number of NexCoreCode package manifests checked. */
   packageCount: number
   /** Repository-relative diagnostics for declarations outside the allowed licenses. */
   failures: string[]
@@ -53,7 +53,7 @@ function printable(value: unknown): string {
 }
 
 /**
- * Check every DSH npm package declared by the repository workspace.
+ * Check every NexCoreCode npm package declared by the repository workspace.
  * @param root - absolute repository root containing the workspace package.json.
  * @returns the checked package count and every declaration outside the allowed licenses.
  */
