@@ -63,6 +63,28 @@ describe.skipIf(process.platform === 'win32')('macOS command entry ownership', (
     expect(await readFile(f.options.launcher, 'utf8')).toBe('desktop\n')
   })
 
+  it('keeps a separate receipt per command name so nexcore leaves a legacy dsh link alone', async () => {
+    const f = await fixture()
+    const legacy = await installFileCommand(f.options, (await inspectFileCommand(f.options)).fingerprint)
+    const legacyReceipt = await readFile(join(f.root, '.dsh-desktop-command.json'), 'utf8')
+    const nexcore = { ...f.options, destination: join(f.root, 'nexcore') }
+    const installed = await installFileCommand(nexcore, (await inspectFileCommand(nexcore)).fingerprint)
+    expect(installed.managed).toBe(true)
+    expect(await readlink(nexcore.destination)).toBe(f.options.launcher)
+    expect(JSON.parse(await readFile(join(f.root, '.nexcore-desktop-command.json'), 'utf8'))).toMatchObject({ launcher: f.options.launcher })
+    await removeFileCommand(nexcore, installed.fingerprint)
+    await expect(lstat(nexcore.destination)).rejects.toMatchObject({ code: 'ENOENT' })
+    expect(await readlink(f.options.destination)).toBe(f.options.launcher)
+    expect(await readFile(join(f.root, '.dsh-desktop-command.json'), 'utf8')).toBe(legacyReceipt)
+    expect((await inspectFileCommand(f.options)).managed).toBe(true)
+    await removeFileCommand(f.options, legacy.fingerprint)
+  })
+
+  it('rejects a destination whose name cannot prefix its records', async () => {
+    const f = await fixture()
+    await expect(inspectFileCommand({ ...f.options, destination: join(f.root, 'Bad Name') })).rejects.toThrow('Unsupported command name.')
+  })
+
   it('preserves the raw target of an existing relative npm link and restores it', async () => {
     const f = await fixture()
     await writeFile(join(f.root, 'npm-cli'), 'npm\n', { mode: 0o755 })
