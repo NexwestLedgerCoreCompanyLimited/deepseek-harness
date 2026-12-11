@@ -1,23 +1,18 @@
-/** Official DeepSeek Harness occupants: the profile-gated sidebar brand slots and the home whale frame layer. */
+/** Official NexCoreCode occupants: the profile-gated sidebar brand slots. */
 import type { Context as ClientContext } from '@nexcorecode/cordis'
 import type {} from '@nexcorecode/harness-client-ui-renderer/client'
 import type {} from '@nexcorecode/harness-client-ui-sidebar/client'
 import type {} from '@nexcorecode/harness-client-ui-conversation/client'
-import { PixelWhale } from './home-whale/PixelWhale.tsx'
 import { OfficialBrandMark, OfficialBrandName } from './Brand.tsx'
 
 /** Required service: the UI slot registry. */
 export const inject = ['slots']
 
 /**
- * Fill official sidebar artwork and frame the blank home with the whale decoration.
+ * Fill official sidebar artwork in `official` builds.
  * @param ctx - Client root context.
  */
 export function apply(ctx: ClientContext): void {
-  ctx.slots.inject('conversation.hero.frame', () => ctx.slots.register({
-    name: 'conversation.hero.frame',
-    id: 'pixel-whale',
-  }, PixelWhale))
   if (process.env.DSH_CLIENT_BUILD_PROFILE !== 'official') return
   ctx.slots.inject('sidebar.brand.mark', () =>
     ctx.slots.inject('sidebar.brand.name', function* () {
