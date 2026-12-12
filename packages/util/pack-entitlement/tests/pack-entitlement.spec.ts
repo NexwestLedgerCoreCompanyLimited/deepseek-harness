@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: LicenseRef-NexCoreCode-1.0
+// Copyright (c) 2026 Nexwest Ledger Core Company Limited
 import { generateKeyPairSync, sign, type KeyObject } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import {
