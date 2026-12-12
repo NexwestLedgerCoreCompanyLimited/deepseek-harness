@@ -63,6 +63,7 @@
     "@nexcorecode/harness-atomic-write": "workspace:*",
     "@nexcorecode/harness-brand": "workspace:*",
     "@nexcorecode/harness-experimental-liveshare-protocol": "workspace:*",
+    "@nexcorecode/harness-home-paths": "workspace:*",
     "@nexcorecode/harness-http-proxy": "workspace:*",
     "@nexcorecode/harness-official-bundles": "workspace:*",
     "@nexcorecode/harness-typert-protocol": "workspace:*",
