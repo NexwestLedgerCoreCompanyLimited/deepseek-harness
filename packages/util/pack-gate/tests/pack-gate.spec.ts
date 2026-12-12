@@ -200,7 +200,7 @@ describe('readInstalledLicenses', () => {
       expect(installed[0]?.verdict).toMatchObject({ status: 'rejected', reason: 'malformed', detail: `the file could not be read (${code})` })
       expect(installed[1]?.verdict.status).toBe('active')
     } finally {
-      readFailure.file = undefined
+      delete readFailure.file
     }
   })
 
