@@ -192,7 +192,9 @@ describe('configuration guards', () => {
     const root = mkdtempSync(join(tmpdir(), 'liveshare-legacy-home-'))
     roots.push(root)
     mkdirSync(join(root, '.dsh'))
+    // os.homedir() reads HOME on POSIX and USERPROFILE on Windows.
     vi.stubEnv('HOME', root)
+    vi.stubEnv('USERPROFILE', root)
     vi.stubEnv('NEXCORE_HOME', '')
     vi.stubEnv('DSH_HOME', '')
     vi.stubEnv('LIVESHARE_OWNER_STATE_FILE', '')
