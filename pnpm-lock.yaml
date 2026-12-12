@@ -11692,9 +11692,6 @@ importers:
       '@nexcorecode/harness-experimental-liveshare-protocol':
         specifier: workspace:*
         version: link:../liveshare-protocol
-      '@nexcorecode/harness-home-paths':
-        specifier: workspace:*
-        version: link:../../util/home-paths
       '@nexcorecode/harness-http-proxy':
         specifier: workspace:*
         version: link:../../util/http-proxy

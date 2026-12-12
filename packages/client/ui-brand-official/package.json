@@ -24,8 +24,7 @@
     },
     "./src/*": "./src/*",
     "./package.json": "./package.json",
-    "./locale/*.json": "./locale/*.json",
-    "./assets/*": "./lib/assets/*"
+    "./locale/*.json": "./locale/*.json"
   },
   "dsh": {
     "client": {
